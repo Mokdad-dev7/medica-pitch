@@ -580,6 +580,101 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
   .foot-bottom { padding-bottom: 72px; }
 }
 
+/* Day-flow showcases: four animated scenes */
+.df-list { display: grid; gap: clamp(56px, 8vw, 104px); margin-top: 56px; }
+.df-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.df-row.flip .df-copy { order: 2; }
+.df-copy { display: grid; gap: 14px; align-content: center; }
+.df-copy h3 { font: 400 clamp(1.55rem, 2.6vw, 2.15rem)/1.15 var(--serif); letter-spacing: -.01em; }
+.df-copy p { color: var(--muted); margin: 0; }
+.df-copy .df-small { font-size: .92rem; }
+.df-copy .df-gain { color: var(--ink); font-weight: 500; border-inline-start: 3px solid var(--sun); padding-inline-start: 14px; }
+.df-stage { position: relative; border-radius: var(--r); padding: clamp(16px, 3vw, 28px); min-height: 400px; display: grid; align-content: center; overflow: hidden; }
+.st-q { background: var(--sky); } .st-p { background: var(--mint-soft); } .st-n { background: var(--lav); } .st-d { background: var(--sun-soft); }
+.df-ui { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px; font-size: .9rem; min-width: 0; }
+.df-ui p { margin: 0; }
+.df-below { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 14px; min-height: 56px; }
+.df-toast { max-width: 270px; background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px 12px; font-size: .82rem; opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.df-toast.on, .q-tv.on { opacity: 1; transform: none; }
+.q-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-weight: 600; }
+.q-lv { display: flex; gap: 6px; }
+.q-lv span { font-size: .76rem; font-weight: 600; padding: 6px 9px; border-radius: var(--r); border: 1px solid var(--line); color: var(--muted); transition: background .3s, color .3s, transform .2s var(--ease); }
+.q-lv span.press { background: var(--danger-soft); color: var(--danger); border-color: transparent; transform: scale(.93); }
+.q-list { position: relative; height: 244px; }
+.q-row { position: absolute; inset-inline: 0; top: 0; height: 44px; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 0 12px; border-radius: var(--r); background: var(--bg); transform: translateY(calc(var(--i) * 50px)); transition: transform .8s var(--ease), opacity .5s var(--ease), background .4s, color .4s; }
+.q-row .t { font: 600 1.05rem var(--mono); }
+.q-row .w { font: 500 .82rem var(--mono); color: var(--muted); }
+.q-row .w.bump { color: var(--ink); animation: dfBump .6s var(--ease); }
+.q-row.now { background: var(--night); color: #fff; } .q-row.now .w { color: var(--sun); font-family: var(--sans); }
+.q-row.urg { background: var(--danger-soft); } .q-row.urg .w { color: var(--danger); font-family: var(--sans); font-weight: 600; }
+.q-row.out { opacity: 0; }
+.q-row.enter { opacity: 0; transform: translateY(calc(var(--i) * 50px)) translateX(26px); }
+[dir="rtl"] .q-row.enter { transform: translateY(calc(var(--i) * 50px)) translateX(-26px); }
+.q-foot { margin-top: 8px; font-size: .82rem; color: var(--muted); transition: color .4s; }
+.q-foot.hl { color: var(--accent); font-weight: 600; }
+.q-tv { display: flex; gap: 10px; align-items: center; background: var(--night); color: #fff; border-radius: var(--r); padding: 8px 12px; font-size: .8rem; opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.q-tv b { color: var(--sun); font: 600 1.25rem/1 var(--mono); }
+.p-head b { display: block; font-weight: 600; } .p-head small { color: var(--muted); }
+.p-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 16px; position: relative; }
+.p-step { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: .82rem; }
+.p-step i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); position: relative; z-index: 1; transition: background .4s, border-color .4s, box-shadow .5s var(--ease); }
+.p-step.is-done i { background: var(--mint); border-color: var(--mint); }
+.p-step.is-cur i { border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.p-step small { color: var(--muted); font-family: var(--mono); }
+.p-line { position: absolute; top: 8px; height: 2px; background: var(--line); inset-inline: 16.66%; }
+.p-line span { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--p, 50%); background: var(--mint); transition: width 1s var(--ease); }
+.df-btn { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: .85rem; justify-self: start; transition: transform .2s var(--ease), opacity .4s; }
+.df-btn.press { transform: scale(.93); } .df-btn.gone { opacity: .35; }
+.p-next { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: .85rem; opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.p-slots { display: flex; gap: 8px; flex-wrap: wrap; }
+.p-slots span { font: 500 .8rem var(--mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r); transition: background .3s, color .3s, border-color .3s; }
+.p-slots span.pick { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.p-cal { margin-top: 12px; display: grid; gap: 2px; background: var(--accent-soft); border-radius: var(--r); padding: 10px 12px; font-size: .85rem; opacity: 0; transform: translateY(-10px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.p-cal b { font-family: var(--mono); }
+.p-msg { margin-top: 10px; font-size: .84rem; color: var(--mint); font-weight: 600; }
+.p-rel { margin-top: 10px; font-size: .8rem; color: var(--muted); }
+.p-next.on, .p-cal.on, .n-msg.on, .d-notif.on, .d-row.on, .d-warn.on { opacity: 1; transform: none; }
+.df-fade { opacity: 0; transition: opacity .6s var(--ease); } .df-fade.on { opacity: 1; }
+.n-grid, .d-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.n-sheet { display: grid; gap: 8px; }
+.n-ln { display: flex; gap: 6px; align-items: center; font-size: .84rem; } .n-ln svg { color: var(--mint); flex: none; } .n-ln.mut { color: var(--muted); }
+.n-note { border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; display: grid; gap: 6px; }
+.n-note .txt { min-height: 1.5em; font-weight: 500; }
+.n-note.typing .txt::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-inline-start: 2px; background: var(--accent); vertical-align: -2px; }
+.n-aud { display: flex; gap: 6px; }
+.n-aud span { font-size: .74rem; font-weight: 600; padding: 4px 8px; border-radius: var(--r); border: 1px solid var(--line); color: var(--muted); transition: background .3s, color .3s; }
+.n-aud span.sel { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.n-aud span.sel.pt { background: var(--sun-soft); color: var(--ink); }
+.n-dest { display: grid; gap: 12px; }
+.n-card { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 12px; font-size: .84rem; display: grid; gap: 4px; }
+.n-card h4 { font: 600 .76rem var(--sans); color: var(--muted); margin: 0; }
+.n-card.slip { font-family: var(--mono); font-size: .78rem; border-top: 3px dashed var(--line); }
+.n-slot { font-weight: 600; min-height: 1.3em; } .n-slot.got { animation: dfBump .6s var(--ease); }
+.n-msg { background: var(--mint-soft); border-radius: var(--r); padding: 10px 12px; font-size: .8rem; opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.n-ghost { position: absolute; z-index: 5; background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 6px 10px; font-size: .84rem; font-weight: 600; pointer-events: none; white-space: nowrap; }
+.d-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.d-notif { display: flex; justify-content: space-between; gap: 10px; background: var(--night); color: #fff; border-radius: var(--r); padding: 10px 12px; font-size: .82rem; opacity: 0; transform: translateY(-12px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.d-notif b { color: var(--sun); font-weight: 600; }
+.d-rows { display: grid; gap: 6px; margin-top: 10px; }
+.d-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: .82rem; padding: 7px 8px; border-radius: var(--r); background: var(--bg); opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+.d-row .t, .d-row .m { font-family: var(--mono); color: var(--muted); font-size: .78rem; }
+.d-more, .d-cap { font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.d-bar { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; margin-top: 6px; }
+.d-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width 1.3s var(--ease); }
+.d-bar span.on { width: 88%; }
+.d-prep h4 { font: 600 .8rem var(--sans); color: var(--muted); margin: 0 0 10px; }
+.d-sup { display: grid; gap: 8px; }
+.d-sup div { display: grid; grid-template-columns: minmax(0, 1fr) auto 52px; gap: 8px; align-items: center; font-size: .82rem; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.d-sup .c { font: 600 .9rem var(--mono); }
+.d-sup .r { display: inline-flex; gap: 4px; align-items: center; font-size: .74rem; font-weight: 600; color: var(--mint); opacity: 0; transform: translateX(-6px); transition: opacity .4s var(--ease), transform .5s var(--ease); }
+[dir="rtl"] .d-sup .r { transform: translateX(6px); }
+.d-sup .r.on { opacity: 1; transform: none; }
+.d-warn { margin-top: 12px; background: var(--peach); border-radius: var(--r); padding: 10px 12px; font-size: .8rem; opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+@keyframes dfBump { from { opacity: .2; transform: translateY(-4px); } }
+[dir="rtl"] .p-slots span, [dir="rtl"] .p-cal b, [dir="rtl"] .n-card.slip { font-family: var(--sans); }
+@media (max-width: 900px) { .df-row { grid-template-columns: 1fr; } .df-row.flip .df-copy { order: 0; } .df-stage { min-height: 0; } }
+@media (max-width: 560px) { .n-grid, .d-grid { grid-template-columns: 1fr; } }
+
 /* Motion */
 .js .reveal { opacity: 0; transform: translateY(26px); }
 .js .reveal.in { opacity: 1; transform: none; transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
@@ -763,6 +858,52 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
   </div>
 </section>
 
+<!-- DAY FLOW: four animated scenes -->
+<section id="journee" aria-labelledby="df-title">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <h2 id="df-title"><span data-i18n="dfT1">Quatre moments où Medica</span> <em data-i18n="dfT2">vous rend du temps.</em></h2>
+      <p class="lede" data-i18n="dfLede">Un cas urgent, un traitement en plusieurs séances, la fin d'une consultation, la veille d'une journée chargée. Voici ce que Medica fait à votre place.</p>
+    </div>
+    <div class="df-list">
+      <article class="df-row reveal">
+        <div class="df-copy">
+          <h3 data-i18n="df1t">Un cas urgent passe, sans désordre.</h3>
+          <p data-i18n="df1p">Un geste et un motif : le patient urgent passe juste après la consultation en cours. Les autres gardent leur numéro de ticket, voient leur nouvelle attente, et personne n'est dépassé plus de deux fois.</p>
+          <p class="df-small" data-i18n="df1l">Trois niveaux : Normal, Prioritaire (personne âgée, femme enceinte, enfant fiévreux, simple résultat d'analyse) et Urgent.</p>
+          <p class="df-gain" data-i18n="df1g">Votre réception garde la main, et la salle reste calme.</p>
+        </div>
+        <div class="df-stage st-q" data-scene="queue" role="img"></div>
+      </article>
+      <article class="df-row flip reveal">
+        <div class="df-copy">
+          <h3 data-i18n="df2t">Un traitement en plusieurs séances ne se perd plus.</h3>
+          <p data-i18n="df2p">Vos protocoles sont prêts pour votre spécialité : chaque étape avec sa durée, son délai et ses fournitures, à ajuster comme vous travaillez. À la fin d'une séance, Medica propose l'étape suivante et les créneaux qui conviennent.</p>
+          <p class="df-gain" data-i18n="df2g">Le patient repart avec sa date, et ceux qui ont arrêté en route reviennent dans une liste à relancer.</p>
+        </div>
+        <div class="df-stage st-p" data-scene="proto" role="img"></div>
+      </article>
+      <article class="df-row reveal">
+        <div class="df-copy">
+          <h3 data-i18n="df3t">Une note, et chacun reçoit la sienne.</h3>
+          <p data-i18n="df3p">En fin de consultation, une seule fiche : ce qui est fait, ce qui reste, et vos notes. Chaque note a son destinataire : l'équipe la voit à l'accueil, le patient la trouve sur son ticket imprimé et derrière le lien sécurisé de son rappel.</p>
+          <p class="df-gain" data-i18n="df3g">Moins de patients qui reviennent sans leurs analyses. Et jamais une consigne écrite dans un message.</p>
+          <p class="df-small" data-i18n="df3n">Les notes privées du médecin arriveront avec le dossier médical, après autorisation.</p>
+        </div>
+        <div class="df-stage st-n" data-scene="notes" role="img"></div>
+      </article>
+      <article class="df-row flip reveal">
+        <div class="df-copy">
+          <h3 data-i18n="df4t">La veille au soir, votre journée est prête.</h3>
+          <p data-i18n="df4p">À 20 h, le médecin reçoit sa journée de demain : les actes dans l'ordre, le temps réservé et le temps libre pour les urgences. L'assistante voit les fournitures à préparer et les coche.</p>
+          <p class="df-gain" data-i18n="df4g">Si un patient n'a pas fait ce qu'on lui a demandé, l'accueil l'appelle le soir même au lieu de perdre le créneau.</p>
+        </div>
+        <div class="df-stage st-d" data-scene="day" role="img"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- SIMPLE RULES -->
 <section class="band" aria-labelledby="st-title">
   <div class="wrap">
@@ -878,7 +1019,7 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
       </div>
         <article class="fmx-row">
           <h3 class="fmx-area" data-i18n="faA1">Accueil et file d'attente</h3>
-          <div class="fmx-cell" data-phase="now"><h4 class="fmx-ph" data-i18n="faNow">Au lancement</h4><ul><li data-i18n="fx_now0">File d'attente en direct : rendez-vous et sans rendez-vous dans la même file</li><li data-i18n="fx_now1">Un ticket et une heure de passage pour chaque patient, imprimé avec un QR code</li><li data-i18n="fx_now9">Patient sans rendez-vous ajouté en 3 gestes</li><li data-i18n="fx_now12">Plusieurs médecins : répartition des patients, salles et écran d'appel commun</li><li data-i18n="fx_now13">Écran d'appel avec annonce vocale en arabe, en français et en anglais</li></ul></div>
+          <div class="fmx-cell" data-phase="now"><h4 class="fmx-ph" data-i18n="faNow">Au lancement</h4><ul><li data-i18n="fx_now0">File d'attente en direct : rendez-vous et sans rendez-vous dans la même file</li><li data-i18n="fx_now1">Un ticket et une heure de passage pour chaque patient, imprimé avec un QR code</li><li data-i18n="fx_now9">Patient sans rendez-vous ajouté en 3 gestes</li><li data-i18n="fx_now12">Plusieurs médecins : répartition des patients, salles et écran d'appel commun</li><li data-i18n="fx_now13">Écran d'appel avec annonce vocale en arabe, en français et en anglais</li><li data-i18n="fx_now24">Urgences sans désordre : Normal, Prioritaire, Urgent ; les numéros de ticket ne changent pas</li></ul></div>
           <div class="fmx-cell" data-phase="soon"><h4 class="fmx-ph" data-i18n="faSoon">Bientôt</h4><ul><li data-i18n="fx_soon2">Liste d'attente : les créneaux libérés reproposés automatiquement</li><li data-i18n="fx_soon4">Bouton d'appel pour le médecin, sans toucher d'écran</li></ul></div>
           <div class="fmx-cell" data-phase="later"><h4 class="fmx-ph" data-i18n="faLater">Ensuite</h4><ul><li data-i18n="fx_later3">Un seul agenda pour toutes vos sources de réservation</li></ul></div>
         </article>
@@ -890,7 +1031,7 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
         </article>
         <article class="fmx-row">
           <h3 class="fmx-area" data-i18n="faA3">Médecins et spécialités</h3>
-          <div class="fmx-cell" data-phase="now"><h4 class="fmx-ph" data-i18n="faNow">Au lancement</h4><ul><li data-i18n="fx_now7">Types de visite par spécialité, durées réglées par chaque médecin</li><li data-i18n="fx_now14">Prochain rendez-vous fixé en fin de consultation</li></ul></div>
+          <div class="fmx-cell" data-phase="now"><h4 class="fmx-ph" data-i18n="faNow">Au lancement</h4><ul><li data-i18n="fx_now7">Types de visite par spécialité, durées réglées par chaque médecin</li><li data-i18n="fx_now14">Prochain rendez-vous fixé en fin de consultation</li><li data-i18n="fx_now25">Protocoles par spécialité : l'étape suivante proposée et réservée en fin de séance</li><li data-i18n="fx_now26">Notes de fin de consultation pour l'équipe et pour le patient</li><li data-i18n="fx_now27">« Ma journée » la veille au soir : actes, fournitures à préparer, alertes</li></ul></div>
           <div class="fmx-cell" data-phase="soon"><h4 class="fmx-ph" data-i18n="faSoon">Bientôt</h4><ul><li data-i18n="fx_soon0">Pack dentaire : fauteuils, schéma dentaire, devis, plans de traitement en plusieurs séances, paiements échelonnés, laboratoires</li><li data-i18n="fx_soon7">Assistant Medica (option) et aide « Comment faire… ? »</li></ul></div>
           <div class="fmx-cell" data-phase="later"><h4 class="fmx-ph" data-i18n="faLater">Ensuite</h4><ul><li data-i18n="fx_later0">Ordonnances avec la nomenclature nationale, certificats et courriers, après autorisation de l'ANPDP</li><li data-i18n="fx_later1">Notes de consultation chiffrées avec vos propres clés</li><li data-i18n="fx_later6">Centres d'imagerie et laboratoires</li></ul></div>
         </article>
@@ -1506,6 +1647,26 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       sn1: "3",
       stTitle: "قواعد بسيطة لأيام هادئة.",
       bLede: "من الحجز إلى آخر مريض: شاشة واحدة للاستقبال والطبيب والمريض.",
+      dfT1: "أربع لحظات", dfT2: "يُعيد فيها ميديكا إليكم الوقت.",
+      dfLede: "حالة مستعجلة، علاج على عدّة جلسات، نهاية الفحص، ومساء ما قبل يوم مزدحم. هذا ما يقوم به ميديكا عنكم.",
+      df1t: "حالة مستعجلة تمرّ، دون فوضى.",
+      df1p: "بلمسة واحدة وسبب: يدخل المريض المستعجل مباشرة بعد الفحص الجاري. يحتفظ الآخرون بأرقام تذاكرهم، ويرى كلّ منهم وقت انتظاره الجديد، ولا يُتجاوز أحد أكثر من مرّتين.",
+      df1l: "ثلاثة مستويات: عادي، أولوية (مسنّ، امرأة حامل، طفل محموم، مجرّد عرض نتائج تحاليل)، ومستعجل.",
+      df1g: "يبقى الاستقبال متحكّمًا، وتبقى قاعة الانتظار هادئة.",
+      df2t: "علاج على عدّة جلسات لا يضيع بعد اليوم.",
+      df2p: "بروتوكولات تخصّصكم جاهزة: لكلّ خطوة مدّتها والمهلة التي تفصلها عن سابقتها ولوازمها، وتعدّلونها حسب طريقة عملكم. في نهاية الجلسة، يقترح ميديكا الخطوة التالية والمواعيد المناسبة.",
+      df2g: "يغادر المريض وموعده في يده، ومن توقّف في منتصف الطريق يظهر في قائمة للمتابعة.",
+      df3t: "ملاحظة واحدة، ولكلّ طرف ما يخصّه.",
+      df3p: "في نهاية الفحص، ورقة واحدة: ما أُنجز، وما تبقّى، وملاحظاتكم. لكلّ ملاحظة مستلِمها: يراها الفريق في الاستقبال، ويجدها المريض على تذكرته المطبوعة وخلف الرابط الآمن في تذكيره.",
+      df3g: "عدد أقلّ من المرضى الذين يعودون دون تحاليلهم. ولا تُكتب أيّ تعليمة في نصّ رسالة.",
+      df3n: "ملاحظات الطبيب الخاصّة تأتي مع الملف الطبي، بعد الترخيص.",
+      df4t: "في المساء السابق، يومكم جاهز.",
+      df4p: "عند الساعة 20:00، يتلقّى الطبيب يوم الغد: الأعمال بالترتيب، والوقت المحجوز، والوقت الحرّ للحالات المستعجلة. وترى المساعدة اللوازم التي يجب تحضيرها وتؤشّر عليها.",
+      df4g: "إذا لم يفعل مريض ما طُلب منه، يتّصل به الاستقبال في المساء نفسه بدل خسارة الموعد.",
+      fx_now24: "الحالات المستعجلة دون فوضى: عادي، أولوية، مستعجل؛ أرقام التذاكر لا تتغيّر",
+      fx_now25: "بروتوكولات حسب التخصّص: الخطوة التالية تُقترح وتُحجز في نهاية الجلسة",
+      fx_now26: "ملاحظات نهاية الفحص للفريق وللمريض",
+      fx_now27: "«يومي» في المساء السابق: الأعمال، اللوازم المطلوب تحضيرها، التنبيهات",
       apDay: "يوم د. بن علي",
       apLive: "مباشر",
       apQueue: "طابور الانتظار",
@@ -1825,6 +1986,26 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       sn1: "3",
       stTitle: "Simple rules, for calm days.",
       bLede: "From the booking to the last patient: one screen for reception, doctor and patient.",
+      dfT1: "Four moments where Medica", dfT2: "gives you time back.",
+      dfLede: "An urgent case, a treatment over several visits, the end of a consultation, the evening before a busy day. Here is what Medica does for you.",
+      df1t: "An urgent case goes first, without chaos.",
+      df1p: "One tap and a reason: the urgent patient goes right after the current visit. Everyone else keeps their ticket number, sees their new wait, and nobody is passed more than twice.",
+      df1l: "Three levels: Normal, Priority (elderly, pregnant, a child with fever, just showing test results) and Urgent.",
+      df1g: "Reception stays in control, and the waiting room stays calm.",
+      df2t: "A treatment over several visits no longer gets lost.",
+      df2p: "Protocols for your specialty are ready: each step with its length, its gap and its supplies, adjusted to how you work. At the end of a visit, Medica proposes the next step and the slots that fit.",
+      df2g: "The patient leaves with their date, and those who stopped halfway come back on a list to call.",
+      df3t: "One note, and everyone gets theirs.",
+      df3p: "At the end of a visit, one sheet: what was done, what is left, and your notes. Each note has an audience: the team sees it at the desk, the patient finds it on their printed ticket and behind the secure link in their reminder.",
+      df3g: "Fewer patients coming back without their test results. And no instruction ever written in a message.",
+      df3n: "The doctor's private notes come with the medical record, after authorisation.",
+      df4t: "The evening before, your day is ready.",
+      df4p: "At 8 pm, the doctor gets tomorrow: the procedures in order, the booked time and the free time for urgent cases. The assistant sees the supplies to prepare and ticks them off.",
+      df4g: "If a patient hasn't done what was asked, reception calls them that evening instead of losing the slot.",
+      fx_now24: "Urgent cases without chaos: Normal, Priority, Urgent; ticket numbers never change",
+      fx_now25: "Protocols per specialty: the next step proposed and booked at the end of the visit",
+      fx_now26: "End-of-visit notes for the team and for the patient",
+      fx_now27: "“My day” the evening before: procedures, supplies to prepare, warnings",
       apDay: "Dr Benali's day",
       apLive: "Live",
       apQueue: "Queue",
@@ -2574,6 +2755,215 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
     });
   }
 
+  /* Day-flow showcases: four animated scenes. They play when in view, loop, and show their end state when motion is reduced. */
+  var DF = {
+    fr: {
+      wait: "≈ {m} min", names: ["Karim", "Amel", "Rachid", "Lina", "Yacine"],
+      queue: { aria: "File d'attente : un patient urgent passe juste après la consultation en cours ; les numéros des autres tickets ne changent pas et leur attente se met à jour.",
+        title: "File · Dr Benali", lv: ["Normal", "Prioritaire", "Urgent"], now: "En consultation", urg: "Urgent · douleur", keep: "Les numéros de ticket ne changent pas",
+        toast: "Ticket 07 · Un cas urgent passe avant vous · attente ≈ 35 min", tv: "Salle 2" },
+      proto: { aria: "Traitement en trois séances : à la fin de la deuxième, Medica propose l'étape suivante et ses créneaux, et le rendez-vous est pris avant que la patiente parte.",
+        title: "Traitement de canal · dent 36", who: "Sabrina H.", steps: [["Ouverture", "40 min"], ["Nettoyage", "40 min"], ["Obturation", "30 min"]], done: "Terminé",
+        next: "Étape suivante : Obturation · 30 min · à partir du lun. 23 nov.", slots: ["Lun 23 · 09:10", "Mar 24 · 11:00", "Mer 25 · 14:30"],
+        booked: "Lun 23 nov. · 09:10", cal: "Traitement de canal · 3/3 Obturation", leave: "Rendez-vous pris : la patiente repart avec sa date.", rel: "À relancer : 2 traitements arrêtés en route" },
+      notes: { aria: "Fin de consultation : une note pour l'équipe s'affiche à l'accueil, une consigne pour la patiente part sur son ticket imprimé ; le rappel WhatsApp ne contient que le lien.",
+        head: "Fin de consultation · Ticket 07", did: "Fait : nettoyage canalaire", left: "Reste : obturation, rendez-vous pris", n: ["Prévoir 1 h la prochaine fois", "Apporter la radio panoramique"],
+        aud: ["Équipe", "Patient"], save: "Enregistrer", desk: "Accueil", deskWho: "À l'arrivée de Sabrina H. :", slip: "Ticket imprimé", slipHead: "Prochain RDV · lun. 23 nov. · 09:10", cons: "Consignes :",
+        msg: "Rappel : demain 09:10, Dr Benali. Vous avez des consignes : medica.dz/t/7Q2" },
+      day: { aria: "La veille à 20 h, le médecin reçoit sa journée : actes dans l'ordre, temps réservé et temps libre ; l'assistante voit les fournitures à préparer et les coche ; une alerte signale une patiente à appeler.",
+        notif: "20:00 · Votre journée de demain", count: "9 patients", rows: [["08:30", "Détartrage", "30 min"], ["09:10", "Traitement de canal · 2/3 Nettoyage", "40 min"], ["10:00", "Extraction", "30 min"], ["11:00", "Couronne · 3/3 Pose", "45 min"]],
+        more: "+ 5 autres", cap: "Réservé 6 h 10 sur 7 h · 50 min libres pour un cas urgent", prep: "Préparation · assistante",
+        sup: [["Anesthésiques", 4], ["Kit endo", 2], ["Porte-empreinte", 1], ["Ciment provisoire", 1]], ready: "prêt", warn: "Mme Bouzid doit apporter ses analyses. L'accueil l'appelle ce soir." }
+    },
+    ar: {
+      wait: "≈ {m} د", names: ["كريم", "أمل", "رشيد", "لينا", "ياسين"],
+      queue: { aria: "الطابور: مريض مستعجل يدخل مباشرة بعد الفحص الجاري، وأرقام التذاكر الأخرى لا تتغيّر ويتحدّث وقت انتظارها.",
+        title: "الطابور · د. بن علي", lv: ["عادي", "أولوية", "مستعجل"], now: "في الفحص", urg: "مستعجل · ألم", keep: "أرقام التذاكر لا تتغيّر",
+        toast: "التذكرة 07 · حالة مستعجلة قبلك · الانتظار ≈ 35 د", tv: "القاعة 2" },
+      proto: { aria: "علاج على ثلاث جلسات: في نهاية الجلسة الثانية يقترح ميديكا الخطوة التالية ومواعيدها، ويُحجز الموعد قبل مغادرة المريضة.",
+        title: "علاج قناة الجذر · السن 36", who: "صبرينة ح.", steps: [["الفتح", "40 د"], ["التنظيف", "40 د"], ["الحشو", "30 د"]], done: "انتهى",
+        next: "الخطوة التالية: الحشو · 30 د · ابتداءً من الاثنين 23 نوفمبر", slots: ["الاثنين 23 · 09:10", "الثلاثاء 24 · 11:00", "الأربعاء 25 · 14:30"],
+        booked: "الاثنين 23 نوفمبر · 09:10", cal: "علاج قناة الجذر · 3/3 الحشو", leave: "تمّ الحجز: تغادر المريضة وموعدها في يدها.", rel: "للمتابعة: علاجان توقّفا في منتصف الطريق" },
+      notes: { aria: "نهاية الفحص: ملاحظة للفريق تظهر في الاستقبال، وتعليمة للمريضة تُطبع على تذكرتها؛ ولا يحتوي تذكير واتساب إلا على الرابط.",
+        head: "نهاية الفحص · التذكرة 07", did: "تمّ: تنظيف القناة", left: "المتبقّي: الحشو، الموعد محجوز", n: ["خصّصوا ساعة في المرّة القادمة", "إحضار صورة الأشعة البانورامية"],
+        aud: ["الفريق", "المريض"], save: "حفظ", desk: "الاستقبال", deskWho: "عند وصول صبرينة ح.:", slip: "التذكرة المطبوعة", slipHead: "الموعد القادم · الاثنين 23 نوفمبر · 09:10", cons: "تعليمات:",
+        msg: "تذكير: غدًا 09:10، د. بن علي. لديك تعليمات: medica.dz/t/7Q2" },
+      day: { aria: "في المساء السابق عند 20:00 يتلقّى الطبيب يومه: الأعمال بالترتيب والوقت المحجوز والوقت الحرّ؛ وترى المساعدة اللوازم وتؤشّر عليها؛ وتنبيه يشير إلى مريضة يجب الاتّصال بها.",
+        notif: "20:00 · يومك غدًا", count: "9 مرضى", rows: [["08:30", "إزالة الجير", "30 د"], ["09:10", "علاج قناة الجذر · 2/3 التنظيف", "40 د"], ["10:00", "قلع", "30 د"], ["11:00", "تاج · 3/3 التركيب", "45 د"]],
+        more: "+ 5 آخرون", cap: "محجوز 6 س 10 د من 7 س · 50 د حرّة لحالة مستعجلة", prep: "التحضير · المساعدة",
+        sup: [["مخدّر", 4], ["عُدّة علاج العصب", 2], ["حامل الطبعة", 1], ["إسمنت مؤقّت", 1]], ready: "جاهز", warn: "على السيدة بوزيد إحضار تحاليلها. يتّصل بها الاستقبال هذا المساء." }
+    },
+    en: {
+      wait: "≈ {m} min", names: ["Karim", "Amel", "Rachid", "Lina", "Yacine"],
+      queue: { aria: "Queue: an urgent patient goes right after the current visit; the other ticket numbers don't change and their waits update.",
+        title: "Queue · Dr Benali", lv: ["Normal", "Priority", "Urgent"], now: "With the doctor", urg: "Urgent · pain", keep: "Ticket numbers never change",
+        toast: "Ticket 07 · An urgent case goes before you · wait ≈ 35 min", tv: "Room 2" },
+      proto: { aria: "A three-visit treatment: at the end of the second, Medica proposes the next step and its slots, and the visit is booked before the patient leaves.",
+        title: "Root canal · tooth 36", who: "Sabrina H.", steps: [["Opening", "40 min"], ["Cleaning", "40 min"], ["Filling", "30 min"]], done: "Done",
+        next: "Next step: Filling · 30 min · from Mon 23 Nov", slots: ["Mon 23 · 09:10", "Tue 24 · 11:00", "Wed 25 · 14:30"],
+        booked: "Mon 23 Nov · 09:10", cal: "Root canal · 3/3 Filling", leave: "Booked: she leaves with her date.", rel: "To follow up: 2 treatments stopped halfway" },
+      notes: { aria: "End of visit: a note for the team appears at the desk, an instruction for the patient goes on her printed ticket; the WhatsApp reminder only carries the link.",
+        head: "End of visit · Ticket 07", did: "Done: canal cleaning", left: "Left: filling, booked", n: ["Allow 1 hour next time", "Bring the panoramic X-ray"],
+        aud: ["Team", "Patient"], save: "Save", desk: "Reception", deskWho: "When Sabrina H. arrives:", slip: "Printed ticket", slipHead: "Next visit · Mon 23 Nov · 09:10", cons: "Instructions:",
+        msg: "Reminder: tomorrow 09:10, Dr Benali. You have instructions: medica.dz/t/7Q2" },
+      day: { aria: "At 8 pm the evening before, the doctor gets the day: procedures in order, booked and free time; the assistant sees the supplies and ticks them off; a warning flags a patient to call.",
+        notif: "20:00 · Your day tomorrow", count: "9 patients", rows: [["08:30", "Scaling", "30 min"], ["09:10", "Root canal · 2/3 Cleaning", "40 min"], ["10:00", "Extraction", "30 min"], ["11:00", "Crown · 3/3 Fitting", "45 min"]],
+        more: "+ 5 more", cap: "Booked 6 h 10 of 7 h · 50 min free for an urgent case", prep: "Preparation · assistant",
+        sup: [["Anaesthetic", 4], ["Endo kit", 2], ["Impression tray", 1], ["Temporary cement", 1]], ready: "ready", warn: "Mrs Bouzid must bring her test results. Reception calls her tonight." }
+    }
+  };
+  var DF_CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function dfWait(L, m) { return L.wait.replace("{m}", m); }
+  function dfAt(s, ms, fn) { var tk = s.token; s.timers.push(setTimeout(function () { if (tk === s.token) fn(); }, ms)); }
+  function dfStop(s) { s.token++; s.timers.forEach(clearTimeout); s.timers = []; s.el.querySelectorAll(".n-ghost").forEach(function (g) { g.remove(); }); }
+  function dfOne(s, sel) { return s.el.querySelector(sel); }
+  function dfAll(s, sel) { return Array.prototype.slice.call(s.el.querySelectorAll(sel)); }
+  function dfOn(s, sel) { dfAll(s, sel).forEach(function (n) { n.classList.add("on"); }); }
+  function dfType(s, node, text, speed) {
+    node.parentNode.classList.add("typing");
+    for (var i = 1; i <= text.length; i++) (function (k) { dfAt(s, k * speed, function () { node.textContent = text.slice(0, k); }); })(i);
+    dfAt(s, text.length * speed + 120, function () { node.parentNode.classList.remove("typing"); });
+  }
+  function dfFly(s, from, to, text) {
+    if (!from.animate) return;
+    var sr = s.el.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), rtl = root.dir === "rtl";
+    var g = document.createElement("div"); g.className = "n-ghost"; g.textContent = text;
+    g.style.top = (a.top - sr.top) + "px"; g.style[rtl ? "right" : "left"] = (rtl ? sr.right - a.right : a.left - sr.left) + "px";
+    s.el.appendChild(g);
+    var dx = rtl ? b.right - a.right : b.left - a.left, dy = b.top - a.top;
+    g.animate([{ transform: "translate(0, 0)", opacity: 1 }, { transform: "translate(" + dx + "px, " + dy + "px) scale(.94)", opacity: .85 }], { duration: 850, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "forwards" });
+    dfAt(s, 900, function () { g.remove(); });
+  }
+  var DF_DEFS = {
+    queue: {
+      build: function (s, L, Q) {
+        var rows = [["05", L.names[0], "now"], ["06", L.names[1], 10], ["07", L.names[2], 20], ["08", L.names[3], 30], ["09", L.names[4], "urg"]];
+        s.el.innerHTML = '<div class="df-ui" aria-hidden="true"><div class="q-head"><span>' + Q.title + '</span><span class="q-lv">' + Q.lv.map(function (v, i) { return '<span data-lv="' + i + '">' + v + '</span>'; }).join("") + '</span></div><div class="q-list">' +
+          rows.map(function (r, i) { var c = r[2] === "now" ? " now" : r[2] === "urg" ? " urg enter" : "", w = r[2] === "now" ? Q.now : r[2] === "urg" ? Q.urg : dfWait(L, r[2]);
+            return '<div class="q-row' + c + '" data-t="' + r[0] + '" style="--i:' + i + '"><span class="t">' + r[0] + '</span><span>' + r[1] + '</span><span class="w">' + w + '</span></div>'; }).join("") +
+          '</div><p class="q-foot">' + Q.keep + '</p></div><div class="df-below" aria-hidden="true"><div class="q-tv"><span>TV</span><b>09</b><span>' + Q.tv + '</span></div><div class="df-toast">' + Q.toast + '</div></div>';
+      },
+      insert: function (s, L) {
+        var row = function (t) { return dfOne(s, '.q-row[data-t="' + t + '"]'); };
+        row("09").classList.remove("enter"); row("09").style.setProperty("--i", 1);
+        ["06", "07", "08"].forEach(function (t, k) { row(t).style.setProperty("--i", k + 2); });
+      },
+      waits: function (s, L) {
+        [["06", 25], ["07", 35], ["08", 45]].forEach(function (p) { var w = dfOne(s, '.q-row[data-t="' + p[0] + '"] .w'); w.textContent = dfWait(L, p[1]); w.classList.remove("bump"); void w.offsetWidth; w.classList.add("bump"); });
+        dfOne(s, ".q-foot").classList.add("hl");
+      },
+      steps: function (s, L, Q) {
+        var d = this, row = function (t) { return dfOne(s, '.q-row[data-t="' + t + '"]'); };
+        return [
+          [900, function () { dfOne(s, '[data-lv="2"]').classList.add("press"); }],
+          [350, function () { row("09").classList.remove("enter"); }],
+          [1100, function () { dfOne(s, '[data-lv="2"]').classList.remove("press"); d.insert(s, L); }],
+          [850, function () { d.waits(s, L); }],
+          [600, function () { dfOn(s, ".df-toast"); }],
+          [2000, function () { row("05").classList.add("out"); var r9 = row("09"); r9.classList.remove("urg"); r9.classList.add("now"); r9.querySelector(".w").textContent = Q.now; r9.style.setProperty("--i", 0);
+            ["06", "07", "08"].forEach(function (t, k) { row(t).style.setProperty("--i", k + 1); }); dfOn(s, ".q-tv"); }]
+        ];
+      },
+      end: function (s, L) { this.insert(s, L); this.waits(s, L); dfOn(s, ".df-toast"); }
+    },
+    proto: {
+      build: function (s, L, P) {
+        s.el.innerHTML = '<div class="df-ui" aria-hidden="true"><div class="p-head"><b>' + P.title + '</b><small>' + P.who + '</small></div><div class="p-track"><div class="p-line"><span></span></div>' +
+          P.steps.map(function (st, i) { return '<div class="p-step' + (i === 0 ? " is-done" : i === 1 ? " is-cur" : "") + '"><i></i><span>' + st[0] + '</span><small>' + st[1] + '</small></div>'; }).join("") +
+          '</div><span class="df-btn">' + P.done + '</span><div class="p-next"><span>' + P.next + '</span><div class="p-slots">' + P.slots.map(function (v) { return '<span>' + v + '</span>'; }).join("") + '</div></div>' +
+          '<div class="p-cal"><b>' + P.booked + '</b><span>' + P.cal + '</span></div><p class="p-msg df-fade">' + P.leave + '</p><p class="p-rel df-fade">' + P.rel + '</p></div>';
+      },
+      advance: function (s) {
+        var st = dfAll(s, ".p-step"); st[1].classList.remove("is-cur"); st[1].classList.add("is-done"); st[2].classList.add("is-cur");
+        dfOne(s, ".p-line span").style.setProperty("--p", "100%"); dfOne(s, ".df-btn").classList.add("gone");
+      },
+      steps: function (s) {
+        var d = this;
+        return [
+          [1000, function () { dfOne(s, ".df-btn").classList.add("press"); }],
+          [350, function () { dfOne(s, ".df-btn").classList.remove("press"); d.advance(s); }],
+          [1000, function () { dfOn(s, ".p-next"); }],
+          [1200, function () { dfOne(s, ".p-slots span").classList.add("pick"); }],
+          [800, function () { dfOn(s, ".p-cal"); }],
+          [700, function () { dfOn(s, ".p-msg"); }],
+          [1400, function () { dfOn(s, ".p-rel"); }]
+        ];
+      },
+      end: function (s) { this.advance(s); dfOn(s, ".p-next, .p-cal, .df-fade"); dfOne(s, ".p-slots span").classList.add("pick"); }
+    },
+    notes: {
+      build: function (s, L, N) {
+        var note = function (i) { return '<div class="n-note" data-n="' + i + '"><span class="txt"></span><div class="n-aud"><span>' + N.aud[0] + '</span><span>' + N.aud[1] + '</span></div></div>'; };
+        s.el.innerHTML = '<div class="n-grid" aria-hidden="true"><div class="df-ui n-sheet"><b>' + N.head + '</b><p class="n-ln">' + DF_CHECK + '<span>' + N.did + '</span></p><p class="n-ln mut">' + N.left + '</p>' + note(0) + note(1) +
+          '<span class="df-btn">' + N.save + '</span></div><div class="n-dest"><div class="n-card"><h4>' + N.desk + '</h4><p>' + N.deskWho + '</p><p class="n-slot" data-slot="0"></p></div>' +
+          '<div class="n-card slip"><h4>' + N.slip + '</h4><p>' + N.slipHead + '</p><p>' + N.cons + ' <span class="n-slot" data-slot="1"></span></p></div><div class="n-msg">' + N.msg + '</div></div></div>';
+      },
+      pick: function (s, i) { var a = dfAll(s, '.n-note[data-n="' + i + '"] .n-aud span')[i]; a.classList.add("sel"); if (i === 1) a.classList.add("pt"); },
+      fill: function (s, N, i) { var t = dfOne(s, '[data-slot="' + i + '"]'); t.textContent = N.n[i]; t.classList.add("got"); },
+      steps: function (s, L, N) {
+        var d = this, sp = 34;
+        return [
+          [500, function () { dfType(s, dfOne(s, '[data-n="0"] .txt'), N.n[0], sp); }],
+          [N.n[0].length * sp + 350, function () { d.pick(s, 0); }],
+          [600, function () { dfType(s, dfOne(s, '[data-n="1"] .txt'), N.n[1], sp); }],
+          [N.n[1].length * sp + 350, function () { d.pick(s, 1); }],
+          [700, function () { dfOne(s, ".df-btn").classList.add("press"); }],
+          [250, function () { dfOne(s, ".df-btn").classList.remove("press");
+            dfFly(s, dfOne(s, '[data-n="0"] .txt'), dfOne(s, '[data-slot="0"]'), N.n[0]);
+            dfFly(s, dfOne(s, '[data-n="1"] .txt'), dfOne(s, '[data-slot="1"]'), N.n[1]); }],
+          [850, function () { d.fill(s, N, 0); d.fill(s, N, 1); }],
+          [800, function () { dfOn(s, ".n-msg"); }]
+        ];
+      },
+      end: function (s, L, N) { [0, 1].forEach(function (i) { dfOne(s, '[data-n="' + i + '"] .txt').textContent = N.n[i]; this.pick(s, i); this.fill(s, N, i); }, this); dfOn(s, ".n-msg"); }
+    },
+    day: {
+      build: function (s, L, D) {
+        s.el.innerHTML = '<div class="d-grid" aria-hidden="true"><div class="df-ui"><div class="d-notif"><span>' + D.notif + '</span><b>' + D.count + '</b></div><div class="d-rows">' +
+          D.rows.map(function (r, i) { return '<div class="d-row" style="--d:' + (i * 0.14) + 's"><span class="t">' + r[0] + '</span><span>' + r[1] + '</span><span class="m">' + r[2] + '</span></div>'; }).join("") +
+          '</div><p class="d-more df-fade">' + D.more + '</p><p class="d-cap">' + D.cap + '</p><div class="d-bar"><span></span></div></div><div class="df-ui d-prep"><h4>' + D.prep + '</h4><div class="d-sup">' +
+          D.sup.map(function (it) { return '<div><span>' + it[0] + '</span><span class="c" data-n="' + it[1] + '">×0</span><span class="r">' + DF_CHECK + D.ready + '</span></div>'; }).join("") +
+          '</div><div class="d-warn">' + D.warn + '</div></div></div>';
+      },
+      count: function (s, now) {
+        dfAll(s, ".d-sup .c").forEach(function (c) { var n = Number(c.dataset.n);
+          if (now) { c.textContent = "×" + n; return; }
+          for (var k = 1; k <= n; k++) (function (v) { dfAt(s, v * 160, function () { c.textContent = "×" + v; }); })(k); });
+      },
+      steps: function (s) {
+        var d = this;
+        return [
+          [600, function () { dfOn(s, ".d-notif"); }],
+          [700, function () { dfOn(s, ".d-row, .d-more"); }],
+          [1000, function () { dfOn(s, ".d-bar span"); }],
+          [700, function () { d.count(s, false); }],
+          [1000, function () { dfAll(s, ".d-sup .r").forEach(function (r, i) { dfAt(s, i * 380, function () { r.classList.add("on"); }); }); }],
+          [1900, function () { dfOn(s, ".d-warn"); }]
+        ];
+      },
+      end: function (s) { dfOn(s, ".d-notif, .d-row, .d-more, .d-bar span, .d-sup .r, .d-warn"); this.count(s, true); }
+    }
+  };
+  var dfScenes = Array.prototype.slice.call(document.querySelectorAll(".df-stage[data-scene]")).map(function (el) { return { el: el, name: el.dataset.scene, timers: [], token: 0, visible: false }; });
+  function dfShow(s, play) {
+    dfStop(s);
+    var L = DF[current] || DF.fr, d = DF_DEFS[s.name], own = L[s.name];
+    s.el.setAttribute("aria-label", own.aria);
+    d.build(s, L, own);
+    if (reduce) { d.end(s, L, own); return; }
+    if (!play) return;
+    var t = 0; d.steps(s, L, own).forEach(function (st) { t += st[0]; dfAt(s, t, st[1]); });
+    dfAt(s, t + 2800, function () { if (s.visible) dfShow(s, true); });
+  }
+  function dfRender() { dfScenes.forEach(function (s) { dfShow(s, s.visible); }); }
+  if ("IntersectionObserver" in window) {
+    var dfIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var s = dfScenes.filter(function (k) { return k.el === e.target; })[0]; if (!s) return;
+        if (e.isIntersecting && !s.visible) { s.visible = true; dfShow(s, true); } else if (!e.isIntersecting && s.visible) { s.visible = false; dfStop(s); } });
+    }, { threshold: 0.35 });
+    dfScenes.forEach(function (s) { dfIo.observe(s.el); });
+  } else dfScenes.forEach(function (s) { s.visible = true; });
+
   /* Language */
   var ARROW_LBL = { fr: ["Précédent", "Suivant"], ar: ["السابق", "التالي"], en: ["Previous", "Next"] };
   function setLang(l) {
@@ -2587,7 +2977,7 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
     document.getElementById("st-prev").setAttribute("aria-label", ARROW_LBL[l][0]);
     document.getElementById("st-next").setAttribute("aria-label", ARROW_LBL[l][1]);
     setStore("medica-lang", l);
-    aqRender(); tkRender(); demoRender(); renderCalc(); renderPrereg(); renderRoadmap(); typeLoop(); spxRender(false); spxCenter(false); fmxCounts();
+    aqRender(); tkRender(); demoRender(); renderCalc(); renderPrereg(); renderRoadmap(); typeLoop(); dfRender(); spxRender(false); spxCenter(false); fmxCounts();
     if (pForm.dataset.tried) pValidate();
     applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
     if (form.dataset.tried) validate(false);
