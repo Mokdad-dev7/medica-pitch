@@ -670,6 +670,38 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
 [dir="rtl"] .d-sup .r { transform: translateX(6px); }
 .d-sup .r.on { opacity: 1; transform: none; }
 .d-warn { margin-top: 12px; background: var(--peach); border-radius: var(--r); padding: 10px 12px; font-size: .8rem; opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+/* Doctor's phone scene */
+.st-ph { background: var(--sky); }
+.ph-grid { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 22px; align-items: center; }
+.ph-dev { background: var(--night); padding: 9px; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(13, 21, 46, .6); }
+.ph-scr { position: relative; background: var(--surface); color: var(--ink); border-radius: 14px; padding: 14px 12px; display: grid; gap: 10px; align-content: start; min-height: 430px; overflow: hidden; font-size: .84rem; }
+.ph-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .ph-top small { color: var(--muted); }
+.ph-cur { background: var(--bg); border-radius: var(--r); padding: 10px; display: grid; gap: 8px; }
+.ph-cur > small, .ph-wait > small { color: var(--muted); font-size: .76rem; }
+.ph-who { display: flex; gap: 10px; align-items: baseline; font-weight: 600; font-size: 1rem; transition: opacity .3s; }
+.ph-who .t { font: 600 1.3rem/1 var(--mono); } .ph-who.swap { opacity: 0; }
+.ph-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.ph-acts span { font-size: .74rem; font-weight: 600; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r); transition: background .3s, color .3s, border-color .3s, transform .2s var(--ease); }
+.ph-acts span.press { background: var(--accent-soft); color: var(--accent); border-color: transparent; transform: scale(.93); }
+.ph-acts span.done { background: var(--mint-soft); border-color: transparent; }
+.ph-next { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 10px; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); font-weight: 600; text-align: center; transition: transform .2s var(--ease); }
+.ph-next.press { transform: scale(.95); }
+.ph-list { position: relative; height: 128px; margin-top: 6px; }
+.ph-row { position: absolute; inset-inline: 0; top: 0; height: 38px; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 0 10px; border-radius: var(--r); background: var(--bg); transform: translateY(calc(var(--i) * 44px)); transition: transform .8s var(--ease), opacity .5s var(--ease), background .4s; }
+.ph-row .t { font: 600 .9rem var(--mono); } .ph-row .w { font: 500 .76rem var(--mono); color: var(--muted); }
+.ph-row .w.bump { color: var(--ink); animation: dfBump .6s var(--ease); }
+.ph-row.urg { background: var(--danger-soft); } .ph-row.urg .w { color: var(--danger); font: 600 .76rem var(--sans); }
+.ph-row.out { opacity: 0; }
+.ph-row.enter { opacity: 0; transform: translateY(calc(var(--i) * 44px)) translateX(20px); }
+[dir="rtl"] .ph-row.enter { transform: translateY(calc(var(--i) * 44px)) translateX(-20px); }
+.ph-sheet { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -14px 30px -14px rgba(13, 21, 46, .35); padding: 14px 12px 16px; display: grid; gap: 8px; transform: translateY(105%); transition: transform .6s var(--ease); }
+.ph-sheet.on { transform: none; } .ph-sheet > span { color: var(--muted); }
+.ph-side { display: grid; gap: 12px; align-content: center; min-width: 0; }
+.ph-desk h4 { font: 600 .8rem var(--sans); color: var(--muted); margin: 0 0 8px; }
+.ph-log { display: grid; gap: 6px; min-height: 120px; align-content: start; }
+.ph-log p { font-size: .82rem; padding: 8px 10px; background: var(--bg); border-radius: var(--r); opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.ph-log p.on { opacity: 1; transform: none; }
+@media (max-width: 560px) { .ph-grid { grid-template-columns: 1fr; } .ph-dev { width: min(100%, 270px); justify-self: center; } }
 @keyframes dfBump { from { opacity: .2; transform: translateY(-4px); } }
 [dir="rtl"] .p-slots span, [dir="rtl"] .p-cal b, [dir="rtl"] .n-card.slip { font-family: var(--sans); }
 @media (max-width: 900px) { .df-row { grid-template-columns: 1fr; } .df-row.flip .df-copy { order: 0; } .df-stage { min-height: 0; } }
@@ -899,6 +931,27 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
           <p class="df-gain" data-i18n="df4g">Si un patient n'a pas fait ce qu'on lui a demandé, l'accueil l'appelle le soir même au lieu de perdre le créneau.</p>
         </div>
         <div class="df-stage st-d" data-scene="day" role="img"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR'S PHONE: one animated scene -->
+<section id="telephone" aria-labelledby="ph-title">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <h2 id="ph-title"><span data-i18n="phT1">Vous restez dans votre salle,</span> <em data-i18n="phT2">la file vient à vous.</em></h2>
+      <p class="lede" data-i18n="phLede">Le téléphone du médecin est la même application Medica que l'accueil, réglée sur votre journée à vous.</p>
+    </div>
+    <div class="df-list" style="margin-top:0">
+      <article class="df-row reveal">
+        <div class="df-copy">
+          <h3 data-i18n="ph1t">Un geste, et le patient suivant entre.</h3>
+          <p data-i18n="ph1p">Votre téléphone montre le patient en consultation et ceux qui vous attendent, avec leur attente estimée. « Suivant » appelle le prochain patient : l'accueil et l'écran de la salle le voient aussitôt. Avant que le patient se lève, vous fixez son prochain rendez-vous dans vos propres créneaux, même sans réseau.</p>
+          <p class="df-gain" data-i18n="ph1g">Vous ne sortez plus de la salle pour appeler un nom, et aucun suivi ne dépend d'un rappel à faire plus tard.</p>
+          <p class="df-small" data-i18n="ph1s">Un cas urgent passe en tête sans que son motif s'affiche dans la salle d'attente. Le téléphone n'agit que sur les patients de son médecin, et sur Android ses données ne partent jamais dans une sauvegarde en ligne.</p>
+        </div>
+        <div class="df-stage st-ph" data-scene="phone" role="img"></div>
       </article>
     </div>
   </div>
@@ -1457,6 +1510,13 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
 (function () {
   var T = {
     ar: {
+      phT1: "تبقون في قاعتكم،",
+      phT2: "والطابور يأتي إليكم.",
+      phLede: "هاتف الطبيب هو تطبيق ميديكا نفسه الذي يستعمله الاستقبال، مضبوطًا على يومكم أنتم.",
+      ph1t: "لمسة واحدة، ويدخل المريض التالي.",
+      ph1p: "يعرض هاتفكم المريض الذي في الفحص والمرضى الذين ينتظرونكم مع وقت انتظارهم التقديري. زرّ «التالي» ينادي المريض القادم، فيراه الاستقبال وشاشة القاعة فورًا. وقبل أن ينهض المريض، تحدّدون موعده القادم في أوقاتكم الخاصة، حتى دون شبكة.",
+      ph1g: "لا تخرجون من القاعة لمناداة اسم، ولا تبقى أي متابعة معلّقة على اتصال يجب إجراؤه لاحقًا.",
+      ph1s: "تتقدّم الحالة المستعجلة دون أن يظهر سببها في قاعة الانتظار. لا يتصرّف الهاتف إلا في مرضى طبيبه، وعلى أندرويد لا تُحفظ بياناته أبدًا في نسخة احتياطية سحابية.",
       cSpecTool: "أداة خاصة بتخصّصي",
       cWa: "واتساب والرسائل",
       str_other: "أخرى",
@@ -1796,6 +1856,13 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       copy: "نسخ العنوان", footer: "صُنع في الجزائر · العربية · Français · English"
     },
     en: {
+      phT1: "You stay in your room,",
+      phT2: "the queue comes to you.",
+      phLede: "The doctor's phone is the same Medica app as the front desk, set to your own day.",
+      ph1t: "One tap, and the next patient walks in.",
+      ph1p: "Your phone shows the patient with you and those waiting for you, with their estimated wait. “Next” calls the next patient, and the desk and the waiting-room screen see it at once. Before the patient stands up, you book the next visit in your own slots, even with no signal.",
+      ph1g: "You no longer step out to call a name, and no follow-up depends on a call someone has to remember to make.",
+      ph1s: "An urgent case moves to the top without its reason showing in the waiting room. The phone only acts on its own doctor's patients, and on Android its data never goes into a cloud backup.",
       cSpecTool: "A tool for my specialty",
       cWa: "WhatsApp and messages",
       str_other: "Other",
@@ -2773,7 +2840,8 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       day: { aria: "La veille à 20 h, le médecin reçoit sa journée : actes dans l'ordre, temps réservé et temps libre ; l'assistante voit les fournitures à préparer et les coche ; une alerte signale une patiente à appeler.",
         notif: "20:00 · Votre journée de demain", count: "9 patients", rows: [["08:30", "Détartrage", "30 min"], ["09:10", "Traitement de canal · 2/3 Nettoyage", "40 min"], ["10:00", "Extraction", "30 min"], ["11:00", "Couronne · 3/3 Pose", "45 min"]],
         more: "+ 5 autres", cap: "Réservé 6 h 10 sur 7 h · 50 min libres pour un cas urgent", prep: "Préparation · assistante",
-        sup: [["Anesthésiques", 4], ["Kit endo", 2], ["Porte-empreinte", 1], ["Ciment provisoire", 1]], ready: "prêt", warn: "Mme Bouzid doit apporter ses analyses. L'accueil l'appelle ce soir." }
+        sup: [["Anesthésiques", 4], ["Kit endo", 2], ["Porte-empreinte", 1], ["Ciment provisoire", 1]], ready: "prêt", warn: "Mme Bouzid doit apporter ses analyses. L'accueil l'appelle ce soir." },
+      phone: {"aria": "Le téléphone du médecin : il prend le prochain rendez-vous du patient en consultation, appelle le suivant d'un geste, et reçoit un cas urgent signalé par l'accueil ; l'accueil et l'écran de la salle suivent aussitôt.", "doc": "Dr Benali", "room": "Salle 2", "now": "En consultation", "cur": "Amel K.", "acts": ["Prochain RDV", "Terminer", "Pas là"], "waiting": "En attente", "rows": [["05", "Karim B."], ["06", "Lina S."], ["07", "Yacine M."], ["09", "Rachid T."]], "urg": "Urgent", "next": ["Suivant · 05 Karim B.", "Suivant · 06 Lina S.", "Suivant · 09 Rachid T."], "fu": "Prochain rendez-vous", "fuType": "Contrôle · mar. 8 déc.", "slots": ["17:00", "17:20", "17:40"], "desk": "Accueil", "log": ["Amel K. · RDV pris mar. 8 déc. · 17:20", "Ticket 05 appelé · Salle 2", "Cas urgent pour Dr Benali · motif réservé à l'équipe"], "tv": "Salle 2"}
     },
     ar: {
       wait: "≈ {m} د", names: ["كريم", "أمل", "رشيد", "لينا", "ياسين"],
@@ -2791,7 +2859,8 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       day: { aria: "في المساء السابق عند 20:00 يتلقّى الطبيب يومه: الأعمال بالترتيب والوقت المحجوز والوقت الحرّ؛ وترى المساعدة اللوازم وتؤشّر عليها؛ وتنبيه يشير إلى مريضة يجب الاتّصال بها.",
         notif: "20:00 · يومك غدًا", count: "9 مرضى", rows: [["08:30", "إزالة الجير", "30 د"], ["09:10", "علاج قناة الجذر · 2/3 التنظيف", "40 د"], ["10:00", "قلع", "30 د"], ["11:00", "تاج · 3/3 التركيب", "45 د"]],
         more: "+ 5 آخرون", cap: "محجوز 6 س 10 د من 7 س · 50 د حرّة لحالة مستعجلة", prep: "التحضير · المساعدة",
-        sup: [["مخدّر", 4], ["عُدّة علاج العصب", 2], ["حامل الطبعة", 1], ["إسمنت مؤقّت", 1]], ready: "جاهز", warn: "على السيدة بوزيد إحضار تحاليلها. يتّصل بها الاستقبال هذا المساء." }
+        sup: [["مخدّر", 4], ["عُدّة علاج العصب", 2], ["حامل الطبعة", 1], ["إسمنت مؤقّت", 1]], ready: "جاهز", warn: "على السيدة بوزيد إحضار تحاليلها. يتّصل بها الاستقبال هذا المساء." },
+      phone: {"aria": "هاتف الطبيب: يحجز الموعد القادم للمريض الذي في الفحص، وينادي التالي بلمسة، ويتلقّى حالة مستعجلة يُبلغ عنها الاستقبال؛ ويتابع الاستقبال وشاشة القاعة فورًا.", "doc": "د. بن علي", "room": "القاعة 2", "now": "في الفحص", "cur": "أمل ك.", "acts": ["الموعد القادم", "إنهاء", "غير موجود"], "waiting": "في الانتظار", "rows": [["05", "كريم ب."], ["06", "لينا س."], ["07", "ياسين م."], ["09", "رشيد ت."]], "urg": "مستعجل", "next": ["التالي · 05 كريم ب.", "التالي · 06 لينا س.", "التالي · 09 رشيد ت."], "fu": "الموعد القادم", "fuType": "مراقبة · الثلاثاء 8 ديسمبر", "slots": ["17:00", "17:20", "17:40"], "desk": "الاستقبال", "log": ["أمل ك. · موعد محجوز الثلاثاء 8 ديسمبر · 17:20", "نوديت التذكرة 05 · القاعة 2", "حالة مستعجلة لـ د. بن علي · السبب للفريق فقط"], "tv": "القاعة 2"}
     },
     en: {
       wait: "≈ {m} min", names: ["Karim", "Amel", "Rachid", "Lina", "Yacine"],
@@ -2809,7 +2878,8 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       day: { aria: "At 8 pm the evening before, the doctor gets the day: procedures in order, booked and free time; the assistant sees the supplies and ticks them off; a warning flags a patient to call.",
         notif: "20:00 · Your day tomorrow", count: "9 patients", rows: [["08:30", "Scaling", "30 min"], ["09:10", "Root canal · 2/3 Cleaning", "40 min"], ["10:00", "Extraction", "30 min"], ["11:00", "Crown · 3/3 Fitting", "45 min"]],
         more: "+ 5 more", cap: "Booked 6 h 10 of 7 h · 50 min free for an urgent case", prep: "Preparation · assistant",
-        sup: [["Anaesthetic", 4], ["Endo kit", 2], ["Impression tray", 1], ["Temporary cement", 1]], ready: "ready", warn: "Mrs Bouzid must bring her test results. Reception calls her tonight." }
+        sup: [["Anaesthetic", 4], ["Endo kit", 2], ["Impression tray", 1], ["Temporary cement", 1]], ready: "ready", warn: "Mrs Bouzid must bring her test results. Reception calls her tonight." },
+      phone: {"aria": "The doctor's phone: it books the next visit for the patient in the room, calls the next patient with one tap, and receives an urgent case flagged by the desk; the desk and the waiting-room screen follow at once.", "doc": "Dr Benali", "room": "Room 2", "now": "With the doctor", "cur": "Amel K.", "acts": ["Next visit", "Finish", "Not here"], "waiting": "Waiting", "rows": [["05", "Karim B."], ["06", "Lina S."], ["07", "Yacine M."], ["09", "Rachid T."]], "urg": "Urgent", "next": ["Next · 05 Karim B.", "Next · 06 Lina S.", "Next · 09 Rachid T."], "fu": "Next visit", "fuType": "Check-up · Tue 8 Dec", "slots": ["17:00", "17:20", "17:40"], "desk": "Front desk", "log": ["Amel K. · booked Tue 8 Dec · 17:20", "Ticket 05 called · Room 2", "Urgent case for Dr Benali · reason kept for the team"], "tv": "Room 2"}
     }
   };
   var DF_CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2916,6 +2986,46 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
         ];
       },
       end: function (s, L, N) { [0, 1].forEach(function (i) { dfOne(s, '[data-n="' + i + '"] .txt').textContent = N.n[i]; this.pick(s, i); this.fill(s, N, i); }, this); dfOn(s, ".n-msg"); }
+    },
+    phone: {
+      build: function (s, L, P) {
+        var rows = P.rows.map(function (r, i) { var u = i === 3, w = u ? P.urg : dfWait(L, (i + 1) * 10);
+          return '<div class="ph-row' + (u ? " urg enter" : "") + '" data-t="' + r[0] + '" style="--i:' + (u ? 0 : i) + '"><span class="t">' + r[0] + '</span><span>' + r[1] + '</span><span class="w">' + w + '</span></div>'; }).join("");
+        s.el.innerHTML = '<div class="ph-grid" aria-hidden="true"><div class="ph-dev"><div class="ph-scr"><div class="ph-top"><b>' + P.doc + '</b><small>' + P.room + '</small></div>' +
+          '<div class="ph-cur"><small>' + P.now + '</small><div class="ph-who"><span class="t">04</span><span>' + P.cur + '</span></div><div class="ph-acts">' +
+          P.acts.map(function (a, i) { return '<span data-act="' + i + '">' + a + '</span>'; }).join("") + '</div></div>' +
+          '<span class="ph-next">' + P.next[0] + '</span><div class="ph-wait"><small>' + P.waiting + '</small><div class="ph-list">' + rows + '</div></div>' +
+          '<div class="ph-sheet"><b>' + P.fu + '</b><span>' + P.fuType + '</span><div class="p-slots">' + P.slots.map(function (v) { return '<span>' + v + '</span>'; }).join("") + '</div></div></div></div>' +
+          '<div class="ph-side"><div class="df-ui ph-desk"><h4>' + P.desk + '</h4><div class="ph-log">' + P.log.map(function (t) { return '<p>' + t + '</p>'; }).join("") + '</div></div>' +
+          '<div class="q-tv"><span>TV</span><b>05</b><span>' + P.tv + '</span></div></div></div>';
+      },
+      log: function (s, i) { dfAll(s, ".ph-log p")[i].classList.add("on"); },
+      call: function (s, L, P) {
+        var row = function (t) { return dfOne(s, '.ph-row[data-t="' + t + '"]'); }, who = dfOne(s, ".ph-who");
+        who.querySelector(".t").textContent = P.rows[0][0]; who.lastChild.textContent = P.rows[0][1];
+        row("05").classList.add("out"); row("06").style.setProperty("--i", 0); row("07").style.setProperty("--i", 1);
+        dfOne(s, ".ph-next").textContent = P.next[1];
+      },
+      urgent: function (s, L, P) {
+        var row = function (t) { return dfOne(s, '.ph-row[data-t="' + t + '"]'); };
+        row("09").classList.remove("enter"); row("06").style.setProperty("--i", 1); row("07").style.setProperty("--i", 2);
+        [["06", 25], ["07", 35]].forEach(function (p) { var w = row(p[0]).querySelector(".w"); w.textContent = dfWait(L, p[1]); w.classList.remove("bump"); void w.offsetWidth; w.classList.add("bump"); });
+        dfOne(s, ".ph-next").textContent = P.next[2];
+      },
+      steps: function (s, L, P) {
+        var d = this, act = function () { return dfOne(s, '[data-act="0"]'); }, nx = function () { return dfOne(s, ".ph-next"); };
+        return [
+          [900, function () { act().classList.add("press"); }],
+          [300, function () { act().classList.remove("press"); dfOn(s, ".ph-sheet"); }],
+          [1200, function () { dfAll(s, ".ph-sheet .p-slots span")[1].classList.add("pick"); }],
+          [800, function () { dfOne(s, ".ph-sheet").classList.remove("on"); act().classList.add("done"); d.log(s, 0); }],
+          [1500, function () { nx().classList.add("press"); }],
+          [250, function () { nx().classList.remove("press"); dfOne(s, ".ph-who").classList.add("swap"); }],
+          [300, function () { d.call(s, L, P); dfOne(s, ".ph-who").classList.remove("swap"); d.log(s, 1); dfOn(s, ".q-tv"); }],
+          [2000, function () { d.urgent(s, L, P); d.log(s, 2); }]
+        ];
+      },
+      end: function (s, L, P) { dfOne(s, '[data-act="0"]').classList.add("done"); this.call(s, L, P); this.urgent(s, L, P); [0, 1, 2].forEach(function (i) { this.log(s, i); }, this); dfOn(s, ".q-tv"); }
     },
     day: {
       build: function (s, L, D) {
