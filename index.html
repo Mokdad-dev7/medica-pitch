@@ -459,6 +459,19 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .sw-foot p { color: var(--muted); max-width: 70ch; font-size: .95rem; }
 @media (max-width: 980px) { .sw-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .sw-steps { grid-template-columns: 1fr; } }
+.sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.site-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: auto 1fr; transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
+.site-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(20, 28, 51, .45); }
+.site-card .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sunk); }
+.site-card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+.site-card:hover .shot img { transform: scale(1.04); }
+.site-card .body { padding: 22px; display: grid; gap: 10px; align-content: start; }
+.site-card .style { color: var(--accent); font-weight: 600; font-size: .9rem; }
+.site-card ul { margin: 4px 0 6px; padding-inline-start: 18px; color: var(--muted); font-size: .95rem; display: grid; gap: 4px; }
+.site-card .go { font-weight: 600; color: var(--ink); text-decoration: none; align-self: end; }
+.site-card .go:hover { color: var(--accent); }
+.site-card .fine { font-size: .82rem; color: var(--muted); }
+@media (max-width: 980px) { .sites { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
 /* Pre-registration */
 .prereg-sec { background: var(--sky); }
 .prereg { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
@@ -1184,6 +1197,25 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
   </div>
 </section>
 
+<!-- CLINIC WEBSITES (add-on, one-time, on quote) -->
+<section id="sites">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <h2><span data-i18n="siT1">Un site à votre image,</span> <em data-i18n="siT2">branché sur votre agenda.</em></h2>
+      <p class="lede" data-i18n="siL">En option, nous créons le site de votre cabinet. Vos patients y réservent dans votre agenda Medica, suivent leur tour, et lisent des horaires tenus à jour par l’agenda. Trois exemples, chacun dans son propre style :</p>
+    </div>
+    <div class="sites reveal">
+      <article class="site-card"><a class="shot" href="site-templates/pediatrie/" aria-hidden="true" tabindex="-1"><img src="site-templates/previews/pediatrie.jpg" alt="" width="1200" height="750" loading="lazy"></a>
+        <div class="body"><h3 data-i18n="si1n">Pédiatrie</h3><p class="style" data-i18n="si1s">Chaleureux et arrondi</p><ul><li data-i18n="si1a">Matinées des enfants en bonne santé, créneaux fièvre chaque jour</li><li data-i18n="si1b">Frères et sœurs réservés à la suite</li><li data-i18n="si1c">« Quel rendez-vous ? », avec les signes qui ne peuvent pas attendre</li></ul><a class="go" href="site-templates/pediatrie/" data-i18n="siGo">Voir le site →</a></div></article>
+      <article class="site-card"><a class="shot" href="site-templates/dentaire/" aria-hidden="true" tabindex="-1"><img src="site-templates/previews/dentaire.jpg" alt="" width="1200" height="750" loading="lazy"></a>
+        <div class="body"><h3 data-i18n="si2n">Cabinet dentaire</h3><p class="style" data-i18n="si2s">Éditorial et sobre</p><ul><li data-i18n="si2a">Chaque soin expliqué, étape par étape</li><li data-i18n="si2b">Le devis écrit avant de commencer</li><li data-i18n="si2c">Un plan de soins suivi jusqu’au bout</li></ul><a class="go" href="site-templates/dentaire/" data-i18n="siGo">Voir le site →</a></div></article>
+      <article class="site-card"><a class="shot" href="site-templates/laboratoire/" aria-hidden="true" tabindex="-1"><img src="site-templates/previews/laboratoire.jpg" alt="" width="1200" height="750" loading="lazy"></a>
+        <div class="body"><h3 data-i18n="si3n">Laboratoire d’analyses</h3><p class="style" data-i18n="si3s">Précis, comme un compte rendu</p><ul><li data-i18n="si3a">La journée du laboratoire, en direct</li><li data-i18n="si3b">Le guide des analyses : jeûne et délais</li><li data-i18n="si3c">Prise de sang au laboratoire ou à domicile</li></ul><p class="fine" data-i18n="si3x">Le guide des analyses et le suivi des résultats arrivent avec le pack laboratoire.</p><a class="go" href="site-templates/laboratoire/" data-i18n="siGo">Voir le site →</a></div></article>
+    </div>
+    <div class="sw-foot reveal"><p data-i18n="siF">Créé pour vous, sur votre propre nom de domaine, et payé une fois. Tarif sur devis. Les cabinets, les personnes et les créneaux de ces exemples sont fictifs.</p><a class="btn btn-primary" href="#preinscription" data-i18n="siCta">Demander un devis</a></div>
+  </div>
+</section>
+
 <!-- PRE-REGISTRATION -->
 <section id="preinscription" class="prereg-sec">
   <div class="wrap prereg">
@@ -1487,7 +1519,7 @@ details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
     </div>
     <div class="foot-cols">
       <div><span class="brand" data-i18n="brand">medica</span><p data-i18n="footAbout">Rendez-vous, file d'attente en direct et rappels pour les cabinets, centres et cliniques d'Algérie, toutes spécialités.</p></div>
-      <div><b data-i18n="fcProduct">Produit</b><a href="#matin" data-i18n="nav1">Le problème</a><a href="#produit" data-i18n="nav3">Produit</a><a href="#specialites" data-i18n="nav6">Spécialités</a><a href="#demo" data-i18n="nav2">Démo</a><a href="#tarifs" data-i18n="nav4">Tarifs</a></div>
+      <div><b data-i18n="fcProduct">Produit</b><a href="#matin" data-i18n="nav1">Le problème</a><a href="#produit" data-i18n="nav3">Produit</a><a href="#specialites" data-i18n="nav6">Spécialités</a><a href="#demo" data-i18n="nav2">Démo</a><a href="#tarifs" data-i18n="nav4">Tarifs</a><a href="#sites" data-i18n="fcSites">Sites de cabinet</a></div>
       <div><b data-i18n="fcContact">Contact</b><a href="#preinscription" data-i18n="stickyB">Me pré-inscrire</a><a href="#idees" data-i18n="nav5">Vos idées</a><a href="mailto:ars.tech.app@gmail.com">ars.tech.app@gmail.com</a></div>
     </div>
     <div class="foot-bottom">
@@ -1669,6 +1701,29 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       photosBy: "الصور",
       fcContact: "تواصل",
       fcProduct: "المنتج",
+      siT1: "موقع يشبهكم،",
+      siT2: "مرتبط بجدول مواعيدكم.",
+      siL: "اختياريًا، نُنشئ موقع عيادتكم. يحجز فيه مرضاكم في جدول ميديكا الخاص بكم، ويتابعون دورهم، ويقرؤون توقيتًا يحدّثه الجدول تلقائيًا. ثلاثة أمثلة، لكلٍّ أسلوبه الخاص:",
+      si1n: "طب الأطفال",
+      si1s: "دافئ ومستدير",
+      si1a: "صباحيات للأطفال الأصحّاء، ومواعيد للحمّى كل يوم",
+      si1b: "الإخوة والأخوات محجوزون على التوالي",
+      si1c: "«أيّ موعد؟»، مع العلامات التي لا تحتمل الانتظار",
+      si2n: "عيادة أسنان",
+      si2s: "تحريري وهادئ",
+      si2a: "كل علاج مشروح، مرحلةً بمرحلة",
+      si2b: "التقدير المكتوب قبل البدء",
+      si2c: "خطة علاج متابَعة حتى النهاية",
+      si3n: "مخبر التحاليل",
+      si3s: "دقيق، بأسلوب التقرير",
+      si3a: "يوم المخبر، مباشرة",
+      si3b: "دليل التحاليل: الصيام ومدة النتائج",
+      si3c: "سحب الدم في المخبر أو في المنزل",
+      si3x: "دليل التحاليل ومتابعة النتائج يأتيان مع باقة المخابر.",
+      siGo: "شاهد الموقع ←",
+      siF: "يُنشأ لكم، على اسم نطاقكم الخاص، ويُدفع مرة واحدة. السعر حسب العرض. العيادات والأشخاص والمواعيد في هذه الأمثلة خيالية.",
+      siCta: "اطلب عرض سعر",
+      fcSites: "مواقع العيادات",
       footAbout: "مواعيد وطابور انتظار مباشر وتذكيرات للعيادات والمراكز والمصحّات في الجزائر، لكل التخصّصات.",
       estYour: "سعركم",
       pk3: "أكثر من 10 أطباء أو عدة فروع: حسب العرض",
@@ -2015,6 +2070,29 @@ var MEDICA_BACKEND = { url: "", anonKey: "" };
       photosBy: "Photos",
       fcContact: "Contact",
       fcProduct: "Product",
+      siT1: "A website that looks like you,",
+      siT2: "connected to your agenda.",
+      siL: "As an option, we build your practice's website. Patients book straight into your Medica agenda, follow their turn, and read opening hours the agenda keeps up to date. Three examples, each in its own style:",
+      si1n: "Pediatrics",
+      si1s: "Warm and rounded",
+      si1a: "Healthy-child mornings, fever slots every day",
+      si1b: "Brothers and sisters booked one after another",
+      si1c: "“Which visit?”, with the signs that can't wait",
+      si2n: "Dental practice",
+      si2s: "Editorial and quiet",
+      si2a: "Every treatment explained, step by step",
+      si2b: "A written quote before anything starts",
+      si2c: "A treatment plan followed to the end",
+      si3n: "Medical lab",
+      si3s: "Precise, like a lab report",
+      si3a: "The lab's day, live",
+      si3b: "A test guide: fasting and turnaround",
+      si3c: "Blood tests at the lab or at home",
+      si3x: "The test guide and result tracking come with the lab pack.",
+      siGo: "See the site →",
+      siF: "Built for you, on your own domain name, and paid once. Price on quote. The practices, people and times in these examples are fictional.",
+      siCta: "Ask for a quote",
+      fcSites: "Clinic websites",
       footAbout: "Appointments, live queue and reminders for practices, centres and clinics in Algeria, in all specialties.",
       estYour: "Your price",
       pk3: "More than 10 doctors or several sites: on quote",

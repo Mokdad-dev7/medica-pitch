@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site cabinet dentaire</title>
+<meta name="claude:search" content="Sample website for a dental practice, built on a clinic's Medica account. Every treatment explained step by step with its length and number of visits, a written quote before starting, a which-appointment picker, a sample treatment plan booked ahead, and a live timeline of the practice's day. Editorial look: bone paper, deep green, serif headings, full-bleed photo, in French, Arabic and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F3EFE8,#111413);--surface:light-dark(#FBF9F5,#191D1C);--ink:light-dark(#161513,#EEEAE2);--muted:light-dark(#6B665E,#A8A39A);
+  --line:light-dark(#DCD5C9,#2D3331);--green:light-dark(#0F3D3A,#86CDB9);--green-solid:#0F3D3A;--mint:light-dark(#CDE7DD,#1E3532);--warm:light-dark(#B8642F,#E4A06E);
+  --serif:"Instrument Serif","Reem Kufi",Georgia,serif;--sans:"Figtree","IBM Plex Sans Arabic",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+html[lang=ar]{--serif:"Reem Kufi","Instrument Serif",serif;--sans:"IBM Plex Sans Arabic","Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-weight:500}
+em{font-style:italic}html[lang=ar] em{font-style:normal;color:var(--green)}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(18px,3.6vw)}
+.sample{background:var(--ink);color:var(--bg);font-size:12.5px;text-align:center;padding:6px 16px;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 22px;border-radius:2px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .25s,color .25s,gap .3s var(--ease)}
+.btn:hover{gap:18px}.btn .ar{font-family:var(--sans)}[dir=rtl] .btn .ar{transform:scaleX(-1)}
+.b-ink{background:var(--ink);color:var(--bg)}.b-green{background:var(--green-solid);color:#F3EFE8}.b-line{border-color:currentColor}.b-wa{background:#1FA855;color:#fff}
+.b-light{background:#F3EFE8;color:#161513}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1}
+.brand small{color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+html[lang=ar] .brand small{letter-spacing:0}
+nav.links{display:flex;gap:28px}nav.links a{text-decoration:none;font-size:.92rem;font-weight:500;white-space:nowrap}nav.links a:hover{color:var(--green)}
+.acts{display:flex;align-items:center;gap:14px}
+.lang{display:flex;gap:4px;font-size:.85rem}
+.lang button{border:0;background:none;cursor:pointer;padding:6px 4px;min-width:30px;min-height:36px;color:var(--muted);font-weight:600}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:1100px){nav.links{display:none}}@media(max-width:560px){.bar .btn{display:none}.brand small{display:none}}
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;color:#F3EFE8;isolation:isolate;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,21,.86) 0%,rgba(10,22,21,.55) 45%,rgba(10,22,21,.05) 80%),linear-gradient(0deg,rgba(10,22,21,.7),transparent 45%);z-index:-1}
+[dir=rtl] .hero::before{background:linear-gradient(-90deg,rgba(10,22,21,.86) 0%,rgba(10,22,21,.55) 45%,rgba(10,22,21,.05) 80%),linear-gradient(0deg,rgba(10,22,21,.7),transparent 45%)}
+.hero .in{padding-block:clamp(80px,12vw,150px) 0}
+.hero .kick{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+html[lang=ar] .hero .kick{letter-spacing:0}
+.hero h1{font-size:clamp(3rem,7.4vw,6.6rem);line-height:.95;letter-spacing:-.01em;max-width:11ch;margin-top:18px}
+html[lang=ar] .hero h1{line-height:1.3;font-size:clamp(2.6rem,6vw,5rem)}
+.hero h1 em{color:#BFE3D6}
+.hero .lede{max-width:44ch;margin-top:22px;font-size:1.1rem;opacity:.88}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,7vw,90px);border-top:1px solid rgba(243,239,232,.3)}
+.facts div{padding:18px 0 22px;display:grid;gap:2px}.facts div+div{padding-inline-start:24px;border-inline-start:1px solid rgba(243,239,232,.3)}
+.facts div>span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}html[lang=ar] .facts div>span{letter-spacing:0}
+.facts b{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2.4vw,2rem);font-variant-numeric:tabular-nums}
+.facts i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7FE0B0;margin-inline-end:8px;vertical-align:middle;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,224,176,.6)}70%{box-shadow:0 0 0 9px transparent}}
+@media(max-width:640px){.facts{grid-template-columns:1fr}.facts div+div{padding-inline-start:0;border-inline-start:0;border-top:1px solid rgba(243,239,232,.3)}}
+/* editorial sections */
+section{padding-block:clamp(64px,9vw,120px);border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.8fr);gap:20px 40px;align-items:start;margin-bottom:clamp(32px,5vw,56px)}
+.sh .no{font-family:var(--serif);font-size:1.4rem;color:var(--green);padding-top:.6rem}
+h2{font-size:clamp(2.3rem,4.8vw,4.1rem);line-height:1;letter-spacing:-.01em}
+html[lang=ar] h2{line-height:1.3;font-size:clamp(2rem,4vw,3.3rem)}
+.sh p{color:var(--muted);padding-top:.5rem}
+@media(max-width:900px){.sh{grid-template-columns:1fr}.sh .no{padding:0}}
+.pains{border-top:1px solid var(--ink)}
+.pain{display:grid;grid-template-columns:120px minmax(0,.9fr) minmax(0,1.1fr);gap:16px 40px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pain .n{font-family:var(--serif);font-size:1.15rem;color:var(--muted)}
+.pain .was{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--warm) 70%,transparent);text-decoration-thickness:1.5px}
+.pain b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2.4vw,1.9rem);line-height:1.15}
+html[lang=ar] .pain b{font-weight:500}
+.pain .now p{color:var(--muted);margin-top:6px;font-size:.96rem}
+@media(max-width:900px){.pain{grid-template-columns:1fr;gap:8px}}
+/* treatment menu */
+.menu{border-top:1px solid var(--ink)}
+.menu details{border-bottom:1px solid var(--line)}
+.menu summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 120px 140px 30px;gap:16px;align-items:baseline;padding:22px 0;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary h3{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.1}
+.menu summary span{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+.menu summary i{font-style:normal;font-size:1.5rem;color:var(--green);transition:transform .35s var(--ease);justify-self:end}
+.menu details[open] summary i{transform:rotate(45deg)}
+.menu ol{margin:0 0 26px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.menu ol li{counter-increment:s;background:var(--surface);border:1px solid var(--line);padding:16px;font-size:.93rem;display:grid;gap:8px;align-content:start}
+.menu ol li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:1.3rem;color:var(--green)}
+.menu .meta{grid-column:1/-1;color:var(--muted);font-size:.88rem}
+@media(max-width:760px){.menu summary{display:flex;flex-wrap:wrap;column-gap:16px;position:relative;padding-inline-end:36px}.menu summary h3{flex:0 0 100%}.menu summary i{position:absolute;inset-inline-end:0;top:20px}.menu ol{grid-template-columns:1fr 1fr}}
+.quote{margin-top:28px;display:flex;gap:16px;align-items:center;padding:18px 22px;background:var(--mint);font-size:.98rem}
+.quote b{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+/* picker + plan */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.sym{display:grid;gap:0;border-top:1px solid var(--ink)}
+.sym button{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:start;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;font-size:1.02rem;transition:padding .3s var(--ease),color .2s}
+.sym button::after{content:"→";color:var(--muted)}[dir=rtl] .sym button::after{content:"←"}
+.sym button[aria-pressed=true]{color:var(--green);padding-inline-start:14px;font-weight:600}.sym button[aria-pressed=true]::after{color:var(--green)}
+.verdict{margin-top:22px;background:var(--green-solid);color:#F3EFE8;padding:24px;display:grid;gap:8px}
+.verdict small{opacity:.7;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}html[lang=ar] .verdict small{letter-spacing:0}
+.verdict b{font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1.1}.verdict p{opacity:.85}
+.warn{margin-top:14px;font-size:.9rem;color:var(--warm);border-inline-start:2px solid var(--warm);padding-inline-start:12px}
+.plan{border:1px solid var(--line);background:var(--surface);padding:clamp(20px,3vw,32px)}
+.plan h3{font-size:1.7rem;line-height:1.1}.plan>p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.steps{list-style:none;margin:22px 0 0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;inset-block:10px;inset-inline-start:7px;width:1px;background:var(--line)}
+.steps li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;align-items:baseline}
+.steps li::before{content:"";width:15px;height:15px;border-radius:50%;border:1.5px solid var(--green);background:var(--surface);position:relative;top:3px}
+.steps li.done::before{background:var(--green)}
+.steps b{font-weight:600}.steps small{grid-column:2;color:var(--muted);font-size:.86rem}
+.steps .st{font-size:.8rem;font-weight:600;padding:2px 10px;border:1px solid var(--line);white-space:nowrap}
+.steps li.done .st{color:var(--muted)}.steps li.booked .st{background:var(--mint);border-color:transparent;color:var(--green)}
+.steps li.next .st{color:var(--warm);border-color:currentColor}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+/* day */
+.day-sec{background:var(--green-solid);color:#F3EFE8;border-bottom:0}
+.day-sec .sh .no{color:#BFE3D6}.day-sec .sh p{color:rgba(243,239,232,.72)}
+.clock{display:inline-block;margin-top:16px;font-variant-numeric:tabular-nums;font-size:.95rem;border-bottom:1px solid rgba(243,239,232,.4);padding-bottom:4px}
+.hours-line{position:relative;height:1px;background:rgba(243,239,232,.25);margin-bottom:28px}
+.hours-line i{position:absolute;inset-block-start:-1px;height:3px;inset-inline-start:0;width:0;background:#BFE3D6;transition:width 1.6s var(--ease)}
+.hours-line b{position:absolute;top:-6px;width:13px;height:13px;margin-inline-start:-6px;border-radius:50%;background:#BFE3D6;inset-inline-start:0;transition:inset-inline-start 1.6s var(--ease)}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.stops li{padding:0 16px 0 0;display:grid;gap:8px;align-content:start;opacity:.55;transition:opacity .4s}
+[dir=rtl] .stops li{padding:0 0 0 16px}
+.stops li.cur,.stops li.up{opacity:1}
+.stops time{font-family:var(--serif);font-size:1.9rem;line-height:1}
+.stops b{font-weight:600}.stops p{font-size:.86rem;color:rgba(243,239,232,.75)}
+.stops li.cur time{color:#BFE3D6}.stops .tag{justify-self:start;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:#BFE3D6;color:#0F3D3A;padding:2px 8px}
+@media(max-width:1100px){.stops{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.hours-line{display:none}}@media(max-width:620px){.stops{grid-template-columns:1fr 1fr}}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.book .side p{color:var(--muted);margin-top:16px;max-width:42ch}
+.how{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--ink)}
+.how li{display:grid;grid-template-columns:48px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.how span{font-family:var(--serif);font-size:1.4rem;color:var(--green)}.how p{color:var(--muted);font-size:.93rem}
+.alts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.qr{display:flex;gap:14px;align-items:center;margin-top:18px;font-size:.88rem;color:var(--muted)}
+.qr svg{flex:none;width:72px;height:72px;background:#fff;padding:6px;border:1px solid var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(20px,3vw,36px)}
+.panel h3{font-size:2rem;margin-bottom:16px}
+.lbl{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block;font-weight:600}
+html[lang=ar] .lbl{letter-spacing:0;font-size:.9rem}
+.blk{margin-top:22px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{min-height:44px;padding:0 16px;border-radius:2px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.opt small{color:var(--muted)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.opt[aria-pressed=true] small{color:inherit;opacity:.75}
+.opt:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.day{min-height:60px;border-radius:2px;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-content:center;text-align:center;line-height:1.25;font-weight:600}
+.day small{color:var(--muted);font-size:.78rem;font-weight:500}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.day[aria-pressed=true] small{color:inherit;opacity:.75}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}.slots .opt{font-variant-numeric:tabular-nums;padding:0 13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=tel]{width:100%;min-height:50px;padding:10px 0;border:0;border-bottom:1px solid var(--ink);background:none;font-size:16px;border-radius:0}
+input:focus{outline:none;border-bottom-width:2px;border-color:var(--green)}
+.err{color:#C0392B;font-size:.9rem;font-weight:600;min-height:1.2em;margin-top:10px}
+.note{font-size:.84rem;color:var(--muted)}
+.done{display:grid;gap:14px;justify-items:start}
+.done[hidden],.form[hidden]{display:none}
+.ticket{border:1px solid var(--ink);padding:18px 22px;display:grid;gap:2px;min-width:240px}
+.ticket b{font-family:var(--serif);font-weight:400;font-size:3.6rem;line-height:1}
+@media(max-width:940px){.book{grid-template-columns:1fr}}@media(max-width:520px){.grid2{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* info */
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.info h3{font-size:2rem;margin-bottom:12px}
+.hours div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours .today{color:var(--green);font-weight:600}.hours .off{color:var(--muted)}
+.from{margin-top:12px;font-size:.86rem;color:var(--muted)}
+.info figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:22px}
+.access p{color:var(--muted);margin-bottom:10px}.access b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--bg);padding:clamp(40px,6vw,80px) 0 28px}
+.big{font-family:var(--serif);font-size:clamp(3rem,10vw,9rem);line-height:.95;text-decoration:none;display:block}
+.big em{color:var(--mint)}
+html[lang=ar] .big{line-height:1.3;font-size:clamp(2.4rem,8vw,6.5rem)}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:48px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.fcols a{text-decoration:none;opacity:.8}.fcols a:hover{opacity:1;text-decoration:underline}
+.fcols p,.fcols small{opacity:.7}.fcols b{font-family:var(--serif);font-weight:400;font-size:1.6rem}
+.legal{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;opacity:.65}
+@media(max-width:760px){.fcols{grid-template-columns:1fr}}
+.sticky{display:none}
+@media(max-width:760px){.sticky{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:40;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}.sticky .btn{flex:1}footer{padding-bottom:110px}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- THESIS: a dental practice's own site that takes the fear and the guesswork out: every treatment explained, a written quote first, nothing left half done.
+OWN-WORLD: editorial. Bone paper, deep green, a full-bleed photo, Instrument Serif headings, hairline rules, square corners, numbered sections.
+Distinct from the pediatrics (warm, rounded) and lab (gradient, pills) samples.
+SCOPE NOTE (internal): booking, queue, live tracking, protocols per specialty, next step booked at the end of the visit and the unfinished-treatments list are Medica v1;
+check-up recalls are shown as "soon" (P2–3). Quotes are the practice's own document. -->
+<p class="sample"><span data-t="sample"></span> <a href="https://mokdad-dev7.github.io/medica-pitch/#sites" style="color:inherit;font-weight:700">← Medica</a></p>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><b data-t="name"></b><small data-t="tag"></small></a>
+  <nav class="links" aria-label="Menu"><a href="#soins" data-t="n1"></a><a href="#choisir" data-t="n2"></a><a href="#journee" data-t="n3"></a><a href="#horaires" data-t="n4"></a></nav>
+  <div class="acts">
+    <div class="lang" role="group" aria-label="Langue / اللغة / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>
+    <a class="btn b-ink" href="#rdv"><span data-t="bookShort"></span><span class="ar" aria-hidden="true">→</span></a>
+  </div>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <img src="hero.jpg" alt="" width="1600" height="1067">
+  <div class="wrap in">
+    <p class="kick" data-t="kick"></p>
+    <h1><span data-t="h1a"></span> <em data-t="h1b"></em></h1>
+    <p class="lede" data-t="lede"></p>
+    <div class="cta"><a class="btn b-light" href="#rdv"><span data-t="book"></span><span class="ar" aria-hidden="true">→</span></a><a class="btn b-line" href="#soins" data-t="seeCare"></a></div>
+    <div class="facts" role="status"><div><span data-t="live"></span><b><i aria-hidden="true"></i><span id="wait"></span></b></div><div><span data-t="next"></span><b id="nextSlot"></b></div><div><span data-t="urgL"></span><b data-t="urgV"></b></div></div>
+  </div>
+</div>
+
+<section id="change"><div class="wrap">
+  <div class="sh reveal"><span class="no">01</span><h2><span data-t="pT1"></span> <em data-t="pT2"></em></h2><p data-t="pP"></p></div>
+  <div class="pains reveal" id="pains"></div>
+</div></section>
+
+<section id="soins"><div class="wrap">
+  <div class="sh reveal"><span class="no">02</span><h2><span data-t="mT1"></span> <em data-t="mT2"></em></h2><p data-t="mP"></p></div>
+  <div class="menu reveal" id="menu"></div>
+  <p class="quote reveal"><b data-t="qT"></b><span data-t="qP"></span></p>
+</div></section>
+
+<section id="choisir"><div class="wrap">
+  <div class="sh reveal"><span class="no">03</span><h2><span data-t="cT1"></span> <em data-t="cT2"></em></h2><p data-t="cP"></p></div>
+  <div class="duo">
+    <div class="reveal"><div class="sym" id="sym"></div><div class="verdict" id="verdict" aria-live="polite"></div><p class="warn" data-t="warn"></p></div>
+    <div class="plan reveal"><h3 data-t="plT"></h3><p data-t="plP"></p><ol class="steps" id="plan"></ol></div>
+  </div>
+</div></section>
+
+<section id="journee" class="day-sec"><div class="wrap">
+  <div class="sh reveal"><span class="no">04</span><div><h2><span data-t="jT1"></span> <em data-t="jT2"></em></h2><p class="clock" role="status" id="clock"></p></div><p data-t="jP"></p></div>
+  <div class="hours-line reveal" aria-hidden="true"><i id="fill"></i><b id="knob"></b></div>
+  <ol class="stops reveal" id="stops"></ol>
+</div></section>
+
+<section id="rdv"><div class="wrap book">
+  <div class="side reveal">
+    <span class="no" style="font-family:var(--serif);font-size:1.4rem;color:var(--green)">05</span>
+    <h2 style="margin-top:12px"><span data-t="bkT1"></span> <em data-t="bkT2"></em></h2><p data-t="bkP"></p>
+    <ol class="how"><li><span>i.</span><div><b data-t="s1t"></b><p data-t="s1p"></p></div></li><li><span>ii.</span><div><b data-t="s2t"></b><p data-t="s2p"></p></div></li><li><span>iii.</span><div><b data-t="s3t"></b><p data-t="s3p"></p></div></li></ol>
+    <div class="alts"><a class="btn b-wa" href="https://wa.me/213550000000?text=rdv" data-t="waBtn"></a><span class="btn b-line" data-t="phone"></span></div>
+    <div class="qr"><svg viewBox="0 0 25 25" aria-hidden="true" id="qr"></svg><span data-t="qr"></span></div>
+  </div>
+  <form class="panel reveal" id="form" novalidate>
+    <div class="form" id="fbody">
+      <h3 data-t="fT"></h3>
+      <div><span class="lbl" data-t="fType"></span><div class="opts" id="types"></div></div>
+      <div class="blk"><span class="lbl" data-t="fDay"></span><div class="days" id="days"></div></div>
+      <div class="blk"><span class="lbl" data-t="fTime"></span><div class="slots" id="slots"></div></div>
+      <div class="grid2 blk">
+        <label><span class="lbl" data-t="fName"></span><input type="text" id="who" autocomplete="name" maxlength="60"></label>
+        <label><span class="lbl" data-t="fPhone"></span><input type="tel" id="tel" dir="ltr" inputmode="tel" placeholder="0551 23 45 67" maxlength="20"></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn b-green" type="submit" style="width:100%"><span data-t="fSend"></span><span class="ar" aria-hidden="true">→</span></button>
+      <p class="note" data-t="fNote" style="margin-top:12px"></p>
+    </div>
+    <div class="done" id="done" hidden tabindex="-1">
+      <div class="ticket"><span data-t="tk"></span><b id="tkn">07</b><span id="tkw"></span></div>
+      <h3 data-t="dT" style="margin:0"></h3><p class="note" data-t="dP"></p>
+      <button class="btn b-line" type="button" id="again" data-t="again"></button>
+    </div>
+  </form>
+</div></section>
+
+<section id="horaires"><div class="wrap info">
+  <div class="reveal"><h3 data-t="hT"></h3><div class="hours" id="hours"></div><p class="from" data-t="hFrom"></p></div>
+  <div class="access reveal"><figure><img src="controle.jpg" alt="" width="1200" height="675"></figure><h3 data-t="aT"></h3><p data-t="aAddr"></p><p data-t="aHow"></p><p><b data-t="aPhone"></b> <span dir="ltr">0550 00 00 00</span></p>
+    <a class="btn b-line" href="https://maps.google.com/?q=Bab+Ezzouar+Alger" data-t="aMap"></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="big" href="#rdv"><span data-t="big1"></span> <em data-t="big2"></em></a>
+  <div class="fcols"><div><b data-t="name"></b><p data-t="fAbout" style="margin-top:8px;max-width:46ch"></p></div>
+    <div style="display:grid;gap:8px;align-content:start"><a href="#rdv" data-t="n0"></a><a href="#soins" data-t="n1"></a><a href="#horaires" data-t="n4"></a></div>
+    <div style="display:grid;gap:8px;align-content:start"><a href="https://app.medica.dz" data-t="team"></a><small data-t="by"></small></div></div>
+  <div class="legal"><span data-t="legal"></span><span data-t="privacy"></span></div>
+</div></footer>
+<div class="sticky"><a class="btn b-ink" href="#rdv" data-t="bookShort"></a><a class="btn b-wa" href="https://wa.me/213550000000?text=rdv" data-t="waShort"></a></div>
+
+<script>
+{
+const T = {
+ fr: { sample: "Exemple de site de cabinet, créé à partir d'un compte Medica. Le cabinet, les personnes et les créneaux sont fictifs. Photos : Unsplash (Kamal Hoseinianzade, Shedrack Salami).",
+  name: "Les Oliviers", tag: "Cabinet dentaire · Bab Ezzouar", n0: "Rendez-vous", n1: "Les soins", n2: "Quel rendez-vous ?", n3: "La journée", n4: "Horaires", book: "Prendre rendez-vous", bookShort: "Rendez-vous",
+  kick: "Dr Hamidi · Chirurgie dentaire", h1a: "Des soins", h1b: "expliqués, à l'heure prévue.", lede: "Vous savez ce qui va se passer, combien de séances, et combien ça coûtera avant de commencer. Et vous ne passez pas la matinée en salle d'attente.", seeCare: "Voir les soins",
+  live: "Attente actuelle", next: "Prochain créneau", urgL: "Urgence douleur", urgV: "Gardée chaque jour",
+  pT1: "Ce qui vous retenait", pT2: "d'aller chez le dentiste.", pP: "La peur, le prix, l'attente, les traitements jamais finis. Six raisons qu'on entend, et ce que le cabinet a changé.",
+  pains: [["Avoir peur de ce qui va se passer dans le fauteuil.", "Chaque soin expliqué avant de commencer.", "Les étapes, la durée et l'anesthésie sont écrites ici, et le dentiste les revoit avec vous."],
+   ["Ne pas savoir combien coûtera le traitement.", "Un devis écrit, dès la première séance.", "Pour un traitement en plusieurs séances, vous connaissez le total avant de vous engager."],
+   ["Mal aux dents, et pas de rendez-vous avant la semaine prochaine.", "Des créneaux d'urgence chaque jour.", "Appelez ou écrivez dès le matin : un créneau douleur est gardé à 11 h 30."],
+   ["Un traitement commencé, jamais terminé.", "Vos séances suivantes réservées avant de partir.", "Le cabinet suit les traitements en cours et vous rappelle si une séance manque."],
+   ["Une heure en salle d'attente pour un détartrage.", "Vous arrivez à l'heure, pas avant.", "Votre ticket suit votre tour sur le téléphone, et vous êtes prévenu en cas de retard."],
+   ["Oublier le contrôle, jusqu'à la prochaine douleur.", "Un rappel pour le contrôle des six mois.", "Un message quand c'est le moment, si vous le souhaitez."]],
+  mT1: "Les soins,", mT2: "étape par étape.", mP: "Ouvrez un soin pour voir comment il se déroule. Les durées sont celles réservées dans l'agenda : personne n'est pressé.",
+  duration: "{m} min", sessions: ["1 séance", "{n} séances"], onQuote: "Tarif : sur devis, après le bilan.",
+  qT: "Le devis avant les soins.", qP: "Vous le recevez écrit, vous le gardez, vous décidez chez vous.",
+  cT1: "Quel rendez-vous", cT2: "prendre ?", cP: "Choisissez ce qui vous arrive : le cabinet vous dit quel rendez-vous réserver, et quand.",
+  syms: [["Douleur forte, qui réveille la nuit", "u", "Une urgence, aujourd'hui", "Réservez le créneau douleur de 11 h 30, ou appelez dès 8 h 30."], ["Une dent cassée, ou une couronne tombée", "u", "Une urgence, aujourd'hui", "Gardez le morceau ou la couronne, et venez avec."], ["Les gencives saignent au brossage", "d", "Un détartrage avec bilan", "Trente minutes, sans urgence : dans la semaine."], ["Sensible au froid ou au sucré", "c", "Un contrôle", "Le dentiste cherche une carie ou une gencive qui recule."], ["Rien de particulier, c'est le moment", "c", "Un contrôle et bilan", "Tous les six mois, et le devis si un soin est nécessaire."]],
+  verdictL: "Nous vous conseillons", reserve: "Réserver ce rendez-vous", warn: "Visage gonflé avec de la fièvre, ou difficulté à avaler : appelez le cabinet tout de suite, ou allez aux urgences.",
+  plT: "Exemple : un plan de soins suivi jusqu'au bout.", plP: "Une dévitalisation puis une couronne. Chaque séance est réservée avant de partir de la précédente.",
+  plan: [["Bilan et devis écrit", "done"], ["Dévitalisation, 1re séance", "done"], ["Dévitalisation, fin", "booked"], ["Couronne : préparation et empreinte", "booked"], ["Pose de la couronne", "next"]],
+  stDone: "Fait", stBooked: "Réservé", stNext: "Après l'empreinte",
+  jT1: "Une journée", jT2: "au cabinet.", jP: "La journée suit un ordre : les soins longs le matin, la douleur à midi, les contrôles l'après-midi. La ligne montre où en est la journée, maintenant.",
+  stops: [["08:00", "Stérilisation", "Les instruments du jour sortent de l'autoclave, la salle est préparée."], ["08:30", "Soins longs", "Dévitalisations et couronnes, quand tout le monde est reposé."], ["11:30", "Urgences douleur", "Un créneau gardé pour ceux qui ont eu mal dans la nuit."], ["12:30", "Prothésiste", "Les empreintes partent, les couronnes du jour arrivent."], ["14:00", "Contrôles, détartrages", "Les rendez-vous courts de l'après-midi."], ["16:30", "Après l'école", "Les enfants, avec plus de temps pour expliquer."], ["18:00", "Fermeture", "Stérilisation du soir, rappels du lendemain envoyés."]],
+  clkBefore: "Il est {t} : le cabinet ouvre à {o}.", clkAt: "Il est {t} : {s}.", clkAfter: "Il est {t} : le cabinet est fermé.", clkOff: "Le cabinet est fermé aujourd'hui.", now: "Maintenant",
+  bkT1: "Réservez", bkT2: "en une minute.", bkP: "Tout arrive dans le même agenda : jamais deux patients sur le même fauteuil à la même heure.",
+  s1t: "Vous choisissez l'heure", s1p: "Ici, sur WhatsApp, ou par téléphone à l'accueil.", s2t: "Vous recevez votre ticket", s2p: "Avec l'heure, et un rappel la veille.", s3t: "Vous arrivez à l'heure", s3p: "Votre tour avance sur votre téléphone.",
+  waBtn: "WhatsApp", waShort: "WhatsApp", phone: "Accueil : 0550 00 00 00", qr: "À l'accueil, scannez l'affiche : votre ticket s'ouvre sur WhatsApp.",
+  fT: "Votre rendez-vous", fType: "Pour quoi", fDay: "Quel jour", fTime: "À quelle heure", fName: "Votre nom", fPhone: "Votre téléphone", fSend: "Réserver ce créneau",
+  fNote: "Démonstration : rien n'est envoyé. Le site réel réserve dans l'agenda Medica du cabinet. Les autres soins se réservent après le bilan.", tk: "Votre ticket", dT: "C'est réservé.", dP: "Vous recevez votre ticket par SMS ou WhatsApp, et un rappel la veille. Pour annuler, répondez au message.", again: "Réserver un autre rendez-vous",
+  errSlot: "Choisissez un créneau.", errName: "Écrivez votre nom.", errTel: "Entrez un numéro algérien, par exemple 0551 23 45 67.", closed: "Fermé", noSlot: "Plus de place ce jour-là : essayez le jour suivant.",
+  hT: "Horaires", hFrom: "Ces horaires viennent de l'agenda du cabinet : une fermeture ou un congé s'affiche ici le jour même.",
+  aT: "Accès", aAddr: "<b>8 rue des Oliviers, Bab Ezzouar, Alger.</b> Premier étage, avec ascenseur.", aHow: "À 5 minutes à pied de l'arrêt de bus. Parking devant l'immeuble.", aPhone: "Accueil", aMap: "Ouvrir dans Google Maps",
+  big1: "Prenez", big2: "rendez-vous.", fAbout: "Cabinet de chirurgie dentaire à Bab Ezzouar : contrôles, détartrages, soins, dévitalisations, couronnes et urgences.", team: "Espace équipe", by: "Rendez-vous en ligne par Medica",
+  legal: "© 2026 Les Oliviers · Données de santé hébergées en Algérie", privacy: "Aucun traceur publicitaire sur ce site.",
+  days: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."], dayFull: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], min: "min", today: "Auj." },
+ ar: { sample: "مثال لموقع عيادة، أُنشئ انطلاقًا من حساب ميديكا. العيادة والأشخاص والمواعيد خيالية. الصور: Unsplash.",
+  name: "الزيتون", tag: "عيادة أسنان · باب الزوار", n0: "المواعيد", n1: "العلاجات", n2: "أيّ موعد؟", n3: "يوم العيادة", n4: "التوقيت", book: "احجز موعدًا", bookShort: "موعد",
+  kick: "د. حميدي · جراحة الأسنان", h1a: "علاجات", h1b: "مشروحة، في الوقت المحدد.", lede: "تعرفون ما سيحدث، وكم جلسة، وكم ستكلّف قبل البدء. ولا تقضون الصباح في قاعة الانتظار.", seeCare: "العلاجات",
+  live: "الانتظار الحالي", next: "أقرب موعد", urgL: "استعجال الألم", urgV: "محفوظ كل يوم",
+  pT1: "ما كان يمنعكم", pT2: "من زيارة طبيب الأسنان.", pP: "الخوف، السعر، الانتظار، العلاجات التي لا تكتمل. ست أسباب نسمعها، وما غيّرته العيادة.",
+  pains: [["الخوف مما سيحدث على الكرسي.", "كل علاج مشروح قبل البدء.", "المراحل والمدة والتخدير مكتوبة هنا، ويراجعها الطبيب معكم."],
+   ["عدم معرفة تكلفة العلاج.", "تقدير مكتوب من الجلسة الأولى.", "لعلاج على عدة جلسات، تعرفون المجموع قبل الالتزام."],
+   ["ألم في الأسنان، ولا موعد قبل الأسبوع القادم.", "مواعيد استعجالية كل يوم.", "اتصلوا أو راسلونا من الصباح: موعد للألم محفوظ على 11:30."],
+   ["علاج بدأ ولم ينتهِ أبدًا.", "جلساتكم القادمة محجوزة قبل المغادرة.", "تتابع العيادة العلاجات الجارية وتذكّركم إن فاتتكم جلسة."],
+   ["ساعة في قاعة الانتظار من أجل تنظيف الجير.", "تصلون في الوقت، لا قبله.", "تذكرتكم تتابع دوركم على الهاتف، وتُعلَمون إن حدث تأخير."],
+   ["نسيان الفحص، حتى الألم القادم.", "تذكير بفحص الستة أشهر.", "رسالة عندما يحين الوقت، إن رغبتم."]],
+  mT1: "العلاجات،", mT2: "مرحلةً بمرحلة.", mP: "افتحوا علاجًا لتروا كيف يجري. المُدد هي المحجوزة في الجدول: لا أحد مستعجل.",
+  duration: "{m} د", sessions: ["جلسة واحدة", "{n} جلسات"], onQuote: "السعر: بعد التشخيص، بتقدير مكتوب.",
+  qT: "التقدير قبل العلاج.", qP: "تستلمونه مكتوبًا، تحتفظون به، وتقرّرون في البيت.",
+  cT1: "أيّ موعد", cT2: "تحجزون؟", cP: "اختاروا ما يحدث لكم: تخبركم العيادة بالموعد المناسب ومتى.",
+  syms: [["ألم شديد يوقظكم في الليل", "u", "استعجال، اليوم", "احجزوا موعد الألم على 11:30، أو اتصلوا من 8:30."], ["سنّ مكسورة أو تاج سقط", "u", "استعجال، اليوم", "احتفظوا بالقطعة أو التاج وأحضروه."], ["اللثة تنزف عند التنظيف", "d", "تنظيف الجير مع فحص", "ثلاثون دقيقة، دون استعجال: خلال الأسبوع."], ["حساسية للبارد أو للحلو", "c", "فحص", "يبحث الطبيب عن تسوّس أو لثة متراجعة."], ["لا شيء خاص، حان الوقت", "c", "فحص وتشخيص", "كل ستة أشهر، والتقدير إن لزم علاج."]],
+  verdictL: "ننصحكم بـ", reserve: "احجز هذا الموعد", warn: "وجه منتفخ مع حمّى، أو صعوبة في البلع: اتصلوا بالعيادة فورًا، أو اذهبوا إلى الاستعجالات.",
+  plT: "مثال: خطة علاج متابَعة حتى النهاية.", plP: "علاج عصب ثم تاج. كل جلسة تُحجز قبل مغادرة الجلسة السابقة.",
+  plan: [["تشخيص وتقدير مكتوب", "done"], ["علاج العصب، الجلسة الأولى", "done"], ["علاج العصب، النهاية", "booked"], ["التاج: التحضير والطبعة", "booked"], ["تركيب التاج", "next"]],
+  stDone: "تمّ", stBooked: "محجوز", stNext: "بعد الطبعة",
+  jT1: "يوم", jT2: "في العيادة.", jP: "لليوم ترتيب: العلاجات الطويلة صباحًا، الألم عند الظهر، الفحوص بعد الظهر. الخط يُظهر أين وصل اليوم، الآن.",
+  stops: [["08:00", "التعقيم", "تخرج أدوات اليوم من جهاز التعقيم، وتُحضَّر القاعة."], ["08:30", "العلاجات الطويلة", "علاج العصب والتيجان، والجميع مرتاح."], ["11:30", "استعجالات الألم", "موعد محفوظ لمن تألّم في الليل."], ["12:30", "مخبر التركيبات", "تُرسل الطبعات وتصل تيجان اليوم."], ["14:00", "فحوص وتنظيف", "المواعيد القصيرة بعد الظهر."], ["16:30", "بعد المدرسة", "الأطفال، مع وقت أكثر للشرح."], ["18:00", "الإغلاق", "تعقيم المساء، وإرسال تذكيرات الغد."]],
+  clkBefore: "الساعة {t}: تفتح العيادة على {o}.", clkAt: "الساعة {t}: {s}.", clkAfter: "الساعة {t}: العيادة مغلقة.", clkOff: "العيادة مغلقة اليوم.", now: "الآن",
+  bkT1: "احجزوا", bkT2: "في دقيقة.", bkP: "كل شيء يصل إلى نفس الجدول: لا يوجد أبدًا مريضان على نفس الكرسي في نفس الوقت.",
+  s1t: "تختارون الوقت", s1p: "هنا، أو على واتساب، أو بالهاتف عند الاستقبال.", s2t: "تستلمون تذكرتكم", s2p: "مع الوقت، وتذكير في اليوم السابق.", s3t: "تصلون في الوقت", s3p: "دوركم يتقدّم على هاتفكم.",
+  waBtn: "واتساب", waShort: "واتساب", phone: "الاستقبال: <bdi dir=\"ltr\">0550 00 00 00</bdi>", qr: "عند الاستقبال، امسحوا الملصق: تُفتح تذكرتكم على واتساب.",
+  fT: "موعدكم", fType: "لماذا", fDay: "أيّ يوم", fTime: "في أيّ ساعة", fName: "اسمكم", fPhone: "هاتفكم", fSend: "احجز هذا الموعد",
+  fNote: "عرض توضيحي: لا يُرسل أي شيء. الموقع الحقيقي يحجز في جدول ميديكا الخاص بالعيادة. العلاجات الأخرى تُحجز بعد التشخيص.", tk: "تذكرتكم", dT: "تمّ الحجز.", dP: "تستلمون تذكرتكم برسالة قصيرة أو واتساب، وتذكيرًا في اليوم السابق. للإلغاء، أجيبوا على الرسالة.", again: "حجز موعد آخر",
+  errSlot: "اختاروا موعدًا.", errName: "اكتبوا اسمكم.", errTel: "أدخلوا رقمًا جزائريًا، مثل 0551 23 45 67.", closed: "مغلق", noSlot: "لا توجد أماكن في هذا اليوم: جرّبوا اليوم التالي.",
+  hT: "التوقيت", hFrom: "هذا التوقيت يأتي من جدول العيادة: أيّ إغلاق أو عطلة يظهر هنا في نفس اليوم.",
+  aT: "العنوان", aAddr: "<b>8 نهج الزيتون، باب الزوار، الجزائر.</b> الطابق الأول، مع مصعد.", aHow: "على بعد 5 دقائق مشيًا من محطة الحافلات. موقف سيارات أمام العمارة.", aPhone: "الاستقبال", aMap: "افتح في خرائط Google",
+  big1: "احجزوا", big2: "موعدكم.", fAbout: "عيادة جراحة الأسنان بباب الزوار: فحوص، تنظيف الجير، علاجات، علاج العصب، تيجان واستعجالات.", team: "فضاء الفريق", by: "المواعيد عبر الإنترنت بواسطة ميديكا",
+  legal: "© 2026 الزيتون · البيانات الصحية مستضافة في الجزائر", privacy: "لا توجد أدوات تتبّع إشهارية في هذا الموقع.",
+  days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], dayFull: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], min: "د", today: "اليوم" },
+ en: { sample: "Sample clinic website, built from a Medica account. The practice, people and times are fictional. Photos: Unsplash (Kamal Hoseinianzade, Shedrack Salami).",
+  name: "Les Oliviers", tag: "Dental practice · Bab Ezzouar", n0: "Appointments", n1: "Treatments", n2: "Which visit?", n3: "The day", n4: "Hours", book: "Book a visit", bookShort: "Book",
+  kick: "Dr Hamidi · Dental surgery", h1a: "Treatment,", h1b: "explained and on time.", lede: "You know what will happen, how many visits, and what it costs before anything starts. And you don't spend the morning in the waiting room.", seeCare: "See treatments",
+  live: "Current wait", next: "Next free time", urgL: "Toothache", urgV: "A slot kept daily",
+  pT1: "What kept you", pT2: "from the dentist.", pP: "Fear, price, waiting, treatment left half done. Six reasons people give, and what the practice changed.",
+  pains: [["Being afraid of what happens in the chair.", "Every treatment explained before it starts.", "The steps, the length and the anaesthetic are written here, and the dentist goes through them with you."],
+   ["Not knowing what the treatment will cost.", "A written quote, from the first visit.", "For treatment over several visits, you know the total before you commit."],
+   ["Toothache, and no appointment until next week.", "Urgent slots every day.", "Call or message in the morning: a pain slot is kept at 11:30."],
+   ["Treatment started, never finished.", "Your next visits booked before you leave.", "The practice follows treatment in progress and reminds you if a visit is missing."],
+   ["An hour in the waiting room for a scaling.", "You arrive on time, not before.", "Your ticket follows your turn on your phone, and you're told about any delay."],
+   ["Forgetting the check-up until the next toothache.", "A reminder for the six-month check-up.", "A message when it's time, if you want one."]],
+  mT1: "Treatments,", mT2: "step by step.", mP: "Open a treatment to see how it goes. The lengths are what the agenda books: nobody is rushed.",
+  duration: "{m} min", sessions: ["1 visit", "{n} visits"], onQuote: "Price: by quote, after the check-up.",
+  qT: "The quote before treatment.", qP: "You get it in writing, you keep it, you decide at home.",
+  cT1: "Which visit", cT2: "should you book?", cP: "Pick what's happening to you: the practice tells you which visit to book, and when.",
+  syms: [["Strong pain that wakes you at night", "u", "An urgent visit, today", "Book the 11:30 pain slot, or call from 8:30."], ["A broken tooth, or a crown that fell out", "u", "An urgent visit, today", "Keep the piece or the crown and bring it."], ["Gums bleed when brushing", "d", "A scaling with a check-up", "Thirty minutes, not urgent: within the week."], ["Sensitive to cold or sweet", "c", "A check-up", "The dentist looks for decay or a receding gum."], ["Nothing special, it's time", "c", "A check-up", "Every six months, with a quote if treatment is needed."]],
+  verdictL: "We suggest", reserve: "Book this visit", warn: "Swollen face with a fever, or trouble swallowing: call the practice right away, or go to the emergency department.",
+  plT: "Example: a treatment plan followed to the end.", plP: "A root canal, then a crown. Each visit is booked before you leave the one before.",
+  plan: [["Check-up and written quote", "done"], ["Root canal, first visit", "done"], ["Root canal, finish", "booked"], ["Crown: preparation and impression", "booked"], ["Crown fitting", "next"]],
+  stDone: "Done", stBooked: "Booked", stNext: "After the impression",
+  jT1: "A day", jT2: "at the practice.", jP: "The day has an order: long treatments in the morning, pain at midday, check-ups in the afternoon. The line shows where the day is, right now.",
+  stops: [["08:00", "Sterilisation", "The day's instruments come out of the autoclave; the room is prepared."], ["08:30", "Long treatments", "Root canals and crowns, while everyone is fresh."], ["11:30", "Toothache slot", "Kept for people in pain overnight."], ["12:30", "Dental lab", "Impressions go out, today's crowns come in."], ["14:00", "Check-ups, scaling", "The short afternoon visits."], ["16:30", "After school", "Children, with more time to explain."], ["18:00", "Closing", "Evening sterilisation; tomorrow's reminders sent."]],
+  clkBefore: "It's {t}: the practice opens at {o}.", clkAt: "It's {t}: {s}.", clkAfter: "It's {t}: the practice is closed.", clkOff: "The practice is closed today.", now: "Now",
+  bkT1: "Book", bkT2: "in a minute.", bkP: "Everything lands in the same agenda: two patients are never booked in the same chair at the same time.",
+  s1t: "You pick the time", s1p: "Here, on WhatsApp, or by phone with the front desk.", s2t: "You get your ticket", s2p: "With the time, and a reminder the day before.", s3t: "You arrive on time", s3p: "Your turn moves on your phone.",
+  waBtn: "WhatsApp", waShort: "WhatsApp", phone: "Front desk: 0550 00 00 00", qr: "At the front desk, scan the poster: your ticket opens in WhatsApp.",
+  fT: "Your visit", fType: "What for", fDay: "Which day", fTime: "What time", fName: "Your name", fPhone: "Your phone", fSend: "Book this time",
+  fNote: "Demo: nothing is sent. The real site books in the practice's Medica agenda. Other treatments are booked after the check-up.", tk: "Your ticket", dT: "You're booked.", dP: "You get your ticket by SMS or WhatsApp, and a reminder the day before. To cancel, reply to the message.", again: "Book another visit",
+  errSlot: "Pick a time.", errName: "Write your name.", errTel: "Enter an Algerian number, e.g. 0551 23 45 67.", closed: "Closed", noSlot: "No times left that day: try the next one.",
+  hT: "Opening hours", hFrom: "These hours come from the practice's agenda: a closure or holiday shows here the same day.",
+  aT: "Directions", aAddr: "<b>8 rue des Oliviers, Bab Ezzouar, Algiers.</b> First floor, with a lift.", aHow: "5 minutes' walk from the bus stop. Parking in front of the building.", aPhone: "Front desk", aMap: "Open in Google Maps",
+  big1: "Book", big2: "a visit.", fAbout: "Dental practice in Bab Ezzouar: check-ups, scaling, fillings, root canals, crowns and emergencies.", team: "Team login", by: "Online booking by Medica",
+  legal: "© 2026 Les Oliviers · Health data hosted in Algeria", privacy: "No advertising trackers on this site.",
+  days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], dayFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], min: "min", today: "Today" }
+};
+/* Treatments: s = visits (number or "2–3"), book = bookable online */
+const CARE = [
+ { id: "c", min: 20, s: 1, book: true, n: { fr: "Contrôle et bilan", ar: "فحص وتشخيص", en: "Check-up" }, st: { fr: ["Vos questions, votre santé, vos médicaments.", "Examen de chaque dent et des gencives.", "Radio si nécessaire.", "Plan de soins et devis écrit."], ar: ["أسئلتكم، صحتكم، أدويتكم.", "فحص كل سنّ واللثة.", "أشعة عند الحاجة.", "خطة علاج وتقدير مكتوب."], en: ["Your questions, health and medication.", "Each tooth and the gums examined.", "An X-ray if needed.", "A treatment plan and written quote."] } },
+ { id: "d", min: 30, s: 1, book: true, n: { fr: "Détartrage", ar: "تنظيف الجير", en: "Scaling" }, st: { fr: ["Retrait du tartre aux ultrasons.", "Nettoyage entre les dents.", "Polissage.", "Conseils de brossage pour vous."], ar: ["إزالة الجير بالموجات فوق الصوتية.", "تنظيف ما بين الأسنان.", "تلميع.", "نصائح تنظيف خاصة بكم."], en: ["Tartar removed with ultrasound.", "Cleaning between teeth.", "Polishing.", "Brushing advice for you."] } },
+ { id: "f", min: 40, s: 1, book: true, n: { fr: "Soin de carie", ar: "علاج التسوّس", en: "Filling" }, st: { fr: ["Anesthésie locale, vous ne sentez pas le soin.", "Retrait de la partie abîmée.", "Obturation de la couleur de la dent.", "Contrôle de la morsure."], ar: ["تخدير موضعي، لا تشعرون بالعلاج.", "إزالة الجزء المتضرّر.", "حشوة بلون السنّ.", "التحقق من الإطباق."], en: ["Local anaesthetic, you don't feel the work.", "The damaged part removed.", "A tooth-coloured filling.", "Your bite checked."] } },
+ { id: "r", min: 60, s: 2, n: { fr: "Dévitalisation", ar: "علاج العصب", en: "Root canal" }, st: { fr: ["Anesthésie locale.", "Nettoyage et désinfection des canaux.", "Pansement provisoire.", "Obturation définitive à la 2e séance."], ar: ["تخدير موضعي.", "تنظيف القنوات وتطهيرها.", "حشوة مؤقتة.", "الحشوة النهائية في الجلسة الثانية."], en: ["Local anaesthetic.", "The canals cleaned and disinfected.", "A temporary dressing.", "The final filling at the second visit."] } },
+ { id: "k", min: 45, s: "2–3", n: { fr: "Couronne", ar: "تاج", en: "Crown" }, st: { fr: ["Préparation de la dent.", "Empreinte envoyée au prothésiste.", "Couronne provisoire.", "Pose de la couronne, une à deux semaines plus tard."], ar: ["تحضير السنّ.", "طبعة تُرسل إلى مخبر التركيبات.", "تاج مؤقت.", "تركيب التاج بعد أسبوع إلى أسبوعين."], en: ["The tooth prepared.", "An impression sent to the dental lab.", "A temporary crown.", "The crown fitted one to two weeks later."] } },
+ { id: "x", min: 30, s: 1, n: { fr: "Extraction", ar: "قلع السنّ", en: "Extraction" }, st: { fr: ["Anesthésie locale.", "Extraction en douceur.", "Compresse et contrôle du saignement.", "Consignes écrites pour les heures qui suivent."], ar: ["تخدير موضعي.", "قلع بلطف.", "ضمادة ومراقبة النزيف.", "تعليمات مكتوبة للساعات التالية."], en: ["Local anaesthetic.", "A gentle extraction.", "Gauze and bleeding checked.", "Written instructions for the hours after."] } },
+ { id: "u", min: 20, s: 1, book: true, n: { fr: "Urgence douleur", ar: "استعجال ألم", en: "Toothache" }, st: { fr: ["Soulager la douleur d'abord.", "Trouver la cause, radio si besoin.", "Soin provisoire.", "Un plan pour la suite, avec devis."], ar: ["تخفيف الألم أولًا.", "معرفة السبب، أشعة عند الحاجة.", "علاج مؤقت.", "خطة لما بعد، مع تقدير."], en: ["Relieve the pain first.", "Find the cause, X-ray if needed.", "Temporary treatment.", "A plan for what's next, with a quote."] } }
+];
+const TYPES = CARE.filter(x => x.book);
+const WEEK = [["08:30", "12:30", "14:00", "18:00"], ["08:30", "12:30", "14:00", "18:00"], ["08:30", "12:30", "14:00", "18:00"], ["08:30", "12:30", "14:00", "18:00"], ["08:30", "13:00"], null, ["08:30", "12:30", "14:00", "17:00"]]; // index = getDay(); Friday closed
+const $ = s => document.querySelector(s), esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const nb = s => L === "fr" ? String(s).replace(/ ([:?;!])/g, " $1") : String(s);
+let L = "fr", type = TYPES[0], day = null, slot = null, sym = 0;
+const days = (() => { const out = [], d = new Date(); d.setHours(0, 0, 0, 0); while (out.length < 5) { if (WEEK[d.getDay()]) out.push(new Date(d)); d.setDate(d.getDate() + 1); } return out; })();
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; }, hhmm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const isToday = d => d.toDateString() === new Date().toDateString(), dayLabel = d => isToday(d) ? T[L].today : T[L].days[d.getDay()];
+function slotsFor(d, ty) { // sample availability; toothache visits only in the kept slots
+  const w = WEEK[d.getDay()], out = [], seed = d.getDate() * 7 + d.getMonth(), now = new Date();
+  for (let i = 0; i < w.length; i += 2) for (let m = mins(w[i]); m + ty.min <= mins(w[i + 1]); m += 30) {
+    if (ty.id === "u" && m !== 690 && m !== 990) continue;
+    out.push({ t: hhmm(m), taken: ty.id !== "u" && ((m / 30 + seed) % 3 === 0) || (isToday(d) && m <= now.getHours() * 60 + now.getMinutes()) });
+  }
+  return out;
+}
+const fmtDate = off => { const d = new Date(); d.setDate(d.getDate() + off); while (!WEEK[d.getDay()]) d.setDate(d.getDate() + 1); return `${T[L].dayFull[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`; };
+function renderDay() {
+  const t = T[L], now = new Date(), w = WEEK[now.getDay()], m = now.getHours() * 60 + now.getMinutes(), st = t.stops.map(s => mins(s[0])), n = st.length, tt = hhmm(m);
+  let pos = 0, cur = -1, msg;
+  if (!w) msg = t.clkOff;
+  else if (m < st[0]) msg = t.clkBefore.replace("{t}", tt).replace("{o}", w[0]);
+  else if (m >= mins(w[w.length - 1]) + 30) { pos = 1; cur = n; msg = t.clkAfter.replace("{t}", tt); }
+  else { cur = n - 1; for (let i = 0; i < n - 1; i++) if (m >= st[i] && m < st[i + 1]) cur = i; pos = cur < n - 1 ? (cur + (m - st[cur]) / (st[cur + 1] - st[cur])) / n : (n - .5) / n; msg = t.clkAt.replace("{t}", tt).replace("{s}", t.stops[cur][1].toLowerCase()); }
+  $("#clock").textContent = nb(msg);
+  $("#stops").innerHTML = t.stops.map((s, i) => `<li class="${i === cur ? "cur" : i > cur ? "up" : ""}"><time>${s[0]}</time>${i === cur ? `<span class="tag">${t.now}</span>` : ""}<b>${esc(s[1])}</b><p>${nb(esc(s[2]))}</p></li>`).join("");
+  requestAnimationFrame(() => { const p = (pos * 100).toFixed(2) + "%"; $("#fill").style.width = p; $("#knob").style.insetInlineStart = p; });
+}
+function render() {
+  const t = T[L];
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(n => { n.innerHTML = nb(t[n.dataset.t]); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === L)));
+  $("#pains").innerHTML = t.pains.map((p, i) => `<div class="pain"><span class="n">${String(i + 1).padStart(2, "0")}</span><p class="was">${nb(esc(p[0]))}</p><div class="now"><b>${nb(esc(p[1]))}</b><p>${nb(esc(p[2]))}</p></div></div>`).join("");
+  const open = new Set([...document.querySelectorAll(".menu details[open]")].map(d => d.dataset.id)); if (!document.querySelector(".menu details")) open.add("r");
+  $("#menu").innerHTML = CARE.map(x => `<details data-id="${x.id}" ${open.has(x.id) ? "open" : ""}><summary><h3>${esc(x.n[L])}</h3><span>${t.duration.replace("{m}", x.min)}</span><span>${x.s === 1 ? t.sessions[0] : t.sessions[1].replace("{n}", x.s)}</span><i aria-hidden="true">+</i></summary><ol>${x.st[L].map(s => `<li>${nb(esc(s))}</li>`).join("")}<p class="meta">${nb(t.onQuote)}</p></ol></details>`).join("");
+  $("#sym").innerHTML = t.syms.map((s, i) => `<button type="button" data-y="${i}" aria-pressed="${i === sym}">${esc(s[0])}</button>`).join("");
+  const s0 = t.syms[sym];
+  $("#verdict").innerHTML = `<small>${t.verdictL}</small><b>${nb(esc(s0[2]))}</b><p>${nb(esc(s0[3]))}</p><a class="btn b-light" href="#rdv" data-go="${s0[1]}" style="justify-self:start;margin-top:8px">${t.reserve}</a>`;
+  const offs = [-12, -5, 3, 10, null];
+  $("#plan").innerHTML = t.plan.map((p, i) => `<li class="${p[1]}"><b>${esc(p[0])}</b><span class="st">${p[1] === "done" ? t.stDone : p[1] === "booked" ? t.stBooked : nb(t.stNext)}</span>${offs[i] === null ? "" : `<small>${offs[i] < 0 ? fmtDate(offs[i]).replace(/^\S+ /, "") : fmtDate(offs[i])}${p[1] === "booked" ? " · " + (i === 2 ? "09:00" : "08:30") : ""}</small>`}</li>`).join("");
+  $("#types").innerHTML = TYPES.map(x => `<button type="button" class="opt" data-id="${x.id}" aria-pressed="${x === type}">${esc(x.n[L])} <small>${x.min} ${t.min}</small></button>`).join("");
+  $("#days").innerHTML = days.map((d, i) => `<button type="button" class="day" data-i="${i}" aria-pressed="${d === day}">${dayLabel(d)}<small>${d.getDate()}/${d.getMonth() + 1}</small></button>`).join("");
+  const s = day ? slotsFor(day, type) : [];
+  $("#slots").innerHTML = !day ? "" : s.some(x => !x.taken) ? s.map(x => `<button type="button" class="opt" data-s="${x.t}" ${x.taken ? "disabled" : ""} aria-pressed="${x.t === slot}">${x.t}</button>`).join("") : `<p class="note">${nb(t.noSlot)}</p>`;
+  const td = new Date().getDay();
+  $("#hours").innerHTML = [6, 0, 1, 2, 3, 4, 5].map(i => { const w = WEEK[i]; return `<div class="${i === td ? "today" : ""}${w ? "" : " off"}"><span>${t.dayFull[i]}</span><span dir="ltr">${w ? w[0] + "–" + w[1] + (w[2] ? " · " + w[2] + "–" + w[3] : "") : t.closed}</span></div>`; }).join("");
+  const first = days.map(d => [d, slotsFor(d, TYPES[0]).find(x => !x.taken)]).find(p => p[1]);
+  $("#nextSlot").textContent = first ? `${dayLabel(first[0])} ${first[1].t}` : "";
+  renderDay(); tick();
+}
+function tick() { const w = 5 + Math.round((Math.sin(Date.now() / 60000) + 1) * 6); $("#wait").textContent = "≈ " + w + " " + T[L].min; }
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) { type = TYPES.find(x => x.id === g.dataset.go); slot = null; day = days.find(d => slotsFor(d, type).some(x => !x.taken)) || days[0]; render(); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l) { L = b.dataset.l; try { localStorage.setItem("oliviers-lang", L); } catch (_) {} render(); }
+  else if (b.dataset.y) { sym = Number(b.dataset.y); render(); }
+  else if (b.dataset.id) { type = TYPES.find(x => x.id === b.dataset.id); slot = null; render(); }
+  else if (b.dataset.i) { day = days[Number(b.dataset.i)]; slot = null; render(); }
+  else if (b.dataset.s) { slot = b.dataset.s; render(); }
+});
+$("#form").addEventListener("submit", e => {
+  e.preventDefault(); const t = T[L], who = $("#who").value.trim(), tel = $("#tel").value.replace(/[\s.\-]/g, "");
+  const msg = !slot ? t.errSlot : who.length < 2 ? t.errName : !/^(0|\+213)[5-7]\d{8}$/.test(tel) ? t.errTel : "";
+  $("#err").textContent = nb(msg); if (msg) return;
+  $("#tkn").textContent = String(5 + Math.floor(Math.random() * 20)).padStart(2, "0");
+  $("#tkw").textContent = `${who} · ${t.dayFull[day.getDay()]} ${day.getDate()}/${day.getMonth() + 1} · ${slot}`;
+  $("#fbody").hidden = true; $("#done").hidden = false; $("#done").focus();
+});
+$("#again").addEventListener("click", () => { $("#form").reset(); slot = null; $("#done").hidden = true; $("#fbody").hidden = false; render(); });
+$("#qr").innerHTML = (() => { let s = ""; const f = (x, y) => (x * 7 + y * 13 + x * y) % 5 < 2; for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) { const c = (x < 7 && y < 7) || (x > 17 && y < 7) || (x < 7 && y > 17); const ring = c && (x % 18 === 0 || x % 18 === 6 || y % 18 === 0 || y % 18 === 6 || (x % 18 > 1 && x % 18 < 5 && y % 18 > 1 && y % 18 < 5)); if (c ? ring : f(x, y)) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#161513"/>`; } return s; })();
+const revs = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .08 }); revs.forEach(r => io.observe(r)); } else revs.forEach(r => r.classList.add("in"));
+try { const s = localStorage.getItem("oliviers-lang"); if (T[s]) L = s; } catch (_) {}
+day = days.find(d => slotsFor(d, type).some(x => !x.taken)) || days[0]; render(); setInterval(() => { tick(); renderDay(); }, 30000);
+}
+</script>
+</body>
+</html>

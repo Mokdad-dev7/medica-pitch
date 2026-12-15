@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site laboratoire d'analyses</title>
+<meta name="claude:search" content="Sample website for a medical analysis laboratory, built on a Medica account. Patients book a blood draw at the lab or at home, see the preparation, tube and turnaround for each test, follow the lab's day as a live analyzer trace, and see which results are ready. Lab-report look: graph paper, a barcode specimen label, tube-cap colours and a highlighter, Geist and Geist Mono, in French, Arabic and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#F3F4F0;--sheet:#FFFFFF;--ink:#0B1D26;--ink2:#132A35;--muted:#55646B;--line:#D3D9D5;--grid:rgba(11,29,38,.055);--hi:#D8F35A;--hiInk:#0B1D26;
+ --lav:#8A76D1;--gold:#E1A12A;--grey:#8E989D;--sky:#3A8CE0;--uri:#EFCB3E;--red:#D4493C;--r:4px;--shadow:0 30px 60px -34px rgba(11,29,38,.45),0 2px 6px rgba(11,29,38,.06)}
+@media(prefers-color-scheme:dark){:root{--paper:#0A161B;--sheet:#0F2028;--ink:#E7EEEA;--ink2:#E7EEEA;--muted:#9AABB0;--line:#223840;--grid:rgba(231,238,234,.045);--shadow:0 30px 60px -30px rgba(0,0,0,.8)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 16px/1.6 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:"Readex Pro","Geist",system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+html[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.25}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+html[lang=ar] .mono{letter-spacing:0;font-family:"Geist Mono","Readex Pro",monospace;font-size:.8rem}
+.hl{color:var(--hiInk);background:linear-gradient(180deg,transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.06em}
+.mut{color:var(--muted)}
+.cap{display:inline-block;width:12px;height:12px;border-radius:3px 3px 50% 50%;background:var(--c,var(--grey));flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.sample{background:var(--ink);color:var(--paper);font-size:12.5px;text-align:center;padding:6px 16px}
+@media(prefers-color-scheme:dark){.sample{background:#000;color:#cfd8d4}}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.meta{border-bottom:1px solid var(--line);color:var(--muted)}
+.meta .wrap{display:flex;gap:22px;justify-content:space-between;padding-block:7px;flex-wrap:wrap}
+.meta span{display:inline-flex;gap:8px;align-items:center}
+.bar{display:flex;align-items:center;gap:24px;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
+.brand b{display:block;font-size:1.06rem;letter-spacing:-.02em}
+.brand small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-weight:500;font-size:.94rem;white-space:nowrap}
+.links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--hi);text-decoration-thickness:3px}
+.lang{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 11px;font:500 .8rem "Geist Mono",monospace}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:1060px){.links{display:none}}
+@media(max-width:560px){.meta{display:none}.bar .btn{display:none}.brand small{display:none}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding-inline:22px 8px;border-radius:var(--r);text-decoration:none;font:600 .97rem inherit;font-family:inherit;border:1.5px solid var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn .ic{width:36px;height:36px;border-radius:3px;display:grid;place-items:center;background:var(--hi);color:var(--hiInk)}
+.b-ink{background:var(--ink);color:var(--paper)}
+.b-line{background:transparent;color:var(--ink);padding-inline:20px}
+.b-hi{background:var(--hi);color:var(--hiInk);border-color:var(--hi);padding-inline:22px}
+.b-wa{background:#1FA855;border-color:#1FA855;color:#fff;padding-inline:20px}
+.bar .btn{height:44px;padding-inline:16px 6px}.bar .btn .ic{width:32px;height:32px}
+html[dir=rtl] .btn svg.ar{transform:scaleX(-1)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,84px) clamp(70px,8vw,110px)}
+.hero .mono{color:var(--muted);display:flex;gap:10px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,6.7rem);line-height:.93;letter-spacing:-.052em;margin:22px 0 26px}
+html[lang=ar] .hero h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.2}
+.hero .lede{font-size:clamp(1.06rem,1.4vw,1.22rem);color:var(--muted);max-width:50ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips span{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--sheet);padding:7px 12px;border-radius:var(--r)}
+.specimen{position:relative;margin-block-end:40px}
+.specimen .photo{aspect-ratio:4/4.6;border-radius:var(--r);overflow:hidden;position:relative}
+.specimen .photo img{width:100%;height:100%;object-fit:cover}
+.ruler{position:absolute;top:0;bottom:0;inset-inline-start:-22px;width:14px;background:repeating-linear-gradient(180deg,var(--muted) 0 1px,transparent 1px 8px);mask:linear-gradient(90deg,#000 50%,transparent 50%);opacity:.55}
+.ruler::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--muted) 0 1px,transparent 1px 40px)}
+.label{position:absolute;inset-inline-start:-44px;bottom:-40px;width:min(350px,86%);background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--r);padding:16px 18px 14px;box-shadow:var(--shadow);transform:rotate(-2.2deg);display:grid;gap:10px}
+html[dir=rtl] .label{transform:rotate(2.2deg)}
+.label .top{display:flex;justify-content:space-between;color:var(--muted)}
+.bc{display:block;width:100%;height:44px;color:var(--ink)}
+.label .ids{display:flex;justify-content:space-between;font-family:"Geist Mono",monospace;font-size:.78rem;letter-spacing:.2em;margin-top:-4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;border-top:1px dashed var(--line)}
+.fields>div{padding:9px 0 2px;display:grid;gap:2px}
+.fields>div+div{border-inline-start:1px dashed var(--line);padding-inline-start:14px}
+.fields b{font-size:1.08rem;letter-spacing:-.02em;display:flex;gap:7px;align-items:center}
+.fields .mono{color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#1FA855;box-shadow:0 0 0 0 rgba(31,168,85,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,168,85,0)}100%{box-shadow:0 0 0 0 rgba(31,168,85,0)}}
+.label .file{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:.88rem}
+.caps{display:flex;gap:5px}
+@media(max-width:920px){.hero{grid-template-columns:1fr}.specimen{max-width:520px;margin-inline:auto 0;width:calc(100% - 30px)}.label{inset-inline-start:-24px}}
+/* sections */
+section{padding-block:clamp(70px,9vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 60px;align-items:end;margin-bottom:clamp(34px,4vw,54px)}
+.head .mono{grid-column:1/-1;display:flex;gap:12px;align-items:center;color:var(--muted)}
+.head .mono::after{content:"";flex:1;height:1px;background:var(--line)}
+.head h2{font-size:clamp(2.2rem,4.6vw,4rem)}
+.head p{color:var(--muted);max-width:52ch}
+@media(max-width:820px){.head{grid-template-columns:1fr}}
+/* report (pains) */
+.report{background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.report .th,.report article{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.25fr);gap:0 28px;padding:20px 26px}
+.report .th{background:var(--ink);color:var(--paper);padding-block:11px}
+.report article{border-top:1px solid var(--line);align-items:start;transition:background .2s}
+.report article:hover{background:color-mix(in srgb,var(--hi) 14%,transparent)}
+.report .n{font:500 .85rem "Geist Mono",monospace;color:var(--muted);padding-top:3px}
+.report .was{color:var(--muted);display:flex;gap:10px}
+.report .was::before{content:"";width:12px;height:12px;flex:none;margin-top:6px;border-radius:50%;border:2px solid var(--red)}
+.report .now b{display:flex;gap:10px;font-size:1.08rem;letter-spacing:-.015em;line-height:1.35}
+.report .now b::before{content:"";width:12px;height:12px;flex:none;margin-top:5px;border-radius:2px;background:var(--hi);box-shadow:inset 0 0 0 1.5px var(--hiInk)}
+.report .now p{color:var(--muted);font-size:.94rem;margin-top:6px;padding-inline-start:22px}
+@media(max-width:760px){.report .th{display:none}.report article{grid-template-columns:1fr;gap:10px;padding:20px}.report .n{padding:0}}
+/* the run (day) */
+.run{background:var(--ink2);color:#E7EEEA;border-radius:0;position:relative;overflow:hidden}
+@media(prefers-color-scheme:dark){.run{background:#06100F;border-block:1px solid var(--line)}}
+.run .head p,.run .head .mono{color:#A8B8BC}
+.run .head .mono::after{background:rgba(255,255,255,.14)}
+.clock{display:inline-flex;gap:10px;align-items:center;margin-top:18px;font:500 .9rem "Geist Mono",monospace;color:var(--hi)}
+html[lang=ar] .clock{font-family:"Readex Pro",sans-serif}
+.trace{position:relative;height:150px;border-block:1px solid rgba(255,255,255,.12);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:100% 30px,calc(100%/14) 100%}
+.trace svg{position:absolute;inset:0;width:100%;height:100%}
+html[dir=rtl] .trace svg{transform:scaleX(-1)}
+.trace .base polyline{stroke:rgba(255,255,255,.25)}
+.trace .lit{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.trace .lit polyline{stroke:var(--hi)}
+.trace polyline{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cursor{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--hi);transform:translateX(-1px);transition:inset-inline-start 1.2s cubic-bezier(.16,1,.3,1)}
+.cursor::before{content:"";position:absolute;top:-4px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--hi)}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.stops li{padding:18px 14px 6px 0;border-inline-end:1px solid rgba(255,255,255,.1);display:grid;gap:6px;align-content:start;transition:opacity .3s}
+.stops li+li{padding-inline-start:14px}
+.stops li:last-child{border:0}
+.stops time{font:500 1.35rem "Geist Mono",monospace;letter-spacing:-.02em}
+.stops .who{font:500 .7rem "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#A8B8BC;display:flex;gap:7px;align-items:center}
+html[lang=ar] .stops .who{font-family:"Readex Pro",sans-serif;letter-spacing:0;font-size:.78rem}
+.stops b{font-size:.98rem;letter-spacing:-.01em;line-height:1.3}
+.stops p{font-size:.84rem;color:#A8B8BC;line-height:1.5}
+.stops li.past{opacity:.45}
+.stops li.cur time{color:var(--hi)}
+.stops li.cur .who{color:var(--hi)}
+@media(max-width:900px){.trace{height:110px}.stops{grid-template-columns:1fr 1fr}.stops li,.stops li+li{border:0;border-top:1px solid rgba(255,255,255,.1);padding:16px 14px 14px 0}}
+/* guide */
+.guide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:start}
+.guide .side{position:sticky;top:120px;display:grid;gap:20px}
+.guide .side h2{font-size:clamp(2.2rem,4.2vw,3.6rem)}
+.legend{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.legend li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.legend li b{min-width:7.5em}
+.legend small{display:block;color:var(--muted);font-size:.8rem}
+.guide .side img{border-radius:var(--r);aspect-ratio:16/10;object-fit:cover;width:100%}
+.search{display:flex;align-items:center;gap:12px;height:60px;padding-inline:18px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r)}
+.search input{all:unset;flex:1;font-size:1.05rem;min-width:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;gap:8px;align-items:center;min-height:42px;padding:8px 14px;border:1px solid var(--line);background:var(--sheet);border-radius:var(--r);font-size:.92rem;font-weight:500;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.opt small{font:500 .72rem "Geist Mono",monospace;opacity:.7}
+.tests{border:1.5px solid var(--ink);border-radius:var(--r);background:var(--sheet)}
+.test{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px}
+.test+.test{border-top:1px solid var(--line)}
+.test b{display:block;font-weight:600;letter-spacing:-.01em}
+.test small{color:var(--muted);font-size:.82rem}
+.bd{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bdg{font:500 .7rem "Geist Mono",monospace;letter-spacing:.03em;text-transform:uppercase;padding:5px 8px;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+html[lang=ar] .bdg{font-family:"Readex Pro",sans-serif;font-size:.76rem;letter-spacing:0}
+.bdg.fast{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.bdg.sd{background:var(--hi);border-color:var(--hi);color:var(--hiInk)}
+.bdg.out{border-style:dashed}
+.empty{padding:22px;color:var(--muted)}
+.capnote{font-size:.8rem;color:var(--muted)}
+@media(max-width:900px){.guide{grid-template-columns:1fr}.guide .side{position:static}}
+@media(max-width:520px){.test{grid-template-columns:20px minmax(0,1fr)}.bd{grid-column:2;justify-content:flex-start}}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:start}
+.book h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.book .sub{color:var(--muted);margin-top:16px}
+.steps{list-style:none;margin:30px 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li span{font:500 .85rem "Geist Mono",monospace;color:var(--muted);padding-top:2px}
+.steps b{display:block}
+.steps p{color:var(--muted);font-size:.93rem}
+.alt{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.phone{font:500 .92rem "Geist Mono",monospace;padding:12px 14px;border:1px dashed var(--line);border-radius:var(--r)}
+html[lang=ar] .phone{font-family:"Readex Pro",sans-serif}
+.qr{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:.88rem;color:var(--muted)}
+.qr svg{width:76px;height:76px;flex:none;background:#fff;padding:5px;border:1px solid var(--line);border-radius:var(--r)}
+.req{background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.req .rh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--paper);padding:12px 22px}
+.req .rh svg{width:110px;height:26px;color:var(--paper)}
+.form{padding:22px 24px 24px;display:grid;gap:22px}
+.form h3{font-size:1.5rem}
+.fld{display:grid;gap:10px}
+.lbl{font:500 .72rem "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px}
+html[lang=ar] .lbl{font-family:"Readex Pro",sans-serif;letter-spacing:0;font-size:.82rem}
+.lbl i{font-style:normal;color:var(--ink)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+#picks .opt::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:2px;flex:none}
+#picks .opt[aria-pressed=true]{background:var(--sheet);color:var(--ink);border-color:var(--ink)}
+#picks .opt[aria-pressed=true]::before{background:var(--hi);border-color:var(--hiInk);box-shadow:inset 0 0 0 2px var(--sheet)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.day{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:var(--r);font-weight:600;font-size:.9rem;background:var(--sheet)}
+.day small{display:block;font:500 .72rem "Geist Mono",monospace;color:var(--muted)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.day[aria-pressed=true] small{color:inherit;opacity:.7}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.slots .opt{justify-content:center;font-family:"Geist Mono",monospace;font-size:.86rem;padding:8px 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form input{width:100%;height:50px;border:1px solid var(--line);border-bottom:1.5px solid var(--ink);border-radius:var(--r) var(--r) 0 0;background:color-mix(in srgb,var(--paper) 60%,var(--sheet));color:var(--ink);padding:0 14px;font:inherit}
+.form input:focus{outline:none;border-bottom-color:var(--sky);box-shadow:0 2px 0 var(--sky)}
+.addr{display:none}.addr.on{display:grid}
+.err{color:var(--red);font-weight:600;min-height:1em;font-size:.92rem}
+.err:empty{display:none}
+.send{justify-content:center;width:100%;height:56px;padding-inline:22px}
+.note{font-size:.83rem;color:var(--muted)}
+.done{padding:26px 24px;display:grid;gap:18px}
+.done:focus{outline:none}
+.ticket{border:1.5px solid var(--ink);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;transform:rotate(-1deg);background:var(--sheet)}
+.ticket .k{font:600 3.4rem/1 "Geist Mono",monospace;letter-spacing:-.04em;grid-row:span 2}
+.ticket .bc{height:34px}
+.ticket #tkw{font-size:.88rem;color:var(--muted);grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px}
+.consignes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.consignes li{display:flex;gap:10px;padding:10px 12px;background:color-mix(in srgb,var(--hi) 22%,transparent);border-radius:var(--r);font-size:.95rem}
+.consignes li::before{content:"→";font-family:"Geist Mono",monospace}
+html[dir=rtl] .consignes li::before{content:"←"}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.form{padding:20px 16px}.req .rh{padding:12px 16px}}
+/* results */
+.follow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.follow figure{margin:0;position:relative}
+.follow figure img{border-radius:var(--r);aspect-ratio:4/4.4;object-fit:cover;width:100%}
+.follow figcaption{position:absolute;inset-inline-end:-16px;bottom:26px;background:var(--hi);color:var(--hiInk);padding:12px 16px;border-radius:var(--r);font-weight:600;max-width:260px;font-size:.92rem;box-shadow:var(--shadow)}
+.follow h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.sheet{margin-top:28px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);padding:20px}
+#trk{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+#trk label{display:grid;gap:8px}
+#trk input{width:100%;height:48px;border:1px solid var(--line);border-bottom:1.5px solid var(--ink);border-radius:var(--r) var(--r) 0 0;background:color-mix(in srgb,var(--paper) 60%,var(--sheet));color:var(--ink);padding:0 12px;font:500 1rem "Geist Mono",monospace}
+#trk .btn{height:48px}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:20px}
+.prog span{height:6px;background:var(--line);border-radius:1px}
+.prog span.on{background:var(--ink)}
+.prog-l{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;font:500 .7rem "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+html[lang=ar] .prog-l{font-family:"Readex Pro",sans-serif;letter-spacing:0;font-size:.78rem}
+.prog-l .on{color:var(--ink)}
+.rows{margin-top:16px;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.rows .ok{font:600 .72rem "Geist Mono",monospace;text-transform:uppercase;background:var(--hi);color:var(--hiInk);padding:4px 8px;border-radius:3px;white-space:nowrap}
+.rows .wait{font:500 .72rem "Geist Mono",monospace;text-transform:uppercase;border:1px dashed var(--muted);padding:4px 8px;border-radius:3px;white-space:nowrap}
+html[lang=ar] :is(.rows .ok,.rows .wait){font-family:"Readex Pro",sans-serif;font-size:.8rem}
+@media(max-width:900px){.follow{grid-template-columns:1fr}.follow figcaption{inset-inline-end:12px}}
+/* info */
+.info{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;gap:14px;align-content:start}
+.card h3{font-size:1.6rem}
+.hours{font-size:.93rem}
+.hours div{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line)}
+.hours .hd{font:500 .7rem "Geist Mono",monospace;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+html[lang=ar] .hours .hd{font-family:"Readex Pro",sans-serif;letter-spacing:0;font-size:.78rem}
+.hours span[dir]{font-family:"Geist Mono",monospace;font-size:.88rem;white-space:nowrap}
+@media(max-width:520px){.hours div{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding-inline:4px}.hours span[dir]{font-size:.8rem}.card{padding:20px 16px}}
+.hours .today{background:var(--hi);color:var(--hiInk);font-weight:600;border-radius:3px;border-color:transparent}
+.hours .off{color:var(--muted)}
+.from{font-size:.83rem;color:var(--muted)}
+.access img{border-radius:var(--r);aspect-ratio:16/9;object-fit:cover;width:100%}
+.access .line{display:flex;justify-content:space-between;border-block:1px dashed var(--line);padding:10px 0;font-family:"Geist Mono",monospace;font-size:.9rem}
+.access .btn{justify-content:center}
+@media(max-width:860px){.info{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--ink2);color:#E7EEEA;padding-block:clamp(60px,8vw,100px) 30px;margin-top:clamp(40px,6vw,80px)}
+@media(prefers-color-scheme:dark){footer{background:#06100F;border-top:1px solid var(--line)}}
+.big{display:flex;justify-content:space-between;align-items:center;gap:20px;text-decoration:none;font-size:clamp(2.6rem,8vw,7.4rem);font-weight:600;letter-spacing:-.055em;line-height:.95;padding-bottom:clamp(30px,5vw,60px);border-bottom:1px solid rgba(255,255,255,.14)}
+html[lang=ar] .big{letter-spacing:0;line-height:1.2}
+.big .ic{flex:none;width:clamp(56px,8vw,96px);height:clamp(56px,8vw,96px);background:var(--hi);color:var(--hiInk);border-radius:var(--r);display:grid;place-items:center;transition:transform .3s}
+.big:hover .ic{transform:rotate(-45deg)}
+html[dir=rtl] .big .ic svg{transform:scaleX(-1)}
+.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-block:34px;font-size:.92rem}
+.foot .cols p,.foot small{color:#A8B8BC}
+.foot a{text-decoration:none}.foot a:hover{color:var(--hi)}
+.foot .bc{color:#E7EEEA;height:40px;max-width:220px;margin-top:16px;opacity:.8}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 .72rem "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:#7F9297;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+html[lang=ar] .legal{font-family:"Readex Pro",sans-serif;letter-spacing:0;font-size:.8rem}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr}}
+.sticky{display:none}
+@media(max-width:700px){.sticky{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset-inline:10px;bottom:10px;z-index:30;padding:8px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:6px;box-shadow:var(--shadow)}.sticky .btn{height:46px;justify-content:center;padding-inline:10px;font-size:.92rem}body{padding-bottom:78px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- THESIS: a medical lab's own site that answers the six complaints people have about labs, and books blood draws into its Medica agenda.
+OWN-WORLD: the lab report and the specimen label. Graph paper, a barcode label, tube-cap colours as the only palette, a highlighter for what is ready,
+Geist and Geist Mono. Distinct from the pediatrics (warm, rounded) and dental (editorial serif) samples.
+STORY: patients see the problems they know as a report (elsewhere / here), then the lab's day as an analyzer run, then the test guide, then book.
+SCOPE NOTE (internal): booking, queue tickets, live tracking, priority and reminders are Medica v1. Test guide, per-test instructions,
+result-ready messages and per-test result tracking belong to the lab pack (roadmap P5, 2028) unless the roadmap moves it. -->
+<p class="sample"><span data-t="sample"></span> <a href="https://mokdad-dev7.github.io/medica-pitch/#sites" style="color:inherit;font-weight:700">← Medica</a></p>
+<header>
+  <div class="meta mono"><div class="wrap"><span><i class="cap" style="--c:var(--lav)"></i><span data-t="mS"></span> <span dir="ltr" id="mS"></span></span><span><span data-t="mR"></span> <span dir="ltr" id="mR"></span></span><span data-t="mHome"></span><span data-t="mFri"></span></div></div>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Les Palmiers"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="4" fill="var(--ink)"/><g stroke="var(--paper)" stroke-width="1.6" fill="none"><rect x="8" y="14" width="5" height="20" rx="2.5"/><rect x="15.6" y="14" width="5" height="20" rx="2.5"/><rect x="23.2" y="14" width="5" height="20" rx="2.5"/><rect x="30.8" y="14" width="5" height="20" rx="2.5"/></g><rect x="7.5" y="8" width="6" height="5" rx="1" fill="#8A76D1"/><rect x="15.1" y="8" width="6" height="5" rx="1" fill="#E1A12A"/><rect x="22.7" y="8" width="6" height="5" rx="1" fill="#8E989D"/><rect x="30.3" y="8" width="6" height="5" rx="1" fill="#3A8CE0"/><rect x="9.5" y="24" width="2" height="8.5" rx="1" fill="#D8F35A"/></svg><span><b data-t="name"></b><small data-t="tag"></small></span></a>
+    <nav class="links" aria-label="Menu"><a href="#change" data-t="n5"></a><a href="#journee" data-t="n0"></a><a href="#analyses" data-t="n2"></a><a href="#resultats" data-t="n4"></a><a href="#horaires" data-t="n3"></a></nav>
+    <div class="lang" role="group" aria-label="Langue / اللغة / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>
+    <a class="btn b-ink" href="#rdv"><span data-t="bookShort"></span><span class="ic" aria-hidden="true"><svg class="ar" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <p class="mono"><i class="cap" style="--c:var(--gold)"></i><span data-t="eyebrow"></span></p>
+    <h1><span data-t="h1a"></span> <span class="hl" data-t="h1b"></span></h1>
+    <p class="lede" data-t="lede"></p>
+    <div class="cta">
+      <a class="btn b-ink" href="#rdv"><span data-t="book"></span><span class="ic" aria-hidden="true"><svg class="ar" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="btn b-line" href="#resultats" data-t="trackBtn"></a>
+    </div>
+    <div class="chips mono"><span><i class="dot" aria-hidden="true"></i><span data-t="tag1"></span></span><span><i class="cap" style="--c:var(--hi)"></i><span data-t="tag2"></span></span></div>
+  </div>
+  <div class="specimen">
+    <span class="ruler" aria-hidden="true"></span>
+    <div class="photo"><img src="prelevement.jpg" alt="" width="1600" height="914" style="object-position:58% 50%"></div>
+    <div class="label" role="group" aria-labelledby="lbT">
+      <div class="top mono"><span id="lbT" data-t="lbT"></span><span dir="ltr">LBM · 07:00</span></div>
+      <svg class="bc" data-bc="LP-2417-K7P2" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="ids" dir="ltr" aria-hidden="true"><span>2417</span><span>K7P2</span><span>LP</span></div>
+      <div class="fields">
+        <div><span class="mono" data-t="next"></span><b id="nextSlot"></b></div>
+        <div role="status"><span class="mono" data-t="live"></span><b><i class="dot" aria-hidden="true"></i><span id="wait"></span></b></div>
+      </div>
+      <div class="file"><span><b data-t="c1t"></b> · <span data-t="c1p"></span></span><span class="caps" aria-hidden="true"><i class="cap" style="--c:var(--lav)"></i><i class="cap" style="--c:var(--grey)"></i><i class="cap" style="--c:var(--gold)"></i><i class="cap" style="--c:var(--line)"></i></span></div>
+    </div>
+  </div>
+</div>
+
+<section id="change"><div class="wrap">
+  <div class="head reveal"><p class="mono"><span>01</span><span data-t="e1"></span></p><h2><span data-t="pT1"></span> <span class="mut" data-t="pT2"></span></h2><p data-t="pP"></p></div>
+  <div class="report reveal"><div class="th mono" aria-hidden="true"><span>N°</span><span data-t="thA"></span><span data-t="thB"></span></div><div id="pains"></div></div>
+</div></section>
+
+<section id="journee" class="run"><div class="wrap">
+  <div class="head reveal"><p class="mono"><span>02</span><span data-t="e2"></span></p><div><h2><span data-t="jT1"></span> <span style="color:var(--hi)" data-t="jT2"></span></h2><p class="clock" role="status"><i class="dot" aria-hidden="true"></i><span id="clock"></span></p></div><p data-t="jP"></p></div>
+  <div class="trace reveal" id="trace" aria-hidden="true"><svg class="base" viewBox="0 0 1000 100" preserveAspectRatio="none"><polyline id="pl1"/></svg><svg class="lit" viewBox="0 0 1000 100" preserveAspectRatio="none"><polyline id="pl2"/></svg><i class="cursor" id="knob"></i></div>
+  <ol class="stops" id="stops"></ol>
+</div></section>
+
+<section id="analyses"><div class="wrap">
+  <div class="head reveal"><p class="mono"><span>03</span><span data-t="e3"></span></p></div>
+  <div class="guide">
+    <div class="side reveal">
+      <h2><span data-t="gT1"></span> <span class="mut" data-t="gT2"></span></h2>
+      <p class="mut" data-t="gP"></p>
+      <ul class="legend" id="legend"></ul>
+      <p class="capnote" data-t="capNote"></p>
+      <img src="tubes.jpg" alt="" width="900" height="600" loading="lazy">
+    </div>
+    <div class="reveal">
+      <label class="search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="gSearchL"></span><input type="search" id="q" autocomplete="off"></label>
+      <div class="filters" id="filters"></div>
+      <div class="tests" id="tests" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="rdv" style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><p class="mono"><span>04</span><span data-t="e4"></span></p></div>
+  <div class="book">
+    <div class="reveal">
+      <h2 data-t="bkT"></h2><p class="sub" data-t="bkP"></p>
+      <ol class="steps"><li><span>01</span><div><b data-t="s1t"></b><p data-t="s1p"></p></div></li><li><span>02</span><div><b data-t="s2t"></b><p data-t="s2p"></p></div></li><li><span>03</span><div><b data-t="s3t"></b><p data-t="s3p"></p></div></li></ol>
+      <div class="alt"><a class="btn b-wa" href="https://wa.me/213550000000?text=rdv" data-t="waBtn"></a><span class="phone" data-t="phone"></span></div>
+      <p class="note" data-t="noAppt" style="margin-top:18px;font-size:.92rem"></p>
+      <div class="qr"><svg viewBox="0 0 25 25" aria-hidden="true" id="qr"></svg><span data-t="qr"></span></div>
+    </div>
+    <form class="req reveal" id="form" novalidate>
+      <div class="rh"><span class="mono" data-t="fT"></span><svg data-bc="REQ-LP" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="form" id="fbody">
+        <div class="fld"><span class="lbl"><i>A</i><span data-t="fType"></span></span><div class="opts" id="types"></div></div>
+        <div class="fld"><span class="lbl"><i>B</i><span data-t="fTests"></span></span><div class="opts" id="picks"></div></div>
+        <div class="fld"><span class="lbl"><i>C</i><span data-t="fDay"></span></span><div class="days" id="days"></div></div>
+        <div class="fld"><span class="lbl"><i>D</i><span data-t="fTime"></span></span><div class="slots" id="slots"></div></div>
+        <div class="grid2">
+          <label class="fld"><span class="lbl"><i>E</i><span data-t="fName"></span></span><input type="text" id="who" autocomplete="name" maxlength="60"></label>
+          <label class="fld"><span class="lbl"><i>F</i><span data-t="fPhone"></span></span><input type="tel" id="tel" dir="ltr" inputmode="tel" placeholder="0551 23 45 67" maxlength="20"></label>
+        </div>
+        <label class="fld addr" id="addrBox"><span class="lbl"><i>G</i><span data-t="fAddr"></span></span><input type="text" id="addr" autocomplete="street-address" maxlength="120"></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn b-ink send" type="submit" data-t="fSend"></button>
+        <p class="note" data-t="fNote"></p>
+      </div>
+      <div class="done" id="done" hidden tabindex="-1">
+        <div class="ticket"><b class="k" id="tkn">07</b><span class="mono" data-t="tk"></span><svg class="bc" data-bc="TK-07" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"></svg><span id="tkw"></span></div>
+        <h3 data-t="dT" style="font-size:1.4rem"></h3>
+        <ul class="consignes" id="cons"></ul>
+        <p class="note" data-t="dP"></p>
+        <button class="btn b-line" type="button" id="again" data-t="again" style="justify-content:center"></button>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<section id="resultats" style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><p class="mono"><span>05</span><span data-t="e5"></span></p></div>
+  <div class="follow">
+    <figure class="reveal"><img src="validation.jpg" alt="" width="1200" height="800" loading="lazy"><figcaption data-t="flt"></figcaption></figure>
+    <div class="reveal">
+      <h2><span data-t="rT1"></span> <span class="mut" data-t="rT2"></span></h2>
+      <p class="mut" style="margin-top:16px" data-t="rP"></p>
+      <div class="sheet">
+        <form id="trk" novalidate>
+          <label style="flex:1 1 140px"><span class="lbl" data-t="tD"></span><input type="text" id="dos" inputmode="numeric" dir="ltr" value="2417" maxlength="8"></label>
+          <label style="flex:1 1 120px"><span class="lbl" data-t="tC"></span><input type="text" id="code" dir="ltr" value="K7P2" maxlength="6" autocomplete="off"></label>
+          <button class="btn b-ink" type="submit" style="padding-inline:22px" data-t="tGo"></button>
+        </form>
+        <p class="err" id="terr" role="alert" style="margin-top:10px"></p>
+        <div id="tout" hidden>
+          <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+          <div class="prog-l" id="progl"></div>
+          <div class="rows" id="trows"></div>
+          <p class="note" style="margin-top:14px" data-t="tMsg"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="horaires" style="padding-top:0"><div class="wrap info">
+  <div class="card reveal"><h3 data-t="hT"></h3><div class="hours" id="hours"></div><p class="from" data-t="hFrom"></p></div>
+  <div class="card access reveal" id="acces"><img src="biologiste.jpg" alt="" width="900" height="1097" loading="lazy" style="object-position:50% 28%"><h3 data-t="aT"></h3><p data-t="aAddr"></p><p class="mut" data-t="aHow"></p>
+    <div class="line"><span data-t="aPhone"></span><span dir="ltr">0550 00 00 00</span></div>
+    <a class="btn b-line" href="https://maps.google.com/?q=Cheraga+Alger" data-t="aMap"></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="big" href="#rdv"><span data-t="bigCta"></span><span class="ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <div class="foot">
+    <div class="cols"><div><b data-t="name"></b><p data-t="fAbout" style="margin-top:8px;max-width:46ch"></p><svg class="bc" data-bc="LES-PALMIERS-CHERAGA" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div style="display:grid;gap:8px;align-content:start"><a href="#rdv" data-t="n1"></a><a href="#analyses" data-t="n2"></a><a href="#resultats" data-t="n4"></a><a href="#horaires" data-t="n3"></a></div>
+      <div style="display:grid;gap:8px;align-content:start"><a href="https://app.medica.dz" data-t="team"></a><small data-t="by"></small></div></div>
+    <div class="legal"><span data-t="legal"></span><span data-t="privacy"></span></div>
+  </div>
+</div></footer>
+<div class="sticky"><a class="btn b-ink" href="#rdv" data-t="bookShort"></a><a class="btn b-line" href="#resultats" data-t="trackShort"></a></div>
+
+<script>
+{
+const T = {
+ fr: { mS: "Prélèvements", mR: "Retrait", mHome: "Prélèvement à domicile sur rendez-vous", mFri: "Fermé le vendredi", n5: "Ce qui change", eyebrow: "Laboratoire d'analyses médicales · Chéraga", lbT: "Étiquette · exemple", e1: "Compte rendu : ce qui change", e2: "La journée, en direct", e3: "Guide des analyses", e4: "Bon de rendez-vous", e5: "Suivi des résultats", thA: "Ce qu'on vit ailleurs", thB: "Ce qui se passe ici", capNote: "Les couleurs de bouchon les plus courantes. Elles peuvent varier selon le fabricant des tubes.", caps: [["Violet", "Sang total", "FNS, HbA1c, groupage"], ["Jaune ou rouge", "Sérum", "Biochimie, hormones, CRP"], ["Gris", "Fluorure", "Glycémie, HGPO"], ["Bleu", "Citrate", "TP / INR"], ["Flacon stérile", "Urines", "ECBU"]],
+  sample: "Exemple de site de laboratoire, créé à partir d'un compte Medica. Le laboratoire, les personnes, les dossiers et les créneaux sont fictifs. Photos : Unsplash (Nguyễn Hiệp, Testalize.me, Amari Shutters, National Cancer Institute, Adrian Sulyok).",
+  name: "Les Palmiers", tag: "Analyses médicales · Dr Bouzid, biologiste · Chéraga", n0: "La journée", n1: "Rendez-vous", n2: "Analyses", n3: "Horaires", n4: "Résultats", book: "Réserver une prise de sang", bookShort: "Rendez-vous",
+  tag1: "Prélèvements dès 7 h", tag2: "Prévenu dès que c'est prêt",
+  h1a: "Vos analyses,", h1b: "sans la file de 7 h", lede: "Réservez votre heure de prélèvement, venez préparé, et recevez un message dès que vos résultats sont prêts. Plus besoin d'arriver à l'aube pour un jeton.",
+  trackBtn: "Où en sont mes résultats ?", trackShort: "Mes résultats", waBtn: "Écrire sur WhatsApp", live: "Attente au prélèvement", next: "Prochain créneau libre", c1t: "Dossier 2417", c1p: "3 analyses sur 4 prêtes",
+  pT1: "Six choses qui changent", pT2: "quand vous venez ici.", pP: "Ce sont les plaintes qu'on entend le plus souvent dans un laboratoire. Pour chacune, voici ce que nous avons changé.", before: "Avant",
+  pains: [["Arriver à 6 h pour un jeton, et repartir si les prélèvements s'arrêtent à 10 h.", "Votre heure de prélèvement, réservée.", "En ligne, sur WhatsApp ou au téléphone. Votre ticket suit votre tour : vous arrivez quand c'est à vous."],
+   ["Revenir un autre jour parce qu'on n'était pas à jeun, ou sans le bon flacon.", "Les consignes de vos analyses, avant de venir.", "À jeun ou non, premières urines, temps sur place : tout est dans votre confirmation, et rappelé la veille."],
+   ["Appeler trois fois pour savoir si c'est prêt.", "Un message dès que vos résultats sont prêts.", "Un message court, sans aucun résultat dedans. Vous venez quand c'est prêt."],
+   ["Découvrir au retrait qu'une analyse manque.", "Vous voyez ce qui est prêt, et ce qui arrive.", "Analyse par analyse, avec la date prévue pour celles envoyées au laboratoire partenaire."],
+   ["Faire déplacer un parent âgé ou alité pour une prise de sang.", "Le prélèvement à domicile, sur rendez-vous.", "Vous choisissez le créneau, l'infirmier vous appelle avant d'arriver."],
+   ["Attendre debout, enceinte, âgé ou avec un enfant.", "Un passage prioritaire, sans désordre.", "Femmes enceintes, personnes âgées et enfants passent d'abord, et chacun voit son attente à jour."]],
+  jT1: "Une journée", jT2: "au laboratoire.", jP: "Ce qui se passe entre votre prise de sang et votre résultat. Le curseur montre où en est la journée, en ce moment.",
+  stops: [["07:00", "Accueil et préleveurs", "Prélèvements à jeun", "Les patients à jeun d'abord, chacun à son heure : pas de foule à l'ouverture."],
+   ["07:30", "Infirmiers", "Tournée à domicile", "Chez les patients âgés ou alités, sur rendez-vous."],
+   ["09:00", "Techniciens", "Analyseurs en route", "Hématologie et biochimie passent sur les automates, après les contrôles qualité du matin."],
+   ["11:00", "Secrétariat", "Envois au partenaire", "Les analyses spécialisées partent au laboratoire partenaire, avec leur date de retour."],
+   ["13:00", "Biologiste", "Validation", "Chaque résultat est relu et signé par le biologiste avant d'être rendu."],
+   ["15:00", "Automatique", "Patients prévenus", "Un message part dès qu'un dossier est prêt, complet ou en partie."],
+   ["18:00", "Accueil", "Retrait et fermeture", "Retrait à l'accueil jusqu'à 18 h. Ceux qui n'ont pas retiré leurs résultats reçoivent un rappel."]],
+  clkBefore: "Il est {t} : le laboratoire ouvre à 7 h.", clkAt: "Il est {t} : {s}.", clkAfter: "Il est {t} : le laboratoire a fermé, réouverture demain à 7 h.", clkFri: "Vendredi : le laboratoire est fermé, réouverture samedi à 7 h.", now: "en cours",
+  gT1: "Avant de venir,", gT2: "vérifiez votre analyse.", gP: "Préparation, type de prélèvement et délai de rendu. Les tarifs vous sont donnés à l'accueil, avec votre ordonnance.", gSearchL: "Chercher une analyse", gPh: "Glycémie, TSH, ECBU…",
+  fAll: "Toutes", fFast: "À jeun", fDayF: "Le jour même", fOut: "Laboratoire partenaire", gEmpty: "Aucune analyse ne correspond. Demandez à l'accueil : la liste complète y est.",
+  fast: "À jeun {h} h", noFast: "Sans jeûne", blood: "Prise de sang", urine: "Urines", dl: { day: "Le jour même", next: "Le lendemain", h48: "48 h", out: "Partenaire · 3 à 5 jours" },
+  bkT: "Votre prise de sang, à votre heure.", bkP: "Tout arrive dans le même agenda : jamais deux patients sur le même créneau de prélèvement.",
+  s1t: "Vous choisissez l'heure", s1p: "Au laboratoire ou à domicile, ici, sur WhatsApp ou au téléphone.", s2t: "Vous recevez vos consignes", s2p: "À jeun ou non, ce qu'il faut apporter, et un rappel la veille.", s3t: "Vous êtes prévenu", s3p: "Dès que vos résultats sont prêts, même en partie.",
+  phone: "Accueil : 0550 00 00 00", noAppt: "Dépôt d'échantillons et retrait des résultats : sans rendez-vous, aux horaires ci-dessous.", qr: "À l'accueil, scannez l'affiche : votre ticket s'ouvre sur WhatsApp.",
+  fT: "Réserver un prélèvement", fType: "Où et comment ?", fTests: "Vos analyses (sur l'ordonnance)", fDay: "Quel jour ?", fTime: "À quelle heure ?", fName: "Votre nom", fPhone: "Votre téléphone", fAddr: "Adresse du prélèvement", fSend: "Réserver ce créneau",
+  fNote: "Démonstration : rien n'est envoyé. Le site réel réserve dans l'agenda Medica du laboratoire.", tk: "Votre ticket", dT: "C'est réservé. Vos consignes :", dP: "Vous recevez votre ticket par SMS ou WhatsApp, et la veille un rappel avec un lien vers ces consignes. Pour annuler, répondez au message.", again: "Réserver un autre prélèvement",
+  errSlot: "Choisissez un créneau.", errName: "Écrivez votre nom.", errTel: "Entrez un numéro algérien, par exemple 0551 23 45 67.", errAddr: "Écrivez l'adresse du prélèvement.", closed: "Fermé", noSlot: "Plus de place ce jour-là : essayez le jour suivant.",
+  cFast: "Venez à jeun depuis {h} h. L'eau est permise.", cUrine: "Recueillez les premières urines du matin dans le flacon stérile remis par le laboratoire.", cOut: "Une analyse part au laboratoire partenaire : comptez 3 à 5 jours, nous vous prévenons.", cHgpo: "Prévoyez 2 h sur place, sans manger ni fumer pendant le test.", cHome: "L'infirmier vous appelle 15 min avant d'arriver.", cBring: "Apportez l'ordonnance et votre carte Chifa.",
+  rT1: "Vos résultats,", rT2: "analyse par analyse.", rP: "Avec le numéro de dossier et le code de votre reçu, vous voyez ce qui est prêt. Les résultats eux-mêmes se retirent à l'accueil, ou sont remis à votre médecin.", flt: "Aucun résultat n'est écrit dans un message.",
+  tD: "N° de dossier", tC: "Code du reçu", tGo: "Voir", tErr: "Vérifiez le numéro de dossier (chiffres) et le code du reçu.", tSteps: ["Enregistré", "Prélevé", "Analysé", "Prêt"],
+  tReady: "Prêt", tDue: "Prévu jeudi", tMsg: "3 analyses sur 4 sont prêtes. Vous pouvez venir les retirer maintenant, ou attendre la dernière : nous vous prévenons. Démonstration avec des données fictives.",
+  hT: "Horaires", hS: "Prélèvements", hR: "Retrait des résultats", hFrom: "Ces horaires viennent de l'agenda du laboratoire : une fermeture ou un congé s'affiche ici le jour même.",
+  aT: "Accès", aAddr: "<b>21 boulevard des Palmiers, Chéraga, Alger.</b> Rez-de-chaussée, accessible en fauteuil.", aHow: "Parking devant le laboratoire. Arrêt de bus Chéraga centre à 3 minutes à pied.", aPhone: "Accueil", aMap: "Ouvrir dans Google Maps",
+  bigCta: "Prenez rendez-vous", fAbout: "Laboratoire d'analyses de biologie médicale à Chéraga : hématologie, biochimie, hormonologie, microbiologie. Prélèvements au laboratoire et à domicile.", team: "Espace équipe", by: "Rendez-vous en ligne par Medica",
+  legal: "© 2026 Les Palmiers · Données de santé hébergées en Algérie", privacy: "Aucun traceur publicitaire sur ce site.",
+  days: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."], dayFull: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], min: "min", today: "Auj." },
+ ar: { mS: "سحب العيّنات", mR: "الاستلام", mHome: "السحب في المنزل بموعد", mFri: "مغلق يوم الجمعة", n5: "ما يتغيّر", eyebrow: "مخبر التحاليل الطبية · الشراقة", lbT: "ملصق · مثال", e1: "تقرير: ما يتغيّر", e2: "اليوم، مباشرة", e3: "دليل التحاليل", e4: "وصل الموعد", e5: "متابعة النتائج", thA: "ما تعيشونه في أماكن أخرى", thB: "ما يحدث هنا", capNote: "ألوان الأغطية الأكثر شيوعًا. قد تختلف حسب الشركة المصنّعة للأنابيب.", caps: [["بنفسجي", "دم كامل", "FNS، HbA1c، فصيلة الدم"], ["أصفر أو أحمر", "مصل", "الكيمياء الحيوية، الهرمونات، CRP"], ["رمادي", "فلوريد", "السكر، تحمّل الغلوكوز"], ["أزرق", "سيترات", "TP / INR"], ["قارورة معقّمة", "بول", "ECBU"]],
+  sample: "مثال لموقع مخبر، أُنشئ انطلاقًا من حساب ميديكا. المخبر والأشخاص والملفات والمواعيد خيالية. الصور: Unsplash.",
+  name: "النخيل", tag: "مخبر التحاليل الطبية · د. بوزيد، بيولوجي · الشراقة", n0: "يوم المخبر", n1: "المواعيد", n2: "التحاليل", n3: "التوقيت", n4: "النتائج", book: "احجز موعد سحب الدم", bookShort: "موعد",
+  tag1: "سحب العينات من الساعة 7", tag2: "نُعلمكم فور الجاهزية",
+  h1a: "تحاليلكم،", h1b: "دون طابور السابعة صباحًا", lede: "احجزوا وقت سحب العينة، تعالوا مستعدّين، واستلموا رسالة فور جاهزية نتائجكم. لا حاجة للمجيء فجرًا من أجل رقم.",
+  trackBtn: "أين وصلت نتائجي؟", trackShort: "نتائجي", waBtn: "راسلونا على واتساب", live: "الانتظار عند السحب", next: "أقرب موعد متاح", c1t: "الملف 2417", c1p: "3 تحاليل من 4 جاهزة",
+  pT1: "ستة أشياء تتغيّر", pT2: "عندما تأتون إلينا.", pP: "هذه أكثر الشكاوى التي نسمعها في المخابر. ولكل واحدة، هذا ما غيّرناه.", before: "قبل",
+  pains: [["المجيء في السادسة من أجل رقم، والعودة إذا توقّف السحب في العاشرة.", "وقت سحب العينة محجوز لكم.", "عبر الإنترنت أو واتساب أو الهاتف. تذكرتكم تتابع دوركم: تصلون عندما يحين دوركم."],
+   ["العودة في يوم آخر لأنكم لم تكونوا صائمين، أو دون القارورة المناسبة.", "تعليمات تحاليلكم قبل المجيء.", "صائمون أم لا، بول الصباح الأول، المدة في المخبر: كل شيء في تأكيد الحجز، مع تذكير في اليوم السابق."],
+   ["الاتصال ثلاث مرات لمعرفة إن كانت النتائج جاهزة.", "رسالة فور جاهزية نتائجكم.", "رسالة قصيرة لا تحتوي على أي نتيجة. تأتون عندما تكون جاهزة."],
+   ["اكتشاف نقص تحليل عند الاستلام.", "ترون ما هو جاهز وما سيأتي.", "تحليلًا بتحليل، مع التاريخ المتوقع لما أُرسل إلى المخبر الشريك."],
+   ["نقل أحد الوالدين المسنّين أو طريح الفراش من أجل سحب الدم.", "سحب العينات في المنزل، بموعد.", "تختارون الموعد، ويتصل بكم الممرّض قبل وصوله."],
+   ["الانتظار وقوفًا، حاملًا أو مسنًّا أو مع طفل.", "مرور بالأولوية دون فوضى.", "الحوامل والمسنّون والأطفال يمرّون أولًا، والجميع يرى وقت انتظاره محدّثًا."]],
+  jT1: "يوم", jT2: "في المخبر.", jP: "ما يحدث بين سحب الدم وصدور النتيجة. المؤشر يُظهر أين وصل اليوم، الآن.",
+  stops: [["07:00", "الاستقبال والسحب", "سحب العينات للصائمين", "الصائمون أولًا، كلٌّ في موعده: لا زحام عند الافتتاح."],
+   ["07:30", "الممرّضون", "جولة المنازل", "عند المرضى المسنّين أو طريحي الفراش، بموعد."],
+   ["09:00", "التقنيون", "الأجهزة تعمل", "تحاليل الدم والكيمياء الحيوية على الأجهزة، بعد مراقبة الجودة الصباحية."],
+   ["11:00", "الأمانة", "الإرسال إلى الشريك", "التحاليل المتخصصة تُرسل إلى المخبر الشريك مع تاريخ عودتها."],
+   ["13:00", "البيولوجي", "المصادقة", "كل نتيجة يراجعها ويوقّعها البيولوجي قبل تسليمها."],
+   ["15:00", "تلقائي", "إعلام المرضى", "تُرسل رسالة فور جاهزية الملف، كاملًا أو جزئيًا."],
+   ["18:00", "الاستقبال", "الاستلام والإغلاق", "الاستلام عند الاستقبال حتى الساعة 18. من لم يستلم نتائجه يتلقّى تذكيرًا."]],
+  clkBefore: "الساعة {t}: يفتح المخبر على الساعة 7.", clkAt: "الساعة {t}: {s}.", clkAfter: "الساعة {t}: أغلق المخبر، ويفتح غدًا على الساعة 7.", clkFri: "الجمعة: المخبر مغلق، ويفتح السبت على الساعة 7.", now: "جارٍ الآن",
+  gT1: "قبل المجيء،", gT2: "تحقّقوا من تحليلكم.", gP: "التحضير ونوع العيّنة ومدة صدور النتيجة. الأسعار تُعطى عند الاستقبال مع الوصفة.", gSearchL: "ابحث عن تحليل", gPh: "السكر، TSH، تحليل البول…",
+  fAll: "الكل", fFast: "صائم", fDayF: "في نفس اليوم", fOut: "المخبر الشريك", gEmpty: "لا يوجد تحليل مطابق. اسألوا الاستقبال: القائمة الكاملة هناك.",
+  fast: "صيام {h} ساعة", noFast: "دون صيام", blood: "سحب دم", urine: "بول", dl: { day: "في نفس اليوم", next: "في اليوم التالي", h48: "48 ساعة", out: "الشريك · 3 إلى 5 أيام" },
+  bkT: "سحب الدم، في الوقت الذي يناسبكم.", bkP: "كل شيء يصل إلى نفس الجدول: لا يوجد أبدًا مريضان في نفس موعد السحب.",
+  s1t: "تختارون الوقت", s1p: "في المخبر أو في المنزل، هنا أو على واتساب أو بالهاتف.", s2t: "تستلمون التعليمات", s2p: "صائمون أم لا، ما يجب إحضاره، وتذكير في اليوم السابق.", s3t: "نُعلمكم", s3p: "فور جاهزية نتائجكم، ولو جزئيًا.",
+  phone: "الاستقبال: <bdi dir=\"ltr\">0550 00 00 00</bdi>", noAppt: "إيداع العيّنات واستلام النتائج: دون موعد، في التوقيت أدناه.", qr: "عند الاستقبال، امسحوا الملصق: تُفتح تذكرتكم على واتساب.",
+  fT: "حجز سحب عيّنة", fType: "أين وكيف؟", fTests: "تحاليلكم (حسب الوصفة)", fDay: "أيّ يوم؟", fTime: "في أيّ ساعة؟", fName: "اسمكم", fPhone: "هاتفكم", fAddr: "عنوان السحب", fSend: "احجز هذا الموعد",
+  fNote: "عرض توضيحي: لا يُرسل أي شيء. الموقع الحقيقي يحجز في جدول ميديكا الخاص بالمخبر.", tk: "تذكرتكم", dT: "تمّ الحجز. تعليماتكم:", dP: "تستلمون تذكرتكم برسالة قصيرة أو واتساب، وفي اليوم السابق تذكيرًا مع رابط لهذه التعليمات. للإلغاء، أجيبوا على الرسالة.", again: "حجز سحب آخر",
+  errSlot: "اختاروا موعدًا.", errName: "اكتبوا اسمكم.", errTel: "أدخلوا رقمًا جزائريًا، مثل 0551 23 45 67.", errAddr: "اكتبوا عنوان السحب.", closed: "مغلق", noSlot: "لا توجد أماكن في هذا اليوم: جرّبوا اليوم التالي.",
+  cFast: "تعالوا صائمين منذ {h} ساعة. الماء مسموح.", cUrine: "اجمعوا بول الصباح الأول في القارورة المعقّمة التي يسلّمها المخبر.", cOut: "تحليل يُرسل إلى المخبر الشريك: احسبوا من 3 إلى 5 أيام، وسنُعلمكم.", cHgpo: "خصّصوا ساعتين في المخبر، دون أكل أو تدخين أثناء الاختبار.", cHome: "يتصل بكم الممرّض قبل وصوله بـ 15 دقيقة.", cBring: "أحضروا الوصفة وبطاقة الشفاء.",
+  rT1: "نتائجكم،", rT2: "تحليلًا بتحليل.", rP: "برقم الملف ورمز الوصل، ترون ما هو جاهز. أما النتائج نفسها فتُستلم عند الاستقبال، أو تُسلَّم لطبيبكم.", flt: "لا تُكتب أي نتيجة في رسالة.",
+  tD: "رقم الملف", tC: "رمز الوصل", tGo: "عرض", tErr: "تحقّقوا من رقم الملف (أرقام) ورمز الوصل.", tSteps: ["مسجّل", "تمّ السحب", "تمّ التحليل", "جاهز"],
+  tReady: "جاهز", tDue: "متوقّع الخميس", tMsg: "3 تحاليل من 4 جاهزة. يمكنكم المجيء لاستلامها الآن، أو انتظار الأخير: سنُعلمكم. عرض ببيانات خيالية.",
+  hT: "التوقيت", hS: "سحب العيّنات", hR: "استلام النتائج", hFrom: "هذا التوقيت يأتي من جدول المخبر: أيّ إغلاق أو عطلة يظهر هنا في نفس اليوم.",
+  aT: "العنوان", aAddr: "<b>21 شارع النخيل، الشراقة، الجزائر.</b> الطابق الأرضي، مهيّأ للكراسي المتحركة.", aHow: "موقف سيارات أمام المخبر. محطة حافلات الشراقة وسط على بعد 3 دقائق مشيًا.", aPhone: "الاستقبال", aMap: "افتح في خرائط Google",
+  bigCta: "احجزوا موعدكم", fAbout: "مخبر تحاليل البيولوجيا الطبية بالشراقة: أمراض الدم، الكيمياء الحيوية، الهرمونات، الأحياء الدقيقة. سحب العيّنات في المخبر وفي المنزل.", team: "فضاء الفريق", by: "المواعيد عبر الإنترنت بواسطة ميديكا",
+  legal: "© 2026 النخيل · البيانات الصحية مستضافة في الجزائر", privacy: "لا توجد أدوات تتبّع إشهارية في هذا الموقع.",
+  days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], dayFull: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], min: "د", today: "اليوم" },
+ en: { mS: "Sampling", mR: "Pickup", mHome: "Home sampling by appointment", mFri: "Closed on Fridays", n5: "What changes", eyebrow: "Medical lab · Chéraga", lbT: "Label · sample", e1: "Report: what changes", e2: "The day, live", e3: "Test guide", e4: "Booking slip", e5: "Result tracking", thA: "What happens elsewhere", thB: "What happens here", capNote: "The most common cap colours. They can vary with the tube maker.", caps: [["Lavender", "Whole blood", "FBC, HbA1c, blood group"], ["Gold or red", "Serum", "Biochemistry, hormones, CRP"], ["Grey", "Fluoride", "Glucose, GTT"], ["Blue", "Citrate", "PT / INR"], ["Sterile bottle", "Urine", "Urine culture"]],
+  sample: "Sample lab website, built from a Medica account. The lab, people, files and times are fictional. Photos: Unsplash (Nguyễn Hiệp, Testalize.me, Amari Shutters, National Cancer Institute, Adrian Sulyok).",
+  name: "Les Palmiers", tag: "Medical lab · Dr Bouzid, biologist · Chéraga", n0: "The day", n1: "Appointments", n2: "Tests", n3: "Hours", n4: "Results", book: "Book a blood test", bookShort: "Book",
+  tag1: "Samples from 7 a.m.", tag2: "Told when it's ready",
+  h1a: "Your lab tests,", h1b: "without the 7 a.m. queue", lede: "Book your sampling time, come prepared, and get a message as soon as your results are ready. No more arriving at dawn for a ticket.",
+  trackBtn: "Are my results ready?", trackShort: "My results", waBtn: "Message us on WhatsApp", live: "Wait at sampling", next: "Next free time", c1t: "File 2417", c1p: "3 of 4 tests ready",
+  pT1: "Six things that change", pT2: "when you come here.", pP: "These are the complaints people make most about labs. For each one, here is what we changed.", before: "Before",
+  pains: [["Arriving at 6 a.m. for a ticket, and leaving if sampling stops at 10.", "Your sampling time, booked.", "Online, on WhatsApp or by phone. Your ticket follows your turn: you arrive when it's yours."],
+   ["Coming back another day because you weren't fasting, or had the wrong bottle.", "The instructions for your tests, before you come.", "Fasting or not, first morning urine, time on site: it's all in your confirmation, with a reminder the day before."],
+   ["Calling three times to ask if it's ready.", "A message as soon as your results are ready.", "A short message with no result in it. You come when it's ready."],
+   ["Finding out at pickup that a test is missing.", "You see what's ready, and what's coming.", "Test by test, with the expected date for those sent to the partner lab."],
+   ["Bringing an elderly or bedridden parent in for a blood test.", "Home sampling, by appointment.", "You pick the time; the nurse calls before arriving."],
+   ["Standing in line while pregnant, elderly or with a child.", "Priority, without the chaos.", "Pregnant women, older people and children go first, and everyone sees their wait update."]],
+  jT1: "A day", jT2: "at the lab.", jP: "What happens between your blood test and your result. The cursor shows where the day is, right now.",
+  stops: [["07:00", "Front desk, phlebotomists", "Fasting samples", "Fasting patients first, each at their time: no crowd at opening."],
+   ["07:30", "Nurses", "Home round", "At elderly or bedridden patients' homes, by appointment."],
+   ["09:00", "Technicians", "Analyzers running", "Haematology and biochemistry run on the analyzers, after the morning quality controls."],
+   ["11:00", "Office", "Sent to partner", "Specialised tests leave for the partner lab, with their return date."],
+   ["13:00", "Biologist", "Validation", "The biologist reviews and signs every result before it goes out."],
+   ["15:00", "Automatic", "Patients told", "A message goes out as soon as a file is ready, in full or in part."],
+   ["18:00", "Front desk", "Pickup and closing", "Pickup at the desk until 6 p.m. Anyone who hasn't collected their results gets a reminder."]],
+  clkBefore: "It's {t}: the lab opens at 7.", clkAt: "It's {t}: {s}.", clkAfter: "It's {t}: the lab has closed, opening again tomorrow at 7.", clkFri: "Friday: the lab is closed, opening again Saturday at 7.", now: "now",
+  gT1: "Before you come,", gT2: "check your test.", gP: "Preparation, sample type and turnaround. Prices are given at the desk, with your prescription.", gSearchL: "Search a test", gPh: "Glucose, TSH, urine culture…",
+  fAll: "All", fFast: "Fasting", fDayF: "Same day", fOut: "Partner lab", gEmpty: "No test matches. Ask at the desk: the full list is there.",
+  fast: "Fast {h} h", noFast: "No fasting", blood: "Blood draw", urine: "Urine", dl: { day: "Same day", next: "Next day", h48: "48 h", out: "Partner · 3 to 5 days" },
+  bkT: "Your blood test, at your time.", bkP: "Everything lands in the same agenda: two patients are never booked for the same sampling time.",
+  s1t: "You pick the time", s1p: "At the lab or at home, here, on WhatsApp or by phone.", s2t: "You get your instructions", s2p: "Fasting or not, what to bring, and a reminder the day before.", s3t: "You're told", s3p: "As soon as your results are ready, even in part.",
+  phone: "Front desk: 0550 00 00 00", noAppt: "Sample drop-off and result pickup: no appointment, during the hours below.", qr: "At the front desk, scan the poster: your ticket opens in WhatsApp.",
+  fT: "Book a sample", fType: "Where and how?", fTests: "Your tests (from the prescription)", fDay: "Which day?", fTime: "What time?", fName: "Your name", fPhone: "Your phone", fAddr: "Address for sampling", fSend: "Book this time",
+  fNote: "Demo: nothing is sent. The real site books in the lab's Medica agenda.", tk: "Your ticket", dT: "You're booked. Your instructions:", dP: "You get your ticket by SMS or WhatsApp, and the day before a reminder with a link to these instructions. To cancel, reply to the message.", again: "Book another sample",
+  errSlot: "Pick a time.", errName: "Write your name.", errTel: "Enter an Algerian number, e.g. 0551 23 45 67.", errAddr: "Write the address for sampling.", closed: "Closed", noSlot: "No times left that day: try the next one.",
+  cFast: "Come fasting for {h} hours. Water is fine.", cUrine: "Collect the first morning urine in the sterile bottle the lab gives you.", cOut: "One test goes to the partner lab: allow 3 to 5 days, we'll tell you.", cHgpo: "Plan 2 hours on site, without eating or smoking during the test.", cHome: "The nurse calls you 15 minutes before arriving.", cBring: "Bring the prescription and your Chifa card.",
+  rT1: "Your results,", rT2: "test by test.", rP: "With the file number and the code on your receipt, you see what's ready. The results themselves are collected at the desk, or sent to your doctor.", flt: "No result is ever written in a message.",
+  tD: "File number", tC: "Receipt code", tGo: "Check", tErr: "Check the file number (digits) and the receipt code.", tSteps: ["Registered", "Sampled", "Analysed", "Ready"],
+  tReady: "Ready", tDue: "Due Thursday", tMsg: "3 of 4 tests are ready. You can collect them now, or wait for the last one: we'll tell you. Demo with fictional data.",
+  hT: "Opening hours", hS: "Sampling", hR: "Result pickup", hFrom: "These hours come from the lab's agenda: a closure or holiday shows here the same day.",
+  aT: "Directions", aAddr: "<b>21 boulevard des Palmiers, Chéraga, Algiers.</b> Ground floor, wheelchair access.", aHow: "Parking in front of the lab. Chéraga centre bus stop, 3 minutes' walk.", aPhone: "Front desk", aMap: "Open in Google Maps",
+  bigCta: "Book a visit", fAbout: "Medical biology lab in Chéraga: haematology, biochemistry, hormones, microbiology. Sampling at the lab and at home.", team: "Team login", by: "Online booking by Medica",
+  legal: "© 2026 Les Palmiers · Health data hosted in Algeria", privacy: "No advertising trackers on this site.",
+  days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], dayFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], min: "min", today: "Today" }
+};
+/* Test guide. f = fasting hours (0 = none), s = sample (b blood, u urine), d = turnaround key. */
+const TESTS = [
+ { id: "fns", c: "lav", f: 0, s: "b", d: "day", n: { fr: "FNS (formule sanguine)", ar: "تعداد الدم الكامل (FNS)", en: "Full blood count (FBC)" }, k: "nfs hemogramme blood count" },
+ { id: "gly", c: "grey", f: 8, s: "b", d: "day", n: { fr: "Glycémie à jeun", ar: "نسبة السكر صائمًا", en: "Fasting glucose" }, k: "sucre diabete glucose سكر" },
+ { id: "hba1c", c: "lav", f: 0, s: "b", d: "day", n: { fr: "HbA1c (hémoglobine glyquée)", ar: "الهيموغلوبين السكري HbA1c", en: "HbA1c" }, k: "diabete glyquee سكر" },
+ { id: "lip", c: "gold", f: 12, s: "b", d: "day", n: { fr: "Bilan lipidique (cholestérol, triglycérides)", ar: "تحليل الدهون (الكوليسترول، الدهون الثلاثية)", en: "Lipid panel (cholesterol, triglycerides)" }, k: "cholesterol triglycerides كوليسترول" },
+ { id: "ren", c: "gold", f: 0, s: "b", d: "day", n: { fr: "Urée et créatinine", ar: "اليوريا والكرياتينين", en: "Urea and creatinine" }, k: "rein kidney كلى" },
+ { id: "crp", c: "gold", f: 0, s: "b", d: "day", n: { fr: "CRP", ar: "البروتين التفاعلي CRP", en: "CRP" }, k: "inflammation infection التهاب" },
+ { id: "tp", c: "sky", f: 0, s: "b", d: "day", n: { fr: "TP / INR", ar: "TP / INR", en: "PT / INR" }, k: "anticoagulant sintrom coagulation تخثر" },
+ { id: "hcg", c: "gold", f: 0, s: "b", d: "day", n: { fr: "Bêta-hCG (test de grossesse)", ar: "اختبار الحمل في الدم (β-hCG)", en: "Beta-hCG (pregnancy test)" }, k: "grossesse pregnancy حمل" },
+ { id: "grp", c: "lav", f: 0, s: "b", d: "day", n: { fr: "Groupage sanguin", ar: "فصيلة الدم", en: "Blood group" }, k: "groupe rhesus فصيلة" },
+ { id: "hgpo", c: "grey", f: 12, s: "b", d: "day", n: { fr: "HGPO (charge en glucose, 2 h)", ar: "اختبار تحمّل الغلوكوز (ساعتان)", en: "Glucose tolerance test (2 h)" }, k: "grossesse diabete ogtt سكر" },
+ { id: "tsh", c: "gold", f: 0, s: "b", d: "next", n: { fr: "TSH (thyroïde)", ar: "TSH (الغدة الدرقية)", en: "TSH (thyroid)" }, k: "thyroide t4 درقية" },
+ { id: "fer", c: "gold", f: 0, s: "b", d: "next", n: { fr: "Ferritine", ar: "الفيريتين", en: "Ferritin" }, k: "fer iron anemie حديد" },
+ { id: "ecbu", c: "uri", f: 0, s: "u", d: "h48", n: { fr: "ECBU (examen des urines)", ar: "تحليل البول وزرعه (ECBU)", en: "Urine culture" }, k: "urine infection بول" },
+ { id: "vitd", c: "gold", f: 0, s: "b", d: "out", n: { fr: "Vitamine D", ar: "فيتامين د", en: "Vitamin D" }, k: "vitamine d 25oh فيتامين" }
+];
+const PICKS = ["fns", "gly", "lip", "hba1c", "tsh", "vitd", "ecbu", "hcg"];
+const TYPES = [
+ { id: "lab", min: 10, from: "07:00", to: "10:50", step: 10, n: { fr: "Prise de sang au laboratoire", ar: "سحب الدم في المخبر", en: "Blood test at the lab" } },
+ { id: "home", min: 30, from: "07:00", to: "10:00", step: 30, n: { fr: "Prélèvement à domicile", ar: "سحب في المنزل", en: "Home sampling" } },
+ { id: "hgpo", min: 120, from: "07:00", to: "08:30", step: 30, n: { fr: "HGPO, 2 h sur place", ar: "تحمّل الغلوكوز، ساعتان", en: "Glucose tolerance, 2 h" } }
+];
+const WEEK = [["07:00", "11:00", "13:00", "18:00"], ["07:00", "11:00", "13:00", "18:00"], ["07:00", "11:00", "13:00", "18:00"], ["07:00", "11:00", "13:00", "18:00"], ["07:00", "11:00", "13:00", "16:00"], null, ["07:00", "11:00", "13:00", "18:00"]]; // index = getDay(); [sampling from, to, pickup from, to]; Friday closed
+const CAPC = ["lav", "gold", "grey", "sky", "uri"], AMP = [.62, .34, .8, .42, .56, .3, .46];
+const $ = s => document.querySelector(s), esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const nb = s => L === "fr" ? String(s).replace(/ ([:?;!])/g, " $1") : String(s); /* French spacing before : ? ; ! */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+let L = "fr", type = TYPES[0], day = null, slot = null, filter = "all", query = "";
+const picked = new Set(["fns", "gly"]);
+const days = (() => { const out = [], d = new Date(); d.setHours(0, 0, 0, 0); while (out.length < 5) { if (WEEK[d.getDay()]) out.push(new Date(d)); d.setDate(d.getDate() + 1); } return out; })();
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; }, hhmm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const isToday = d => d.toDateString() === new Date().toDateString();
+function slotsFor(d, ty) { // sample availability: a stable pattern of taken times per day
+  const out = [], seed = d.getDate() * 7 + d.getMonth(), now = new Date();
+  for (let m = mins(ty.from); m <= mins(ty.to); m += ty.step) out.push({ t: hhmm(m), taken: ((m / ty.step + seed) % 3 === 0) || (isToday(d) && m <= now.getHours() * 60 + now.getMinutes()) });
+  return out;
+}
+const dayLabel = d => isToday(d) ? T[L].today : T[L].days[d.getDay()];
+function renderTests() {
+  const t = T[L], q = norm(query.trim());
+  const list = TESTS.filter(x => (filter === "all" || (filter === "fast" && x.f) || (filter === "day" && x.d === "day") || (filter === "out" && x.d === "out")) && (!q || norm(x.n.fr + " " + x.n.en + " " + x.n.ar + " " + x.k).includes(q)));
+  $("#tests").innerHTML = list.length ? list.map(x => `<div class="test"><i class="cap" style="--c:var(--${x.c})" aria-hidden="true"></i><div><b>${esc(x.n[L])}</b><small>${x.s === "u" ? t.urine : t.blood}</small></div><div class="bd"><span class="bdg${x.f ? " fast" : ""}">${nb(x.f ? t.fast.replace("{h}", x.f) : t.noFast)}</span><span class="bdg ${x.d === "out" ? "out" : x.d === "day" ? "sd" : ""}">${nb(t.dl[x.d])}</span></div></div>`).join("") : `<p class="empty">${nb(t.gEmpty)}</p>`;
+  $("#filters").innerHTML = [["all", t.fAll], ["fast", t.fFast], ["day", t.fDayF], ["out", t.fOut]].map(([k, v]) => `<button type="button" class="opt" data-f="${k}" aria-pressed="${k === filter}">${v}</button>`).join("");
+}
+function renderDay() {
+  const t = T[L], now = new Date(), m = now.getHours() * 60 + now.getMinutes(), st = t.stops.map(s => mins(s[0])), n = st.length;
+  const tt = hhmm(m); let pos, cur = -1, msg;
+  if (!WEEK[now.getDay()]) { pos = 0; msg = t.clkFri; }
+  else if (m < st[0]) { pos = 0; msg = t.clkBefore.replace("{t}", tt); }
+  else if (m >= st[n - 1]) { pos = 1; cur = n; msg = t.clkAfter.replace("{t}", tt); }
+  else { for (let i = 0; i < n - 1; i++) if (m >= st[i] && m < st[i + 1]) { cur = i; pos = (i + .5 + (m - st[i]) / (st[i + 1] - st[i])) / n; } msg = t.clkAt.replace("{t}", tt).replace("{s}", t.stops[cur][2].toLowerCase()); }
+  $("#clock").textContent = nb(msg);
+  $("#stops").innerHTML = t.stops.map((s, i) => `<li class="${i < cur ? "past" : i === cur ? "cur" : ""}"><time>${s[0]}</time><span class="who">${i === cur ? t.now : esc(s[1])}</span><b>${esc(s[2])}</b><p>${nb(esc(s[3]))}</p></li>`).join("");
+  requestAnimationFrame(() => { const p = (pos * 100).toFixed(2) + "%"; $("#trace").style.setProperty("--p", p); $("#knob").style.insetInlineStart = p; });
+}
+function bc(svg) { // a drawn barcode (decorative)
+  const str = svg.dataset.bc; let out = "", x = 4, h = 7;
+  for (let i = 0; i < str.length * 4; i++) { h = (h * 31 + str.charCodeAt(i % str.length) + i) % 997; const w = (1 + h % 4) * 1.6; if (i % 2 === 0) out += `<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="44" fill="currentColor"/>`; x += w + 1.2; }
+  svg.setAttribute("viewBox", `0 0 ${(x + 4).toFixed(1)} 44`); svg.innerHTML = out;
+}
+function drawTrace() { // the lab's day drawn as an analyzer trace, one peak per stop
+  const n = AMP.length, pts = [];
+  for (let i = 0; i <= 500; i++) { const x = i / 500; let y = .012 * Math.sin(i * 1.7) + .008 * Math.sin(i * 4.3); AMP.forEach((a, k) => { const c = (k + .5) / n; y += a * Math.exp(-(((x - c) / .016) ** 2)) + a * .28 * Math.exp(-(((x - c - .028) / .01) ** 2)); }); pts.push((x * 1000).toFixed(1) + "," + (88 - y * 82).toFixed(1)); }
+  $("#pl1").setAttribute("points", pts.join(" ")); $("#pl2").setAttribute("points", pts.join(" "));
+}
+function render() {
+  const t = T[L];
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(n => { n.innerHTML = nb(t[n.dataset.t]); });
+  $("#q").placeholder = t.gPh;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === L)));
+  $("#pains").innerHTML = t.pains.map((p, i) => `<article><span class="n">0${i + 1}</span><p class="was">${nb(esc(p[0]))}</p><div class="now"><b>${nb(esc(p[1]))}</b><p>${nb(esc(p[2]))}</p></div></article>`).join("");
+  $("#legend").innerHTML = t.caps.map((c, i) => `<li><i class="cap" style="--c:var(--${CAPC[i]})" aria-hidden="true"></i><b>${esc(c[0])}</b><span>${esc(c[1])}<small>${esc(c[2])}</small></span></li>`).join("");
+  $("#mS").textContent = WEEK[6][0] + "–" + WEEK[6][1]; $("#mR").textContent = WEEK[6][2] + "–" + WEEK[6][3];
+  $("#types").innerHTML = TYPES.map(x => `<button type="button" class="opt" data-id="${x.id}" aria-pressed="${x === type}">${esc(x.n[L])} <small>${x.min >= 60 ? "2 h" : x.min + " " + t.min}</small></button>`).join("");
+  $("#picks").innerHTML = PICKS.map(id => { const x = TESTS.find(y => y.id === id); return `<button type="button" class="opt" data-p="${id}" aria-pressed="${picked.has(id)}">${esc(x.n[L].replace(/ \(.*\)$/, ""))}</button>`; }).join("");
+  $("#days").innerHTML = days.map((d, i) => `<button type="button" class="day" data-i="${i}" aria-pressed="${d === day}">${dayLabel(d)}<small>${d.getDate()}/${d.getMonth() + 1}</small></button>`).join("");
+  const s = day ? slotsFor(day, type) : [];
+  $("#slots").innerHTML = !day ? "" : s.some(x => !x.taken) ? s.map(x => `<button type="button" class="opt" data-s="${x.t}" ${x.taken ? "disabled" : ""} aria-pressed="${x.t === slot}">${x.t}</button>`).join("") : `<p class="note">${nb(t.noSlot)}</p>`;
+  $("#addrBox").classList.toggle("on", type.id === "home");
+  const td = new Date().getDay();
+  $("#hours").innerHTML = `<div class="hd"><span></span><span>${t.hS}</span><span class="h2">${t.hR}</span></div>` + [6, 0, 1, 2, 3, 4, 5].map(i => { const w = WEEK[i]; return `<div class="${i === td ? "today" : ""}${w ? "" : " off"}"><span>${t.dayFull[i]}</span><span dir="ltr">${w ? w[0] + "–" + w[1] : t.closed}</span><span class="h2" dir="ltr">${w ? w[2] + "–" + w[3] : ""}</span></div>`; }).join("");
+  const first = days.map(d => [d, slotsFor(d, TYPES[0]).find(x => !x.taken)]).find(p => p[1]);
+  $("#nextSlot").textContent = first ? `${dayLabel(first[0])} ${first[1].t}` : "";
+  $("#progl").innerHTML = t.tSteps.map((x, i) => `<span class="${i < 3 ? "on" : ""}">${x}</span>`).join("");
+  $("#trows").innerHTML = [["fns", 1], ["gly", 1], ["lip", 1], ["vitd", 0]].map(([id, ok]) => `<div><span>${esc(TESTS.find(x => x.id === id).n[L])}</span><span class="${ok ? "ok" : "wait"}">${ok ? t.tReady : t.tDue}</span></div>`).join("");
+  renderTests(); renderDay(); tick();
+}
+function tick() { const w = 4 + Math.round((Math.sin(Date.now() / 60000) + 1) * 5); $("#wait").textContent = "≈ " + w + " " + T[L].min; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l) { L = b.dataset.l; try { localStorage.setItem("palmiers-lang", L); } catch (_) {} render(); }
+  else if (b.dataset.id) { type = TYPES.find(x => x.id === b.dataset.id); slot = null; if (type.id === "hgpo") picked.add("gly"); render(); }
+  else if (b.dataset.p) { picked.has(b.dataset.p) ? picked.delete(b.dataset.p) : picked.add(b.dataset.p); b.setAttribute("aria-pressed", String(picked.has(b.dataset.p))); }
+  else if (b.dataset.i) { day = days[Number(b.dataset.i)]; slot = null; render(); }
+  else if (b.dataset.s) { slot = b.dataset.s; render(); }
+  else if (b.dataset.f) { filter = b.dataset.f; renderTests(); }
+});
+$("#q").addEventListener("input", e => { query = e.target.value; renderTests(); });
+$("#form").addEventListener("submit", e => {
+  e.preventDefault(); const t = T[L], who = $("#who").value.trim(), tel = $("#tel").value.replace(/[\s.\-]/g, ""), addr = $("#addr").value.trim();
+  const msg = !slot ? t.errSlot : who.length < 2 ? t.errName : !/^(0|\+213)[5-7]\d{8}$/.test(tel) ? t.errTel : type.id === "home" && addr.length < 5 ? t.errAddr : "";
+  $("#err").textContent = nb(msg); if (msg) return;
+  const chosen = TESTS.filter(x => picked.has(x.id)), fastH = Math.max(type.id === "hgpo" ? 12 : 0, ...chosen.map(x => x.f), 0);
+  const cons = [fastH && t.cFast.replace("{h}", fastH), chosen.some(x => x.s === "u") && t.cUrine, chosen.some(x => x.d === "out") && t.cOut, type.id === "hgpo" && t.cHgpo, type.id === "home" && t.cHome, t.cBring].filter(Boolean);
+  $("#cons").innerHTML = cons.map(c => `<li>${nb(esc(c))}</li>`).join("");
+  $("#tkn").textContent = String(5 + Math.floor(Math.random() * 30)).padStart(2, "0");
+  $("#tkw").textContent = `${who} · ${t.dayFull[day.getDay()]} ${day.getDate()}/${day.getMonth() + 1} · ${slot}`;
+  const tb = $(".ticket .bc"); tb.dataset.bc = "TK" + $("#tkn").textContent + who; bc(tb);
+  $("#fbody").hidden = true; $("#done").hidden = false; $("#done").focus();
+});
+$("#again").addEventListener("click", () => { $("#form").reset(); slot = null; $("#done").hidden = true; $("#fbody").hidden = false; render(); });
+$("#trk").addEventListener("submit", e => {
+  e.preventDefault(); const ok = /^\d{3,8}$/.test($("#dos").value.trim()) && /^[A-Za-z0-9]{4,6}$/.test($("#code").value.trim());
+  $("#terr").textContent = ok ? "" : nb(T[L].tErr); $("#tout").hidden = !ok;
+});
+/* A drawn QR-style mark (decorative; the real poster carries the lab's WhatsApp link). */
+$("#qr").innerHTML = (() => { let s = ""; const f = (x, y) => (x * 7 + y * 13 + x * y) % 5 < 2; for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) { const c = (x < 7 && y < 7) || (x > 17 && y < 7) || (x < 7 && y > 17); const ring = c && (x % 18 === 0 || x % 18 === 6 || y % 18 === 0 || y % 18 === 6 || (x % 18 > 1 && x % 18 < 5 && y % 18 > 1 && y % 18 < 5)); if (c ? ring : f(x, y)) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#121530"/>`; } return s; })();
+const revs = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 }); revs.forEach(r => io.observe(r)); } else revs.forEach(r => r.classList.add("in"));
+try { const s = localStorage.getItem("palmiers-lang"); if (T[s]) L = s; } catch (_) {}
+document.querySelectorAll("[data-bc]").forEach(bc); drawTrace();
+day = days.find(d => slotsFor(d, type).some(x => !x.taken)) || days[0]; render(); setInterval(() => { tick(); renderDay(); }, 30000);
+}
+</script>
+</body>
+</html>

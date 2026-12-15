@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site cabinet pédiatrie</title>
+<meta name="claude:search" content="Sample website for a pediatric practice, built on a clinic's Medica account. Healthy-child mornings, fever slots kept every day, siblings booked one after the other, a live timeline of the practice's day and a which-appointment picker. Warm cream, coral, sunflower and teal, rounded type, arched photos, in French, Arabic and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Baloo+Bhaijaan+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Almarai:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFF8EE,#1B1626);--surface:light-dark(#FFFFFF,#251F33);--sunk:light-dark(#FBEFDC,#2E2740);
+  --ink:light-dark(#2B2340,#F6EFE4);--muted:light-dark(#6C6380,#BDB3CC);--line:light-dark(#F0E2CC,#3A3150);
+  --coral:light-dark(#E8604A,#FF8C76);--coral-t:light-dark(#FDE3DC,#47282B);
+  --sun:#F7C548;--sun-t:light-dark(#FFF1C7,#3F3420);
+  --teal:light-dark(#17807F,#5BD0CC);--teal-t:light-dark(#D7F0EE,#1D3A3D);
+  --plum:#2B2340;
+  --head:"Baloo 2","Baloo Bhaijaan 2",system-ui,sans-serif;--sans:"Nunito","Almarai",system-ui,sans-serif;--ease:cubic-bezier(.2,.9,.25,1.15);
+  --shadow:0 2px 0 rgba(43,35,64,.06),0 18px 40px -20px rgba(43,35,64,.35)}
+html[lang=ar]{--head:"Baloo Bhaijaan 2","Baloo 2",system-ui,sans-serif;--sans:"Almarai","Nunito",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--head);font-weight:800;text-wrap:balance}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(18px,3.4vw)}
+.sample{background:var(--plum);color:#FFF8EE;font-size:13px;text-align:center;padding:6px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:18px;font-weight:800;text-decoration:none;cursor:pointer;border:0;font-family:var(--head);font-size:1.05rem;transition:transform .3s var(--ease),box-shadow .2s;box-shadow:0 4px 0 rgba(43,35,64,.18)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(43,35,64,.18)}
+.b-coral{background:var(--coral);color:#fff}.b-plum{background:var(--ink);color:var(--bg)}.b-wa{background:#1FA855;color:#fff}.b-soft{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{display:block;font-family:var(--head);font-weight:800;font-size:1.4rem;line-height:1}.brand small{display:block;color:var(--muted);font-size:.8rem;font-weight:700}
+nav.links{display:flex;gap:22px}nav.links a{text-decoration:none;font-weight:800;color:var(--muted);white-space:nowrap}nav.links a:hover{color:var(--coral)}
+.acts{display:flex;align-items:center;gap:10px}
+.lang{display:flex;gap:2px;padding:4px;border-radius:14px;background:var(--sunk)}
+.lang button{min-width:38px;min-height:36px;border:0;border-radius:10px;background:none;cursor:pointer;font-weight:800;font-size:.85rem}
+.lang button[aria-pressed=true]{background:var(--surface);box-shadow:0 2px 0 var(--line)}
+@media(max-width:1060px){nav.links{display:none}}@media(max-width:560px){.bar .btn{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(2.7rem,6vw,5rem);line-height:.98;letter-spacing:-.02em;padding-bottom:.18em}
+html[lang=ar] .hero h1{line-height:1.25;letter-spacing:0}
+.hero h1 em{font-style:normal;color:var(--coral);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;inset-inline:0;bottom:-.12em;width:100%;height:.3em;color:var(--sun)}
+.hero .lede{font-size:1.15rem;color:var(--muted);max-width:46ch;margin-top:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.live{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.live span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);font-weight:700;font-size:.92rem}
+.live b{font-weight:800}.live i{width:9px;height:9px;border-radius:50%;background:#2FBF71;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,191,113,.6)}70%{box-shadow:0 0 0 9px transparent}}
+.arch{position:relative;justify-self:center;width:min(100%,520px)}
+.arch img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 36px 36px;background:var(--sun-t)}
+.arch::before{content:"";position:absolute;inset:-14px -14px auto auto;width:42%;aspect-ratio:1;border-radius:50%;background:var(--sun);z-index:-1}
+.arch::after{content:"";position:absolute;inset:auto auto -18px -18px;width:30%;aspect-ratio:1;border-radius:32px;background:var(--teal-t);z-index:-1;transform:rotate(12deg)}
+.sticker{position:absolute;padding:10px 16px;border-radius:16px;font-family:var(--head);font-weight:800;font-size:1rem;line-height:1.15;box-shadow:var(--shadow);max-width:210px}
+.st1{top:12%;inset-inline-start:-8%;background:var(--teal);color:#fff;transform:rotate(-5deg);animation:bob 6s ease-in-out infinite}
+.st2{bottom:14%;inset-inline-end:-6%;background:var(--surface);color:var(--ink);transform:rotate(4deg);animation:bob 6s ease-in-out -3s infinite}
+.st2 small{display:block;font-family:var(--sans);font-weight:700;font-size:.78rem;color:var(--coral)}
+@keyframes bob{50%{translate:0 -8px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.arch{width:min(100%,420px)}.st1{inset-inline-start:0}.st2{inset-inline-end:0}}
+.wave{display:block;width:100%;height:46px;color:var(--surface)}
+/* sections */
+section{padding-block:clamp(60px,8vw,104px)}
+.alt{background:var(--surface)}
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:20px 56px;align-items:end;margin-bottom:40px}
+h2{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.02;letter-spacing:-.015em}
+html[lang=ar] h2{line-height:1.3;letter-spacing:0}
+h2 .c{color:var(--coral)}h2 .t{color:var(--teal)}
+.head2 p{color:var(--muted);font-size:1.06rem}
+@media(max-width:860px){.head2{grid-template-columns:1fr}}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pains article{border-radius:28px;padding:24px;display:grid;gap:14px;align-content:start;transition:transform .4s var(--ease)}
+.pains article:nth-child(3n+1){background:var(--coral-t)}.pains article:nth-child(3n+2){background:var(--sun-t)}.pains article:nth-child(3n){background:var(--teal-t)}
+.pains article:hover{transform:rotate(-1deg) translateY(-4px)}
+.pains .was{font-size:.95rem;color:var(--muted);display:grid;gap:6px}
+.pains .was span{justify-self:start;font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.pains b{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.15}
+.pains .now p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.pains .dash{height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);opacity:.15}
+@media(max-width:980px){.pains{grid-template-columns:1fr 1fr}}@media(max-width:600px){.pains{grid-template-columns:1fr}}
+/* the day */
+.clock{display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border-radius:16px;background:var(--bg);font-weight:800;font-variant-numeric:tabular-nums}
+.clock svg{color:var(--sun);flex:none}
+.trail{position:relative;margin:34px 0 0}
+.trail .road{position:absolute;inset-inline:0;top:34px;height:8px;border-radius:99px;background:var(--sunk)}
+.trail .road i{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:99px;background:repeating-linear-gradient(90deg,var(--coral) 0 14px,var(--sun) 14px 28px);transition:width 1.6s var(--ease)}
+.trail .sunny{position:absolute;top:18px;width:40px;height:40px;margin-inline-start:-20px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 30%,transparent);inset-inline-start:0;transition:inset-inline-start 1.6s var(--ease);z-index:2}
+.stops{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;position:relative}
+.stops li{position:relative;padding-top:76px;display:grid;gap:6px;align-content:start}
+.stops li::before{content:"";position:absolute;top:30px;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 4px var(--line)}
+.stops li.past::before{box-shadow:inset 0 0 0 4px var(--coral)}
+.stops time{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--teal)}
+.stops b{font-family:var(--head);font-weight:800;font-size:1.08rem;line-height:1.15}
+.stops p{color:var(--muted);font-size:.88rem;line-height:1.45}
+.stops li.cur{background:var(--sun-t);border-radius:22px;padding:76px 14px 16px;margin-inline:-14px}.stops li.cur::before{inset-inline-start:14px}
+.stops li.cur::before{box-shadow:inset 0 0 0 5px var(--sun);background:var(--ink)}
+.stops .tag{justify-self:start;font-size:.74rem;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--coral);color:#fff}
+@media(max-width:1080px){.stops{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}.trail .road,.trail .sunny{display:none}.stops li,.stops li.cur{padding-top:0;margin:0}.stops li.cur{padding:14px}.stops li::before{display:none}}
+@media(max-width:620px){.stops{grid-template-columns:1fr}}
+/* picker */
+.pick{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pick img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:40px 40px 40px 160px;display:block}
+[dir=rtl] .pick img{border-radius:40px 40px 160px 40px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.choice{text-align:start;min-height:64px;padding:12px 16px;border-radius:18px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-weight:800;display:flex;gap:12px;align-items:center;transition:border-color .2s,background .2s,transform .3s var(--ease)}
+.choice span{font-size:1.5rem;line-height:1}
+.choice[aria-pressed=true]{border-color:var(--coral);background:var(--coral-t);transform:scale(1.02)}
+.advice{margin-top:16px;border-radius:24px;background:var(--surface);box-shadow:var(--shadow);padding:20px 22px;display:grid;gap:8px}
+.advice b{font-family:var(--head);font-size:1.35rem;line-height:1.15}.advice p{color:var(--muted)}
+.red{margin-top:14px;display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:16px;background:light-dark(#FFE4E1,#43211F);color:light-dark(#9A2318,#FFB3A8);font-weight:700;font-size:.92rem}
+@media(max-width:900px){.pick{grid-template-columns:1fr}.pick img{max-width:420px}}@media(max-width:480px){.choices{grid-template-columns:1fr}}
+/* booking */
+.book{border-radius:40px;background:var(--sun);color:#2B2340;padding:clamp(26px,5vw,60px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.book h2{color:#2B2340}.book .sub{margin-top:14px;max-width:44ch;color:#4D4060}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.55);border-radius:18px;padding:12px 14px}
+.steps span{width:44px;height:44px;border-radius:14px;background:#2B2340;color:var(--sun);display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:1.2rem}
+.steps b{display:block;font-family:var(--head);font-size:1.08rem}.steps p{font-size:.9rem;color:#4D4060}
+.alts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.qr{display:flex;gap:14px;align-items:center;margin-top:18px;font-size:.9rem;color:#4D4060}
+.qr svg{flex:none;width:76px;height:76px;background:#fff;border-radius:14px;padding:7px}
+.panel{background:var(--surface);color:var(--ink);border-radius:30px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -30px rgba(43,35,64,.55)}
+.panel h3{font-size:1.6rem;margin-bottom:14px}
+.lbl{font-weight:800;font-size:.93rem;margin-bottom:10px;display:block}
+.blk{margin-top:20px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.opt small{color:var(--muted);font-weight:700}
+.opt[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}.opt[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-content:center;text-align:center;line-height:1.2;font-weight:800}
+.day small{color:var(--muted);font-size:.78rem;font-weight:700}
+.day[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}.day[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}.slots .opt{font-variant-numeric:tabular-nums;padding:0 13px}
+.kids{display:grid;gap:8px}
+.kid{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center}
+.kid span{width:30px;height:30px;border-radius:10px;background:var(--coral-t);color:var(--coral);display:grid;place-items:center;font-weight:800}
+.add{justify-self:start;background:none;border:0;color:var(--teal);font-weight:800;cursor:pointer;padding:6px 0}
+input[type=text],input[type=tel]{width:100%;min-height:50px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+input:focus{outline:none;border-color:var(--teal)}
+.err{color:#D93A2B;font-size:.9rem;font-weight:800;min-height:1.2em;margin-top:10px}
+.note{font-size:.85rem;color:var(--muted)}
+.done{display:grid;gap:12px;justify-items:center;text-align:center}
+.done[hidden],.form[hidden]{display:none}
+.tickets{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ticket{min-width:150px;border-radius:22px;padding:16px 18px;background:var(--coral);color:#fff;display:grid;gap:2px;text-align:center}
+.ticket:nth-child(2){background:var(--teal)}.ticket:nth-child(3){background:#6C4BD1}
+.ticket b{font-family:var(--head);font-size:2.6rem;line-height:1}
+@media(max-width:940px){.book{grid-template-columns:1fr}}@media(max-width:520px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* hours + access */
+.info{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px}
+.card{background:var(--surface);border-radius:30px;padding:clamp(20px,3vw,32px);box-shadow:inset 0 0 0 2px var(--line)}
+.card h3{font-size:1.6rem;margin-bottom:12px}
+.hours div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 4px;border-bottom:2px dotted var(--line);font-variant-numeric:tabular-nums;font-weight:700}
+.hours div:last-child{border-bottom:0}.hours .today{color:var(--coral);font-weight:800}.hours .off{color:var(--muted)}
+.hours small{display:block;font-weight:700;color:var(--teal);font-size:.78rem}
+.from{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.access{display:grid;gap:12px;align-content:start}.access p{color:var(--muted)}.access b{color:var(--ink)}
+.access .line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--bg);border-radius:16px;font-weight:800}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
+footer{padding-bottom:24px}
+.foot{border-radius:36px 36px 0 0;background:var(--plum);color:#FFF8EE;padding:clamp(28px,4vw,52px)}
+.foot .big{font-family:var(--head);font-weight:800;font-size:clamp(2.4rem,8vw,6rem);line-height:1;text-decoration:none;display:inline-block;color:var(--sun)}
+.foot .big:hover{color:#fff}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:34px}
+.foot a{color:inherit;text-decoration:none;opacity:.85}.foot a:hover{opacity:1;text-decoration:underline}
+.foot p,.foot small{opacity:.75}.foot b{font-family:var(--head);font-size:1.4rem}
+.foot .legal{margin-top:28px;padding-top:18px;border-top:2px dotted rgba(255,248,238,.2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.84rem}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr}}
+.sticky{display:none}
+@media(max-width:760px){.sticky{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:40;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:2px solid var(--line)}.sticky .btn{flex:1;padding:0 12px}footer{padding-bottom:96px}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- THESIS: a pediatric practice's own site, built around what parents dread: the full waiting room with a feverish child.
+OWN-WORLD: warm cream paper, coral, sunflower and teal; rounded Baloo type; an arched photo with stickers; a sun that travels the day.
+Distinct from the dental (editorial bone and green, serif) and lab (gradient, pills) samples.
+STORY: parents see six things that change, the practice's day (healthy-child mornings, fever slots), pick the right visit, book siblings together.
+SCOPE NOTE (internal): booking, queue, live tracking, priority, delay notices are Medica v1; vaccine-dose reminders are "recalls" (shown as soon, P2–3). -->
+<p class="sample"><span data-t="sample"></span> <a href="https://mokdad-dev7.github.io/medica-pitch/#sites" style="color:inherit;font-weight:700">← Medica</a></p>
+<header><div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Les Amandiers"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="16" fill="#E8604A"/><circle cx="23" cy="25" r="11" fill="#FFF8EE"/><circle cx="19" cy="24" r="1.8" fill="#2B2340"/><circle cx="27" cy="24" r="1.8" fill="#2B2340"/><path d="M19.5 28.5c2 1.8 5 1.8 7 0" fill="none" stroke="#2B2340" stroke-width="1.8" stroke-linecap="round"/><path d="M23 14c0-3 2-5 5-5" fill="none" stroke="#F7C548" stroke-width="2.6" stroke-linecap="round"/></svg><span><b data-t="name"></b><small data-t="tag"></small></span></a>
+  <nav class="links" aria-label="Menu"><a href="#change" data-t="n0"></a><a href="#journee" data-t="n1"></a><a href="#choisir" data-t="n2"></a><a href="#horaires" data-t="n3"></a></nav>
+  <div class="acts">
+    <div class="lang" role="group" aria-label="Langue / اللغة / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>
+    <a class="btn b-coral" href="#rdv" data-t="bookShort"></a>
+  </div>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1><span data-t="h1a"></span> <em><span data-t="h1b"></span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 50 2 100 11 T 197 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
+    <p class="lede" data-t="lede"></p>
+    <div class="cta"><a class="btn b-coral" href="#rdv" data-t="book"></a><a class="btn b-wa" href="https://wa.me/213550000000?text=rdv" data-t="waBtn"></a></div>
+    <div class="live" role="status"><span><i aria-hidden="true"></i><span data-t="live"></span> <b id="wait"></b></span><span><span data-t="next"></span> <b id="nextSlot"></b></span></div>
+  </div>
+  <figure class="arch"><img src="hero.jpg" alt="" width="1600" height="1067" style="object-position:40% 50%">
+    <figcaption class="sticker st1" data-t="st1"></figcaption>
+    <figcaption class="sticker st2"><small data-t="st2a"></small><span data-t="st2b"></span></figcaption>
+  </figure>
+</div>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V24C120 4 240 4 360 18s240 28 360 14 240-28 360-24 240 18 360 12V46z" fill="currentColor"/></svg>
+
+<section id="change" class="alt" style="padding-top:clamp(40px,6vw,72px)"><div class="wrap">
+  <div class="head2 reveal"><h2><span data-t="pT1"></span> <span class="c" data-t="pT2"></span></h2><p data-t="pP"></p></div>
+  <div class="pains reveal" id="pains"></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 46V24C120 4 240 4 360 18s240 28 360 14 240-28 360-24 240 18 360 12V46z" fill="currentColor"/></svg>
+
+<section id="journee"><div class="wrap">
+  <div class="head2 reveal"><div><h2><span data-t="jT1"></span> <span class="t" data-t="jT2"></span></h2><p class="clock" role="status" style="margin-top:16px"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="5" fill="currentColor"/><path d="M11 1.5v3M11 17.5v3M1.5 11h3M17.5 11h3M4.3 4.3l2.1 2.1M15.6 15.6l2.1 2.1M4.3 17.7l2.1-2.1M15.6 6.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="clock"></span></p></div><p data-t="jP"></p></div>
+  <div class="trail reveal"><div class="road" aria-hidden="true"><i id="fill"></i></div><span class="sunny" id="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="#2B2340"/></svg></span><ol class="stops" id="stops"></ol></div>
+</div></section>
+
+<section id="choisir" class="alt"><div class="wrap pick">
+  <figure class="reveal"><img src="parent.jpg" alt="" width="1200" height="800"></figure>
+  <div class="reveal">
+    <h2><span data-t="cT1"></span> <span class="c" data-t="cT2"></span></h2>
+    <div class="choices" id="choices"></div>
+    <div class="advice" id="advice" aria-live="polite"></div>
+    <p class="red"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M10 2.5l8 14H2z M10 8v4 M10 14.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span data-t="redLine"></span></p>
+  </div>
+</div></section>
+
+<section id="rdv"><div class="wrap"><div class="book reveal">
+  <div>
+    <h2 data-t="bkT"></h2><p class="sub" data-t="bkP"></p>
+    <ol class="steps"><li><span>1</span><div><b data-t="s1t"></b><p data-t="s1p"></p></div></li><li><span>2</span><div><b data-t="s2t"></b><p data-t="s2p"></p></div></li><li><span>3</span><div><b data-t="s3t"></b><p data-t="s3p"></p></div></li></ol>
+    <div class="alts"><a class="btn b-wa" href="https://wa.me/213550000000?text=rdv" data-t="waBtn"></a><span class="btn b-soft" data-t="phone"></span></div>
+    <div class="qr"><svg viewBox="0 0 25 25" aria-hidden="true" id="qr"></svg><span data-t="qr"></span></div>
+  </div>
+  <form class="panel" id="form" novalidate>
+    <div class="form" id="fbody">
+      <h3 data-t="fT"></h3>
+      <div><span class="lbl" data-t="fType"></span><div class="opts" id="types"></div></div>
+      <div class="blk"><span class="lbl" data-t="fKids"></span><div class="kids" id="kids"></div><button type="button" class="add" id="addKid" data-t="addKid"></button></div>
+      <div class="blk"><span class="lbl" data-t="fDay"></span><div class="days" id="days"></div></div>
+      <div class="blk"><span class="lbl" data-t="fTime"></span><div class="slots" id="slots"></div></div>
+      <label class="blk" style="display:block"><span class="lbl" data-t="fPhone"></span><input type="tel" id="tel" dir="ltr" inputmode="tel" placeholder="0551 23 45 67" maxlength="20"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn b-coral" type="submit" style="width:100%" data-t="fSend"></button>
+      <p class="note" data-t="fNote" style="margin-top:12px"></p>
+    </div>
+    <div class="done" id="done" hidden tabindex="-1">
+      <div class="tickets" id="tickets"></div>
+      <h3 data-t="dT" style="margin:0"></h3><p class="note" data-t="dP"></p>
+      <button class="btn b-soft" type="button" id="again" data-t="again"></button>
+    </div>
+  </form>
+</div></div></section>
+
+<section id="horaires" style="padding-top:0"><div class="wrap info">
+  <div class="card reveal"><h3 data-t="hT"></h3><div class="hours" id="hours"></div><p class="from" data-t="hFrom"></p></div>
+  <div class="card access reveal"><h3 data-t="aT" style="margin:0"></h3><p data-t="aAddr"></p><p data-t="aHow"></p>
+    <div class="line"><span data-t="aPhone"></span><span dir="ltr">0550 00 00 00</span></div>
+    <a class="btn b-soft" href="https://maps.google.com/?q=Kouba+Alger" data-t="aMap"></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <a class="big" href="#rdv" data-t="bigCta"></a>
+  <div class="cols"><div><b data-t="name"></b><p data-t="fAbout" style="margin-top:8px;max-width:44ch"></p></div>
+    <div style="display:grid;gap:8px;align-content:start"><a href="#rdv" data-t="n4"></a><a href="#journee" data-t="n1"></a><a href="#horaires" data-t="n3"></a></div>
+    <div style="display:grid;gap:8px;align-content:start"><a href="https://app.medica.dz" data-t="team"></a><small data-t="by"></small></div></div>
+  <div class="legal"><span data-t="legal"></span><span data-t="privacy"></span></div>
+</div></div></footer>
+<div class="sticky"><a class="btn b-coral" href="#rdv" data-t="bookShort"></a><a class="btn b-wa" href="https://wa.me/213550000000?text=rdv" data-t="waShort"></a></div>
+
+<script>
+{
+const T = {
+ fr: { sample: "Exemple de site de cabinet, créé à partir d'un compte Medica. Le cabinet, les personnes et les créneaux sont fictifs. Photos : Unsplash (Vitaly Gariev, CDC).",
+  name: "Les Amandiers", tag: "Pédiatrie · Dr Benali · Kouba", n0: "Ce qui change", n1: "La journée", n2: "Quel rendez-vous ?", n3: "Horaires", n4: "Rendez-vous", book: "Réserver pour mon enfant", bookShort: "Rendez-vous",
+  h1a: "Le pédiatre où l'on attend", h1b: "à la maison.", lede: "Réservez pour chacun de vos enfants, suivez votre tour depuis votre téléphone, et entrez quand c'est à vous. Les bébés en bonne santé ne croisent pas les enfants malades.",
+  waBtn: "Écrire sur WhatsApp", waShort: "WhatsApp", live: "Attente actuelle", next: "Prochain créneau", st1: "Matinées des enfants en bonne santé", st2a: "Fièvre ?", st2b: "Des créneaux gardés chaque jour",
+  pT1: "Six choses qui changent", pT2: "pour les parents.", pP: "Ce que les parents nous racontent des salles d'attente, et ce que le cabinet a changé pour chacune.", before: "Avant",
+  pains: [["Attendre une heure dans une salle pleine, un enfant fiévreux sur les genoux.", "Vous attendez chez vous, ou dans la voiture.", "Votre ticket suit votre tour sur le téléphone : vous entrez quand c'est à vous."],
+   ["Venir pour un vaccin et s'asseoir à côté d'enfants malades.", "Des matinées pour les enfants en bonne santé.", "Vaccins et suivis de croissance de 8 h 30 à 10 h, avant les consultations de malades."],
+   ["Un enfant a de la fièvre, et le cabinet est complet.", "Des créneaux fièvre gardés chaque jour.", "À 11 h 30 et à 16 h 30, et un passage prioritaire pour un enfant fiévreux."],
+   ["Trois enfants, trois appels, trois attentes.", "Frères et sœurs, à la suite.", "Une seule réservation, d'un seul numéro, un ticket par enfant."],
+   ["Oublier le prochain vaccin, ou le découvrir en retard dans le carnet.", "Un rappel pour la prochaine dose.", "Selon le calendrier national, pour chaque enfant, si vous le souhaitez."],
+   ["Le médecin a du retard, et personne ne prévient.", "Prévenus si le médecin a du retard.", "Votre heure se met à jour : vous partez de chez vous plus tard."]],
+  jT1: "Une journée", jT2: "au cabinet.", jP: "Le cabinet organise sa journée pour que les enfants en bonne santé et les enfants malades ne se croisent pas. Le soleil montre où en est la journée, maintenant.",
+  stops: [["08:30", "Matinée bien-portants", "Vaccins et suivis de croissance, sans enfants malades dans la salle."], ["10:00", "Consultations", "Fièvre, toux, douleurs : chaque visite a sa vraie durée."], ["11:30", "Créneaux fièvre", "Gardés pour les enfants tombés malades le jour même."], ["12:30", "Questions des parents", "Le médecin rappelle les parents qui ont laissé un message."], ["14:00", "Nouveau-nés", "Premières visites, plus longues, au calme."], ["16:30", "Après l'école", "Certificats, consultations, et un dernier créneau fièvre."], ["17:30", "Rappels du lendemain", "Les parents reçoivent leur rappel, et le cabinet ferme."]],
+  clkBefore: "Il est {t} : le cabinet ouvre à {o}.", clkAt: "Il est {t} : {s}.", clkAfter: "Il est {t} : le cabinet est fermé, à demain.", clkOff: "Aujourd'hui, le cabinet est fermé.", now: "maintenant",
+  cT1: "Quel rendez-vous", cT2: "choisir ?", redLine: "Respiration difficile, somnolence inhabituelle, convulsions, bébé de moins de 3 mois avec de la fièvre : n'attendez pas un rendez-vous, allez aux urgences.",
+  choices: [["🤒", "Il a de la fièvre, il est malade", "c", "Une consultation, aujourd'hui si possible", "Prenez un créneau fièvre (11 h 30 ou 16 h 30). Un enfant fiévreux passe en priorité."], ["💉", "C'est l'heure d'un vaccin", "v", "Une vaccination, un matin", "Entre 8 h 30 et 10 h, pendant la matinée des enfants en bonne santé. Apportez le carnet."], ["📏", "Un suivi, poids et taille", "g", "Un suivi de croissance", "Le matin de préférence. Notez vos questions : le temps est prévu pour."], ["📝", "Un certificat", "k", "Un certificat, en rendez-vous court", "Crèche, école ou sport : après l'école, à partir de 16 h 30."]],
+  reserve: "Réserver ce rendez-vous",
+  bkT: "Réservez pour un ou plusieurs enfants.", bkP: "Tout arrive dans le même agenda : jamais deux enfants sur le même créneau, et vos enfants passent à la suite.",
+  s1t: "Vous choisissez l'heure", s1p: "Ici, sur WhatsApp, ou par téléphone à l'accueil.", s2t: "Un ticket par enfant", s2p: "Avec l'heure de passage, et un rappel la veille.", s3t: "Vous suivez votre tour", s3p: "Sur le téléphone, sans application.",
+  phone: "Accueil : 0550 00 00 00", qr: "À l'accueil, scannez l'affiche : votre ticket s'ouvre sur WhatsApp.",
+  fT: "Réserver", fType: "Pour quoi ?", fKids: "Prénom de chaque enfant", addKid: "+ Ajouter un enfant", fDay: "Quel jour ?", fTime: "À quelle heure ?", fPhone: "Votre téléphone", fSend: "Réserver",
+  fNote: "Démonstration : rien n'est envoyé. Le site réel réserve dans l'agenda Medica du cabinet.", dT: "C'est réservé, à la suite.", dP: "Vous recevez un ticket par enfant, par SMS ou WhatsApp, et un rappel la veille. Pour annuler, répondez au message.", again: "Faire une autre réservation", tk: "Ticket",
+  errSlot: "Choisissez un créneau.", errKid: "Écrivez le prénom de chaque enfant.", errTel: "Entrez un numéro algérien, par exemple 0551 23 45 67.", closed: "Fermé", noSlot: "Plus de place ce jour-là : essayez le jour suivant.",
+  hT: "Horaires", hHealthy: "8 h 30 – 10 h : enfants en bonne santé", hFrom: "Ces horaires viennent de l'agenda du cabinet : une fermeture ou un congé s'affiche ici le jour même.",
+  aT: "Accès", aAddr: "<b>12 rue des Amandiers, Kouba, Alger.</b> Rez-de-chaussée, accès poussette, coin à langer.", aHow: "À 5 minutes à pied de la station de tramway. Stationnement dans la rue.", aPhone: "Accueil", aMap: "Ouvrir dans Google Maps",
+  bigCta: "Prenez rendez-vous →", fAbout: "Cabinet de pédiatrie à Kouba : consultations, vaccinations et suivi de croissance, du nourrisson à l'adolescent.", team: "Espace équipe", by: "Rendez-vous en ligne par Medica",
+  legal: "© 2026 Les Amandiers · Données de santé hébergées en Algérie", privacy: "Aucun traceur publicitaire sur ce site.",
+  days: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."], dayFull: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], min: "min", today: "Auj." },
+ ar: { sample: "مثال لموقع عيادة، أُنشئ انطلاقًا من حساب ميديكا. العيادة والأشخاص والمواعيد خيالية. الصور: Unsplash.",
+  name: "اللوز", tag: "طب الأطفال · د. بن علي · القبة", n0: "ما يتغيّر", n1: "يوم العيادة", n2: "أيّ موعد؟", n3: "التوقيت", n4: "المواعيد", book: "احجز لطفلي", bookShort: "موعد",
+  h1a: "طبيب الأطفال الذي تنتظرون دوره", h1b: "في البيت.", lede: "احجزوا لكل طفل من أطفالكم، تابعوا دوركم من الهاتف، وادخلوا عندما يحين دوركم. الرضّع الأصحّاء لا يلتقون بالأطفال المرضى.",
+  waBtn: "راسلونا على واتساب", waShort: "واتساب", live: "الانتظار الحالي", next: "أقرب موعد", st1: "صباحيات الأطفال الأصحّاء", st2a: "حمّى؟", st2b: "مواعيد محفوظة كل يوم",
+  pT1: "ستة أشياء تتغيّر", pT2: "للأولياء.", pP: "ما يحكيه لنا الأولياء عن قاعات الانتظار، وما غيّرته العيادة لكل واحدة.", before: "قبل",
+  pains: [["الانتظار ساعة في قاعة مكتظّة، وطفل محموم في الحضن.", "تنتظرون في البيت، أو في السيارة.", "تذكرتكم تتابع دوركم على الهاتف: تدخلون عندما يحين دوركم."],
+   ["المجيء للتلقيح والجلوس بجانب أطفال مرضى.", "صباحيات للأطفال الأصحّاء.", "التلقيحات ومتابعة النمو من 8:30 إلى 10:00، قبل فحوص المرضى."],
+   ["طفل محموم، والعيادة ممتلئة.", "مواعيد للحمّى محفوظة كل يوم.", "على 11:30 و16:30، مع أولوية للطفل المحموم."],
+   ["ثلاثة أطفال، ثلاث مكالمات، ثلاث انتظارات.", "الإخوة والأخوات، على التوالي.", "حجز واحد من رقم واحد، وتذكرة لكل طفل."],
+   ["نسيان التلقيح القادم، أو اكتشاف التأخر في الدفتر.", "تذكير بالجرعة القادمة.", "حسب الرزنامة الوطنية، لكل طفل، إن رغبتم."],
+   ["الطبيب متأخّر، ولا أحد يُعلمكم.", "تُعلَمون إذا تأخّر الطبيب.", "يتحدّث وقتكم: تخرجون من البيت متأخرين قليلًا."]],
+  jT1: "يوم", jT2: "في العيادة.", jP: "تنظّم العيادة يومها حتى لا يلتقي الأطفال الأصحّاء بالمرضى. الشمس تُظهر أين وصل اليوم، الآن.",
+  stops: [["08:30", "صباحية الأصحّاء", "تلقيحات ومتابعة نمو، دون أطفال مرضى في القاعة."], ["10:00", "الفحوص", "حمّى، سعال، آلام: لكل زيارة مدّتها الحقيقية."], ["11:30", "مواعيد الحمّى", "محفوظة للأطفال الذين مرضوا في نفس اليوم."], ["12:30", "أسئلة الأولياء", "يتصل الطبيب بالأولياء الذين تركوا رسالة."], ["14:00", "حديثو الولادة", "الزيارات الأولى، أطول وفي هدوء."], ["16:30", "بعد المدرسة", "شهادات وفحوص، وآخر موعد للحمّى."], ["17:30", "تذكيرات الغد", "يستلم الأولياء تذكيرهم، وتُغلق العيادة."]],
+  clkBefore: "الساعة {t}: تفتح العيادة على {o}.", clkAt: "الساعة {t}: {s}.", clkAfter: "الساعة {t}: العيادة مغلقة، إلى الغد.", clkOff: "اليوم، العيادة مغلقة.", now: "الآن",
+  cT1: "أيّ موعد", cT2: "تختارون؟", redLine: "صعوبة في التنفس، نعاس غير عادي، تشنّجات، رضيع أقل من 3 أشهر محموم: لا تنتظروا موعدًا، اذهبوا إلى الاستعجالات.",
+  choices: [["🤒", "عنده حمّى، هو مريض", "c", "فحص، اليوم إن أمكن", "خذوا موعد حمّى (11:30 أو 16:30). الطفل المحموم يمرّ بالأولوية."], ["💉", "حان وقت التلقيح", "v", "تلقيح، في الصباح", "بين 8:30 و10:00، خلال صباحية الأطفال الأصحّاء. أحضروا الدفتر."], ["📏", "متابعة الوزن والطول", "g", "متابعة النمو", "في الصباح يُفضّل. دوّنوا أسئلتكم: الوقت مخصّص لها."], ["📝", "شهادة طبية", "k", "شهادة، بموعد قصير", "للحضانة أو المدرسة أو الرياضة: بعد المدرسة، من 16:30."]],
+  reserve: "احجز هذا الموعد",
+  bkT: "احجزوا لطفل أو لعدّة أطفال.", bkP: "كل شيء يصل إلى نفس الجدول: لا يوجد أبدًا طفلان في نفس الموعد، وأطفالكم يمرّون على التوالي.",
+  s1t: "تختارون الوقت", s1p: "هنا، أو على واتساب، أو بالهاتف عند الاستقبال.", s2t: "تذكرة لكل طفل", s2p: "مع وقت الدور، وتذكير في اليوم السابق.", s3t: "تتابعون دوركم", s3p: "على الهاتف، دون تطبيق.",
+  phone: "الاستقبال: <bdi dir=\"ltr\">0550 00 00 00</bdi>", qr: "عند الاستقبال، امسحوا الملصق: تُفتح تذكرتكم على واتساب.",
+  fT: "الحجز", fType: "لماذا؟", fKids: "اسم كل طفل", addKid: "+ إضافة طفل", fDay: "أيّ يوم؟", fTime: "في أيّ ساعة؟", fPhone: "هاتفكم", fSend: "احجز",
+  fNote: "عرض توضيحي: لا يُرسل أي شيء. الموقع الحقيقي يحجز في جدول ميديكا الخاص بالعيادة.", dT: "تمّ الحجز، على التوالي.", dP: "تستلمون تذكرة لكل طفل برسالة قصيرة أو واتساب، وتذكيرًا في اليوم السابق. للإلغاء، أجيبوا على الرسالة.", again: "حجز آخر", tk: "تذكرة",
+  errSlot: "اختاروا موعدًا.", errKid: "اكتبوا اسم كل طفل.", errTel: "أدخلوا رقمًا جزائريًا، مثل 0551 23 45 67.", closed: "مغلق", noSlot: "لا توجد أماكن في هذا اليوم: جرّبوا اليوم التالي.",
+  hT: "التوقيت", hHealthy: "من 8:30 إلى 10:00: الأطفال الأصحّاء", hFrom: "هذا التوقيت يأتي من جدول العيادة: أيّ إغلاق أو عطلة يظهر هنا في نفس اليوم.",
+  aT: "العنوان", aAddr: "<b>12 نهج اللوز، القبة، الجزائر.</b> الطابق الأرضي، مدخل لعربة الأطفال، ركن لتغيير الحفاظات.", aHow: "على بعد 5 دقائق مشيًا من محطة الترامواي. توقّف السيارات في الشارع.", aPhone: "الاستقبال", aMap: "افتح في خرائط Google",
+  bigCta: "احجزوا موعدكم ←", fAbout: "عيادة طب الأطفال بالقبة: فحوص وتلقيحات ومتابعة النمو، من الرضيع إلى المراهق.", team: "فضاء الفريق", by: "المواعيد عبر الإنترنت بواسطة ميديكا",
+  legal: "© 2026 اللوز · البيانات الصحية مستضافة في الجزائر", privacy: "لا توجد أدوات تتبّع إشهارية في هذا الموقع.",
+  days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], dayFull: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], min: "د", today: "اليوم" },
+ en: { sample: "Sample clinic website, built from a Medica account. The practice, people and times are fictional. Photos: Unsplash (Vitaly Gariev, CDC).",
+  name: "Les Amandiers", tag: "Pediatrics · Dr Benali · Kouba", n0: "What changes", n1: "The day", n2: "Which visit?", n3: "Hours", n4: "Appointments", book: "Book for my child", bookShort: "Book",
+  h1a: "The pediatrician where you wait", h1b: "at home.", lede: "Book for each of your children, follow your turn on your phone, and walk in when it's yours. Healthy babies never sit next to sick children.",
+  waBtn: "Message us on WhatsApp", waShort: "WhatsApp", live: "Current wait", next: "Next free time", st1: "Healthy-child mornings", st2a: "Fever?", st2b: "Slots kept every day",
+  pT1: "Six things that change", pT2: "for parents.", pP: "What parents tell us about waiting rooms, and what the practice changed for each.", before: "Before",
+  pains: [["Waiting an hour in a full room with a feverish child on your lap.", "You wait at home, or in the car.", "Your ticket follows your turn on your phone: you walk in when it's yours."],
+   ["Coming for a vaccine and sitting next to sick children.", "Mornings for healthy children.", "Vaccines and growth checks from 8:30 to 10, before sick visits."],
+   ["A child has a fever, and the practice is fully booked.", "Fever slots kept every day.", "At 11:30 and 4:30, and priority for a feverish child."],
+   ["Three children, three calls, three waits.", "Brothers and sisters, one after another.", "One booking, from one phone number, a ticket per child."],
+   ["Forgetting the next vaccine, or finding out late in the health booklet.", "A reminder for the next dose.", "Following the national calendar, for each child, if you want."],
+   ["The doctor runs late, and nobody tells you.", "Told when the doctor runs late.", "Your time updates, so you leave home later."]],
+  jT1: "A day", jT2: "at the practice.", jP: "The practice plans its day so healthy and sick children don't meet. The sun shows where the day is, right now.",
+  stops: [["08:30", "Healthy-child morning", "Vaccines and growth checks, with no sick children in the room."], ["10:00", "Consultations", "Fever, cough, pain: each visit has its real length."], ["11:30", "Fever slots", "Kept for children who fell ill that day."], ["12:30", "Parents' questions", "The doctor calls back parents who left a message."], ["14:00", "Newborns", "First visits, longer and calm."], ["16:30", "After school", "Certificates, consultations, and a last fever slot."], ["17:30", "Tomorrow's reminders", "Parents get their reminder, and the practice closes."]],
+  clkBefore: "It's {t}: the practice opens at {o}.", clkAt: "It's {t}: {s}.", clkAfter: "It's {t}: the practice is closed, see you tomorrow.", clkOff: "The practice is closed today.", now: "now",
+  cT1: "Which visit", cT2: "should you book?", redLine: "Trouble breathing, unusual drowsiness, seizures, or a baby under 3 months with a fever: don't wait for an appointment, go to the emergency department.",
+  choices: [["🤒", "Fever, or feeling unwell", "c", "A consultation, today if possible", "Take a fever slot (11:30 or 4:30). A feverish child goes first."], ["💉", "Time for a vaccine", "v", "A vaccination, in the morning", "Between 8:30 and 10, during the healthy-child morning. Bring the booklet."], ["📏", "A weight and height check", "g", "A growth check", "Mornings are best. Write down your questions: there's time for them."], ["📝", "A certificate", "k", "A certificate, in a short visit", "Nursery, school or sport: after school, from 4:30."]],
+  reserve: "Book this visit",
+  bkT: "Book for one child, or several.", bkP: "Everything lands in the same agenda: two children are never booked at the same time, and yours go one after another.",
+  s1t: "You pick the time", s1p: "Here, on WhatsApp, or by phone with the front desk.", s2t: "A ticket per child", s2p: "With the time, and a reminder the day before.", s3t: "You follow your turn", s3p: "On your phone, no app needed.",
+  phone: "Front desk: 0550 00 00 00", qr: "At the front desk, scan the poster: your ticket opens in WhatsApp.",
+  fT: "Book", fType: "What for?", fKids: "Each child's first name", addKid: "+ Add a child", fDay: "Which day?", fTime: "What time?", fPhone: "Your phone", fSend: "Book",
+  fNote: "Demo: nothing is sent. The real site books in the practice's Medica agenda.", dT: "Booked, one after another.", dP: "You get a ticket per child by SMS or WhatsApp, and a reminder the day before. To cancel, reply to the message.", again: "Make another booking", tk: "Ticket",
+  errSlot: "Pick a time.", errKid: "Write each child's first name.", errTel: "Enter an Algerian number, e.g. 0551 23 45 67.", closed: "Closed", noSlot: "No times left that day: try the next one.",
+  hT: "Opening hours", hHealthy: "8:30 – 10:00: healthy children", hFrom: "These hours come from the practice's agenda: a closure or holiday shows here the same day.",
+  aT: "Directions", aAddr: "<b>12 rue des Amandiers, Kouba, Algiers.</b> Ground floor, pushchair access, changing corner.", aHow: "5 minutes' walk from the tram stop. Street parking.", aPhone: "Front desk", aMap: "Open in Google Maps",
+  bigCta: "Book a visit →", fAbout: "Pediatric practice in Kouba: consultations, vaccinations and growth checks, from newborns to teenagers.", team: "Team login", by: "Online booking by Medica",
+  legal: "© 2026 Les Amandiers · Health data hosted in Algeria", privacy: "No advertising trackers on this site.",
+  days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], dayFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], min: "min", today: "Today" }
+};
+const TYPES = [
+ { id: "c", min: 20, n: { fr: "Consultation", ar: "فحص", en: "Consultation" } },
+ { id: "v", min: 10, n: { fr: "Vaccination", ar: "تلقيح", en: "Vaccination" }, am: true },
+ { id: "g", min: 15, n: { fr: "Suivi de croissance", ar: "متابعة النمو", en: "Growth check" }, am: true },
+ { id: "k", min: 10, n: { fr: "Certificat", ar: "شهادة طبية", en: "Certificate" } }
+];
+const WEEK = [["08:30", "12:30", "14:00", "17:30"], ["08:30", "12:30", "14:00", "17:30"], ["08:30", "12:30", "14:00", "17:30"], ["08:30", "12:30", "14:00", "17:30"], ["08:30", "12:30"], null, ["09:00", "13:00"]]; // index = getDay(); Friday closed
+const PIC = ['<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', '<path d="M14.5 4.5l5 5M17 7l-8.5 8.5-3-3L14 4M7 14l-3 3"/>', '<path d="M12 3v3M12 18v3M4.5 12h3M16.5 12h3"/><circle cx="12" cy="12" r="4"/>', '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/>', '<rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9 9h6M9 13h6"/>', '<path d="M6 6.5h12v9H10l-4 3z"/>'];
+const $ = s => document.querySelector(s), esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const nb = s => L === "fr" ? String(s).replace(/ ([:?;!])/g, " $1") : String(s);
+let L = "fr", type = TYPES[0], day = null, slot = null, choice = 0, kids = [""];
+const days = (() => { const out = [], d = new Date(); d.setHours(0, 0, 0, 0); while (out.length < 5) { if (WEEK[d.getDay()]) out.push(new Date(d)); d.setDate(d.getDate() + 1); } return out; })();
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; }, hhmm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const isToday = d => d.toDateString() === new Date().toDateString(), dayLabel = d => isToday(d) ? T[L].today : T[L].days[d.getDay()];
+function slotsFor(d, ty) { // sample availability; vaccines and growth checks only on the healthy-child morning
+  const w = WEEK[d.getDay()], out = [], seed = d.getDate() * 7 + d.getMonth(), now = new Date();
+  for (let i = 0; i < w.length; i += 2) for (let m = mins(w[i]); m + ty.min <= mins(w[i + 1]); m += 20) {
+    if (ty.am && m >= 600) continue;
+    out.push({ t: hhmm(m), taken: ((m / 20 + seed) % 3 === 0) || (isToday(d) && m <= now.getHours() * 60 + now.getMinutes()) });
+  }
+  return out;
+}
+function renderDay() {
+  const t = T[L], now = new Date(), w = WEEK[now.getDay()], m = now.getHours() * 60 + now.getMinutes(), st = t.stops.map(s => mins(s[0])), n = st.length, tt = hhmm(m);
+  let pos = 0, cur = -1, msg;
+  if (!w) msg = t.clkOff;
+  else if (m < st[0]) msg = t.clkBefore.replace("{t}", tt).replace("{o}", w[0]);
+  else if (m >= mins(w[w.length - 1])) { pos = (n - .6) / n; cur = n; msg = t.clkAfter.replace("{t}", tt); }
+  else { cur = n - 1; for (let i = 0; i < n - 1; i++) if (m >= st[i] && m < st[i + 1]) cur = i; pos = cur < n - 1 ? (cur + (m - st[cur]) / (st[cur + 1] - st[cur])) / n : (n - .6) / n; msg = t.clkAt.replace("{t}", tt).replace("{s}", t.stops[cur][1].toLowerCase()); }
+  $("#clock").textContent = nb(msg);
+  $("#stops").innerHTML = t.stops.map((s, i) => `<li class="${i < cur ? "past" : i === cur ? "cur" : ""}"><time>${s[0]}</time>${i === cur ? `<span class="tag">${t.now}</span>` : ""}<b>${esc(s[1])}</b><p>${nb(esc(s[2]))}</p></li>`).join("");
+  requestAnimationFrame(() => { const p = (pos * 100).toFixed(2) + "%"; $("#fill").style.width = p; $("#knob").style.insetInlineStart = p; });
+}
+function renderKids() {
+  const t = T[L];
+  $("#kids").innerHTML = kids.map((k, i) => `<label class="kid"><span>${i + 1}</span><input type="text" data-k="${i}" value="${esc(k)}" maxlength="40" autocomplete="off" aria-label="${esc(t.fKids)} ${i + 1}"></label>`).join("");
+  $("#addKid").hidden = kids.length >= 3;
+}
+function render() {
+  const t = T[L];
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(n => { n.innerHTML = nb(t[n.dataset.t]); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === L)));
+  $("#pains").innerHTML = t.pains.map((p, i) => `<article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIC[i]}</svg><p class="was"><span>${t.before}</span>${nb(esc(p[0]))}</p><div class="dash"></div><div class="now"><b>${nb(esc(p[1]))}</b><p>${nb(esc(p[2]))}</p></div></article>`).join("");
+  $("#choices").innerHTML = t.choices.map((c, i) => `<button type="button" class="choice" data-c="${i}" aria-pressed="${i === choice}"><span aria-hidden="true">${c[0]}</span>${esc(c[1])}</button>`).join("");
+  const c = t.choices[choice];
+  $("#advice").innerHTML = `<b>${nb(esc(c[3]))}</b><p>${nb(esc(c[4]))}</p><a class="btn b-plum" href="#rdv" data-go="${c[2]}" style="justify-self:start;margin-top:6px">${t.reserve}</a>`;
+  $("#types").innerHTML = TYPES.map(x => `<button type="button" class="opt" data-id="${x.id}" aria-pressed="${x === type}">${esc(x.n[L])} <small>${x.min} ${t.min}</small></button>`).join("");
+  renderKids();
+  $("#days").innerHTML = days.map((d, i) => `<button type="button" class="day" data-i="${i}" aria-pressed="${d === day}">${dayLabel(d)}<small>${d.getDate()}/${d.getMonth() + 1}</small></button>`).join("");
+  const s = day ? slotsFor(day, type) : [];
+  $("#slots").innerHTML = !day ? "" : s.some(x => !x.taken) ? s.map(x => `<button type="button" class="opt" data-s="${x.t}" ${x.taken ? "disabled" : ""} aria-pressed="${x.t === slot}">${x.t}</button>`).join("") : `<p class="note">${nb(t.noSlot)}</p>`;
+  const td = new Date().getDay();
+  $("#hours").innerHTML = [6, 0, 1, 2, 3, 4, 5].map(i => { const w = WEEK[i]; return `<div class="${i === td ? "today" : ""}${w ? "" : " off"}"><span>${t.dayFull[i]}${w && w[0] === "08:30" ? `<small>${nb(t.hHealthy)}</small>` : ""}</span><span dir="ltr">${w ? w[0] + "–" + w[1] + (w[2] ? " · " + w[2] + "–" + w[3] : "") : t.closed}</span></div>`; }).join("");
+  const first = days.map(d => [d, slotsFor(d, TYPES[0]).find(x => !x.taken)]).find(p => p[1]);
+  $("#nextSlot").textContent = first ? `${dayLabel(first[0])} ${first[1].t}` : "";
+  renderDay(); tick();
+}
+function tick() { const w = 8 + Math.round((Math.sin(Date.now() / 60000) + 1) * 7); $("#wait").textContent = "≈ " + w + " " + T[L].min; }
+document.addEventListener("input", e => { if (e.target.dataset.k) kids[Number(e.target.dataset.k)] = e.target.value; });
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) { type = TYPES.find(x => x.id === g.dataset.go); slot = null; day = days.find(d => slotsFor(d, type).some(x => !x.taken)) || days[0]; render(); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l) { L = b.dataset.l; try { localStorage.setItem("amandiers-lang", L); } catch (_) {} render(); }
+  else if (b.dataset.c) { choice = Number(b.dataset.c); render(); }
+  else if (b.dataset.id) { type = TYPES.find(x => x.id === b.dataset.id); slot = null; render(); }
+  else if (b.dataset.i) { day = days[Number(b.dataset.i)]; slot = null; render(); }
+  else if (b.dataset.s) { slot = b.dataset.s; render(); }
+  else if (b.id === "addKid") { kids.push(""); renderKids(); $(`[data-k="${kids.length - 1}"]`).focus(); }
+});
+$("#form").addEventListener("submit", e => {
+  e.preventDefault(); const t = T[L], tel = $("#tel").value.replace(/[\s.\-]/g, ""), names = kids.map(k => k.trim());
+  const msg = !slot ? t.errSlot : names.some(k => k.length < 2) ? t.errKid : !/^(0|\+213)[5-7]\d{8}$/.test(tel) ? t.errTel : "";
+  $("#err").textContent = nb(msg); if (msg) return;
+  const base = mins(slot), n0 = 5 + Math.floor(Math.random() * 18);
+  $("#tickets").innerHTML = names.map((k, i) => `<div class="ticket"><span>${t.tk}</span><b>${String(n0 + i).padStart(2, "0")}</b><span>${esc(k)} · ${hhmm(base + i * type.min)}</span></div>`).join("");
+  $("#fbody").hidden = true; $("#done").hidden = false; $("#done").focus();
+});
+$("#again").addEventListener("click", () => { $("#form").reset(); slot = null; kids = [""]; $("#done").hidden = true; $("#fbody").hidden = false; render(); });
+$("#qr").innerHTML = (() => { let s = ""; const f = (x, y) => (x * 7 + y * 13 + x * y) % 5 < 2; for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) { const c = (x < 7 && y < 7) || (x > 17 && y < 7) || (x < 7 && y > 17); const ring = c && (x % 18 === 0 || x % 18 === 6 || y % 18 === 0 || y % 18 === 6 || (x % 18 > 1 && x % 18 < 5 && y % 18 > 1 && y % 18 < 5)); if (c ? ring : f(x, y)) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#2B2340"/>`; } return s; })();
+const revs = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .1 }); revs.forEach(r => io.observe(r)); } else revs.forEach(r => r.classList.add("in"));
+try { const s = localStorage.getItem("amandiers-lang"); if (T[s]) L = s; } catch (_) {}
+day = days.find(d => slotsFor(d, type).some(x => !x.taken)) || days[0]; render(); setInterval(() => { tick(); renderDay(); }, 30000);
+}
+</script>
+</body>
+</html>
